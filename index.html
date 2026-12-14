@@ -8,78 +8,222 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>RL LIVE</title>
-  nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  display: flex;
-  justify-content: space-around;
-  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
-  background: #11100d;
-  border-top: 1px solid #b88a32;
-}
 
-body {
-  padding-bottom: 90px;
-}
 <style>
 :root {
   color-scheme: dark;
-  --bg:#100e09; --panel:#211b10; --line:#554323;
-  --muted:#b9aa8a; --gold:#e5b84b; --gold-light:#ffe29a;
+  --bg:#100e09;
+  --panel:#211b10;
+  --line:#554323;
+  --muted:#b9aa8a;
+  --gold:#e5b84b;
+  --gold-light:#ffe29a;
 }
-* {box-sizing:border-box}
+
+* {
+  box-sizing:border-box;
+}
+
 body {
-  margin:0;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  margin:0;
+  padding:env(safe-area-inset-top) 16px 110px;
   background:radial-gradient(ellipse at top,#2b2110 0%,var(--bg) 48%);
-  color:#fff9e9;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#fff9e9;
+  font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-main {max-width:620px;margin:auto}
-header {padding:24px 2px;display:flex;align-items:center}
-.brand {font-size:29px;font-weight:900;letter-spacing:.5px}
-.brand span {color:var(--gold)}
-.muted {color:var(--muted);font-size:12px}
-nav {display:flex;gap:7px;margin-bottom:20px;flex-wrap:wrap}
+
+main {
+  max-width:620px;
+  margin:auto;
+}
+
+header {
+  padding:24px 2px;
+  display:flex;
+  align-items:center;
+}
+
+.brand {
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+.brand span {
+  color:var(--gold);
+}
+
+.muted {
+  color:var(--muted);
+  font-size:12px;
+}
+
+/* Navigation fixe en bas */
+nav {
+  position:fixed;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:1000;
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+  background:rgba(17,16,13,.97);
+  border-top:1px solid #b88a32;
+  backdrop-filter:blur(12px);
+}
+
+nav button {
+  flex:1;
+  max-width:150px;
+  min-width:0;
+  padding:12px 4px;
+  font-size:12px;
+  border-radius:12px;
+}
+
+/* Boutons */
 button {
-  border:1px solid var(--line);background:var(--panel);color:#fff6df;
-  padding:11px 14px;border-radius:12px;font-weight:700;cursor:pointer
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:#fff6df;
+  padding:11px 14px;
+  border-radius:12px;
+  font-weight:700;
+  cursor:pointer;
 }
-button.active,button.primary {
+
+button.active,
+button.primary {
   background:linear-gradient(135deg,#a8781d,#e5b84b);
-  border-color:var(--gold-light);color:#211707
+  border-color:var(--gold-light);
+  color:#211707;
 }
-button:disabled {opacity:.6}
-h2 {font-size:18px;margin:20px 2px 12px;color:var(--gold-light)}
+
+button:disabled {
+  opacity:.6;
+}
+
+/* Contenu */
+h2 {
+  font-size:18px;
+  margin:20px 2px 12px;
+  color:var(--gold-light);
+}
+
 .card {
   background:linear-gradient(145deg,#292112,#1b170f);
-  border:1px solid var(--line);border-radius:17px;padding:15px;
-  margin-bottom:12px;box-shadow:0 7px 22px #0003
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:15px;
+  margin-bottom:12px;
+  box-shadow:0 7px 22px #0003;
 }
-.row {display:flex;align-items:center;justify-content:space-between;gap:10px}
-.team {display:flex;align-items:center;gap:9px;font-weight:700;min-width:0}
-.logo {background:#493719;color:var(--gold-light);border-radius:9px;padding:8px;font-size:11px;min-width:35px;text-align:center}
-.score {font-size:25px;font-weight:900;color:var(--gold-light)}
-.tag {color:var(--gold);font-size:10px;font-weight:800}
-.empty {text-align:center;padding:25px;color:var(--muted)}
-section[hidden] {display:none}
+
+.row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+
+.team {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:700;
+  min-width:0;
+}
+
+.logo {
+  background:#493719;
+  color:var(--gold-light);
+  border-radius:9px;
+  padding:8px;
+  font-size:11px;
+  min-width:35px;
+  text-align:center;
+}
+
+.score {
+  font-size:25px;
+  font-weight:900;
+  color:var(--gold-light);
+}
+
+.tag {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:800;
+}
+
+.empty {
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+}
+
+section[hidden] {
+  display:none;
+}
+
 input {
-  width:100%;padding:12px;background:#100e09;color:white;
-  border:1px solid var(--line);border-radius:10px;margin:10px 0
+  width:100%;
+  padding:12px;
+  background:#100e09;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:10px 0;
 }
-#save,#enablePush {width:100%}
-#enablePush {margin-top:12px}
-.setting-line {padding:12px 0;border-bottom:1px solid #554323}
-.setting-line:last-child {border-bottom:0}
-.setting-title {font-weight:750;margin-bottom:5px}
-.setting-description {color:var(--muted);font-size:12px;line-height:1.5}
-#notificationState {color:var(--gold-light);font-weight:700}
-.footer {text-align:center;color:#8f805f;font-size:11px;padding:20px}
+
+#save,
+#enablePush {
+  width:100%;
+}
+
+#enablePush {
+  margin-top:12px;
+}
+
+.setting-line {
+  padding:12px 0;
+  border-bottom:1px solid #554323;
+}
+
+.setting-line:last-child {
+  border-bottom:0;
+}
+
+.setting-title {
+  font-weight:750;
+  margin-bottom:5px;
+}
+
+.setting-description {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+#notificationState {
+  color:var(--gold-light);
+  font-weight:700;
+}
+
+.footer {
+  text-align:center;
+  color:#8f805f;
+  font-size:11px;
+  padding:20px;
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
   <div>
     <div class="brand">RL <span>LIVE</span></div>
@@ -99,18 +243,27 @@ input {
     <h2>En direct</h2>
     <span class="muted" id="updated"></span>
   </div>
-  <div id="live"><div class="card empty">Chargement…</div></div>
+
+  <div id="live">
+    <div class="card empty">Chargement…</div>
+  </div>
+
   <h2>Derniers résultats</h2>
-  <div id="past"><div class="card empty">Chargement…</div></div>
+  <div id="past">
+    <div class="card empty">Chargement…</div>
+  </div>
 </section>
 
 <section id="agenda" hidden>
   <h2>Prochains matchs</h2>
-  <div id="upcoming"><div class="card empty">Chargement…</div></div>
+  <div id="upcoming">
+    <div class="card empty">Chargement…</div>
+  </div>
 </section>
 
 <section id="favoris" hidden>
   <h2>Mes équipes favorites</h2>
+
   <div class="card">
     <input id="teamInput" placeholder="Nom d'une équipe">
     <button id="save" class="primary">Ajouter aux favoris</button>
@@ -120,20 +273,31 @@ input {
 
 <section id="parametres" hidden>
   <h2>Notifications</h2>
+
   <div class="card">
     <div class="setting-line">
       <div class="setting-title">État des notifications</div>
       <div id="notificationState">Vérification…</div>
-      <div class="setting-description">Alertes lorsqu'un match commence ou lorsqu'un score évolue.</div>
+      <div class="setting-description">
+        Alertes lorsqu'un match commence ou lorsqu'un score évolue.
+      </div>
     </div>
+
     <div class="setting-line">
       <div class="setting-title">Notifications push</div>
-      <div class="setting-description">Active les alertes RL Live sur cet iPhone. Ouvre RL Live depuis son icône sur l'écran d'accueil.</div>
-      <button id="enablePush" class="primary">🔔 Activer les notifications</button>
+      <div class="setting-description">
+        Active les alertes RL Live sur cet iPhone. Ouvre RL Live depuis son icône sur l'écran d'accueil.
+      </div>
+      <button id="enablePush" class="primary">
+        🔔 Activer les notifications
+      </button>
     </div>
+
     <div class="setting-line">
       <div class="setting-title">Autorisation iPhone</div>
-      <div class="setting-description">Si les alertes ne s'affichent plus, vérifie dans Réglages iPhone → Notifications → RL Live que les notifications sont autorisées.</div>
+      <div class="setting-description">
+        Si les alertes ne s'affichent plus, vérifie dans Réglages iPhone → Notifications → RL Live que les notifications sont autorisées.
+      </div>
     </div>
   </div>
 </section>
@@ -143,30 +307,51 @@ input {
 
 <script>
 const API = "https://rllive.duckdns.org";
-const VAPID_PUBLIC_KEY = "BCVP3mSntrWPbhqHn2EvNb_P9xCdAmT22gbFRWHzb8pndMrg8v5AgNQuJxKWYAYLvAz84pyhitA52HgJ4gmBMQ4";
+
+const VAPID_PUBLIC_KEY =
+"BCVP3mSntrWPbhqHn2EvNb_P9xCdAmT22gbFRWHzb8pndMrg8v5AgNQuJxKWYAYLvAz84pyhitA52HgJ4gmBMQ4";
+
 const $ = id => document.getElementById(id);
 
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
 }[c]));
 
 function teamList(m) {
   return (m.opponents || []).slice(0,2).map(x=>x.opponent || {});
 }
+
 function score(m,t) {
   const r = (m.results || []).find(x=>x.team_id===t.id);
   return r?.score ?? "—";
 }
+
 function matchCard(m,type) {
   const teams = teamList(m);
   const a = teams[0] || {name:"Équipe inconnue"};
   const b = teams[1] || {name:"Équipe inconnue"};
-  const tournament = m.tournament?.name || m.league?.name || "Rocket League";
+
+  const tournament =
+    m.tournament?.name || m.league?.name || "Rocket League";
+
   const date = m.begin_at || m.scheduled_at || m.end_at;
-  const dateText = date ? new Date(date).toLocaleString("fr-FR",{
-    day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"
-  }) : "Date inconnue";
-  const tag = type==="live" ? "EN DIRECT" : type==="past" ? "TERMINÉ" : "À VENIR";
+
+  const dateText = date
+    ? new Date(date).toLocaleString("fr-FR",{
+        day:"2-digit",
+        month:"short",
+        hour:"2-digit",
+        minute:"2-digit"
+      })
+    : "Date inconnue";
+
+  const tag =
+    type==="live" ? "EN DIRECT" :
+    type==="past" ? "TERMINÉ" : "À VENIR";
 
   return `
   <article class="card">
@@ -174,7 +359,9 @@ function matchCard(m,type) {
       <span class="tag">${tag}</span>
       <span class="muted">${esc(tournament)}</span>
     </div>
+
     <p class="muted">${esc(dateText)}</p>
+
     <div class="row">
       <div class="team">
         <span class="logo">${esc((a.acronym||a.name||"?").slice(0,3))}</span>
@@ -182,7 +369,9 @@ function matchCard(m,type) {
       </div>
       <span class="score">${esc(score(m,a))}</span>
     </div>
+
     <div class="muted" style="text-align:center;margin:8px">VS</div>
+
     <div class="row">
       <div class="team">
         <span class="logo">${esc((b.acronym||b.name||"?").slice(0,3))}</span>
@@ -201,125 +390,188 @@ function display(id,matches,type,message) {
 
 async function load() {
   try {
-    const data = await Promise.all(["live","upcoming","past"].map(async p=>{
-      const r = await fetch(API+"/"+p,{cache:"no-store"});
-      if(!r.ok) throw Error("HTTP "+r.status);
-      return r.json();
-    }));
+    const data = await Promise.all(
+      ["live","upcoming","past"].map(async p=>{
+        const r = await fetch(API+"/"+p,{cache:"no-store"});
+        if(!r.ok) throw Error("HTTP "+r.status);
+        return r.json();
+      })
+    );
+
     display("live",data[0],"live","Aucun match en direct actuellement.");
     display("upcoming",data[1],"upcoming","Aucun match à venir annoncé.");
     display("past",data[2].slice(0,10),"past","Aucun résultat disponible.");
-    $("updated").textContent = "Actualisé "+new Date().toLocaleTimeString("fr-FR",{
-      hour:"2-digit",minute:"2-digit"
-    });
+
+    $("updated").textContent =
+      "Actualisé "+new Date().toLocaleTimeString("fr-FR",{
+        hour:"2-digit",
+        minute:"2-digit"
+      });
+
   } catch(e) {
     console.error(e);
-    $("live").innerHTML = '<div class="card empty">Impossible de contacter le serveur.</div>';
+    $("live").innerHTML =
+      '<div class="card empty">Impossible de contacter le serveur.</div>';
   }
 }
 
 /* Navigation */
 document.querySelectorAll("nav button").forEach(button=>{
   button.addEventListener("click",()=>{
-    document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===button));
-    ["scores","agenda","favoris","parametres"].forEach(id=>{
-      $(id).hidden=id!==button.dataset.tab;
+    document.querySelectorAll("nav button").forEach(b=>{
+      b.classList.toggle("active",b===button);
     });
-    if(button.dataset.tab==="parametres") refreshNotificationState();
+
+    ["scores","agenda","favoris","parametres"].forEach(id=>{
+      $(id).hidden = id !== button.dataset.tab;
+    });
+
+    if(button.dataset.tab==="parametres") {
+      refreshNotificationState();
+    }
   });
 });
 
 /* Favoris */
 const KEY = "rl-live-favorites";
+
 function getFavorites() {
-  try { return JSON.parse(localStorage.getItem(KEY)||"[]"); }
-  catch { return []; }
+  try {
+    return JSON.parse(localStorage.getItem(KEY)||"[]");
+  } catch {
+    return [];
+  }
 }
+
 function renderFavorites() {
-  $("favoritesList").textContent = getFavorites().join(" · ") || "Aucun favori";
+  $("favoritesList").textContent =
+    getFavorites().join(" · ") || "Aucun favori";
 }
+
 $("save").addEventListener("click",()=>{
   const value = $("teamInput").value.trim();
   if(!value) return;
+
   const list = getFavorites();
+
   if(!list.includes(value)) list.push(value);
+
   localStorage.setItem(KEY,JSON.stringify(list));
   $("teamInput").value = "";
   renderFavorites();
 });
+
 renderFavorites();
 
 /* Notifications */
 function urlBase64ToUint8Array(value) {
   const padding = "=".repeat((4-value.length%4)%4);
-  const raw = atob((value+padding).replace(/-/g,"+").replace(/_/g,"/"));
+
+  const raw = atob(
+    (value+padding).replace(/-/g,"+").replace(/_/g,"/")
+  );
+
   return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
 }
 
 async function refreshNotificationState() {
   if(!("Notification" in window)) {
-    $("notificationState").textContent = "Non prises en charge sur cet appareil";
+    $("notificationState").textContent =
+      "Non prises en charge sur cet appareil";
     return;
   }
+
   const permission = Notification.permission;
+
   if(permission==="granted") {
     try {
       const registration = await navigator.serviceWorker.ready;
       const sub = await registration.pushManager.getSubscription();
+
       $("notificationState").textContent = sub
         ? "✓ Activées sur cet appareil"
         : "Autorisation accordée, abonnement absent";
+
     } catch {
-      $("notificationState").textContent = "Autorisation accordée";
+      $("notificationState").textContent =
+        "Autorisation accordée";
     }
+
   } else if(permission==="denied") {
-    $("notificationState").textContent = "Bloquées dans les réglages iPhone";
+    $("notificationState").textContent =
+      "Bloquées dans les réglages iPhone";
+
   } else {
-    $("notificationState").textContent = "Pas encore activées";
+    $("notificationState").textContent =
+      "Pas encore activées";
   }
 }
 
 async function enablePush() {
   const button = $("enablePush");
+
   try {
     if(!("serviceWorker" in navigator) || !("PushManager" in window)) {
       throw Error("Notifications non prises en charge.");
     }
-    const standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      navigator.standalone;
+
     if(!standalone) {
-      alert("Sur iPhone : ajoute RL Live à l'écran d'accueil avec le bouton Partager, puis ouvre l'application depuis son icône.");
+      alert(
+        "Sur iPhone : ajoute RL Live à l'écran d'accueil avec le bouton Partager, puis ouvre l'application depuis son icône."
+      );
       return;
     }
+
     button.disabled = true;
     button.textContent = "Activation…";
+
     const registration = await navigator.serviceWorker.ready;
     const permission = await Notification.requestPermission();
-    if(permission!=="granted") throw Error("Permission de notification refusée.");
 
-    let subscription = await registration.pushManager.getSubscription();
+    if(permission!=="granted") {
+      throw Error("Permission de notification refusée.");
+    }
+
+    let subscription =
+      await registration.pushManager.getSubscription();
+
     if(!subscription) {
       subscription = await registration.pushManager.subscribe({
         userVisibleOnly:true,
         applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
       });
     }
+
     const response = await fetch(API+"/subscribe",{
       method:"POST",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify(subscription)
     });
-    if(!response.ok) throw Error("Erreur serveur : "+response.status);
+
+    if(!response.ok) {
+      throw Error("Erreur serveur : "+response.status);
+    }
 
     button.textContent = "✓ Notifications activées";
+
     await refreshNotificationState();
+
     alert("Notifications RL Live activées !");
+
   } catch(error) {
     console.error(error);
+
     alert("Impossible d'activer les notifications : "+error.message);
+
     button.disabled = false;
     button.textContent = "🔔 Activer les notifications";
   }
 }
+
 $("enablePush").addEventListener("click",enablePush);
 refreshNotificationState();
 
@@ -335,6 +587,7 @@ if("serviceWorker" in navigator) {
   });
 }
 </script>
+
 </body>
 </html>
 ```
