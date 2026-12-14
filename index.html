@@ -1,151 +1,407 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090d18">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>RL Live</title>
+<title>RL LIVE</title>
+
 <style>
-:root{color-scheme:dark;--bg:#090d18;--panel:#151f32;--line:#293750;--muted:#9baac2;--blue:#718fff;--green:#43d6a0}
-*{box-sizing:border-box}
-body{margin:0;padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);background:var(--bg);color:#f5f7ff;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:620px;margin:auto}
-header{padding:24px 2px;display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:27px;font-weight:900}.brand span{color:var(--blue)}
-.muted{color:var(--muted);font-size:12px}
-.status{color:var(--green);font-size:11px}
-nav{display:flex;gap:8px;margin-bottom:20px}
-button{border:1px solid var(--line);background:var(--panel);color:white;padding:11px 15px;border-radius:12px;font-weight:700}
-button.active{background:#304779;border-color:var(--blue)}
-h2{font-size:18px;margin:20px 2px 12px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.team{display:flex;align-items:center;gap:9px;font-weight:700;min-width:0}
-.logo{background:#293c5c;border-radius:9px;padding:8px;font-size:11px;min-width:35px;text-align:center}
-.score{font-size:25px;font-weight:900}
-.tag{color:var(--green);font-size:10px;font-weight:800}
-.empty{text-align:center;padding:25px;color:var(--muted)}
-section[hidden]{display:none}
-input{width:100%;padding:12px;background:#0b1220;color:white;border:1px solid var(--line);border-radius:10px;margin:10px 0}
-#save{width:100%;background:#304779}
-.footer{text-align:center;color:#71809a;font-size:11px;padding:20px}
+:root {
+  color-scheme: dark;
+  --bg:#090d18;
+  --panel:#151f32;
+  --line:#293750;
+  --muted:#9baac2;
+  --blue:#718fff;
+  --green:#43d6a0;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  padding:env(safe-area-inset-top) 16px env(safe-area-inset-bottom);
+  background:var(--bg);
+  color:#f5f7ff;
+  font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+main {max-width:620px;margin:auto}
+header {
+  padding:24px 2px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.brand {font-size:27px;font-weight:900}
+.brand span {color:var(--blue)}
+.muted {color:var(--muted);font-size:12px}
+.status {color:var(--green);font-size:11px}
+nav {display:flex;gap:8px;margin-bottom:20px}
+button {
+  border:1px solid var(--line);
+  background:var(--panel);
+  color:white;
+  padding:11px 15px;
+  border-radius:12px;
+  font-weight:700;
+}
+button.active {background:#304779;border-color:var(--blue)}
+button:disabled {opacity:.6}
+h2 {font-size:18px;margin:20px 2px 12px}
+.card {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:15px;
+  margin-bottom:12px;
+}
+.row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.team {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:700;
+  min-width:0;
+}
+.logo {
+  background:#293c5c;
+  border-radius:9px;
+  padding:8px;
+  font-size:11px;
+  min-width:35px;
+  text-align:center;
+}
+.score {font-size:25px;font-weight:900}
+.tag {color:var(--green);font-size:10px;font-weight:800}
+.empty {text-align:center;padding:25px;color:var(--muted)}
+section[hidden] {display:none}
+input {
+  width:100%;
+  padding:12px;
+  background:#0b1220;
+  color:white;
+  border:1px solid var(--line);
+  border-radius:10px;
+  margin:10px 0;
+}
+#save {width:100%;background:#304779}
+#enablePush {
+  margin-top:8px;
+  padding:9px 10px;
+  font-size:11px;
+  background:#304779;
+  border-color:var(--blue);
+}
+.footer {
+  text-align:center;
+  color:#71809a;
+  font-size:11px;
+  padding:20px;
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <header>
-<div><div class="brand">RL <span>LIVE</span></div><div class="muted">Rocket League Esport</div></div>
-<div class="status" id="status">Connexion…</div>
+  <div>
+    <div class="brand">RL <span>LIVE</span></div>
+    <div class="muted">Rocket League Esport</div>
+  </div>
+
+  <div style="text-align:right">
+    <div class="status" id="status">Connexion…</div>
+    <button id="enablePush">🔔 Activer les notifications</button>
+  </div>
 </header>
 
 <nav>
-<button class="active" data-tab="scores">Scores</button>
-<button data-tab="agenda">Agenda</button>
-<button data-tab="favoris">Favoris</button>
+  <button class="active" data-tab="scores">Scores</button>
+  <button data-tab="agenda">Agenda</button>
+  <button data-tab="favoris">Favoris</button>
 </nav>
 
 <section id="scores">
-<div class="row"><h2>En direct</h2><span class="muted" id="updated"></span></div>
-<div id="live"><div class="card empty">Chargement…</div></div>
-<h2>Derniers résultats</h2>
-<div id="past"><div class="card empty">Chargement…</div></div>
+  <div class="row">
+    <h2>En direct</h2>
+    <span class="muted" id="updated"></span>
+  </div>
+
+  <div id="live">
+    <div class="card empty">Chargement…</div>
+  </div>
+
+  <h2>Derniers résultats</h2>
+  <div id="past">
+    <div class="card empty">Chargement…</div>
+  </div>
 </section>
 
 <section id="agenda" hidden>
-<h2>Prochains matchs</h2>
-<div id="upcoming"><div class="card empty">Chargement…</div></div>
+  <h2>Prochains matchs</h2>
+  <div id="upcoming">
+    <div class="card empty">Chargement…</div>
+  </div>
 </section>
 
 <section id="favoris" hidden>
-<h2>Mes équipes favorites</h2>
-<div class="card">
-<input id="teamInput" placeholder="Nom d'une équipe">
-<button id="save">Ajouter aux favoris</button>
-<div id="favoritesList" class="muted"></div>
-</div>
+  <h2>Mes équipes favorites</h2>
+  <div class="card">
+    <input id="teamInput" placeholder="Nom d'une équipe">
+    <button id="save">Ajouter aux favoris</button>
+    <div id="favoritesList" class="muted"></div>
+  </div>
 </section>
 
 <div class="footer">RL Live · Données PandaScore</div>
 </main>
 
 <script>
-const API="https://sugar-tribal-population-owner.trycloudflare.com";
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const API = "https://wrapped-code-beta-mercy.trycloudflare.com";
 
-function teamList(m){
- return (m.opponents||[]).slice(0,2).map(x=>x.opponent||{});
+const VAPID_PUBLIC_KEY =
+"BCVP3mSntrWPbhqHn2EvNb_P9xCdAmT22gbFRWHzb8pndMrg8v5AgNQuJxKWYAYLvAz84pyhitA52HgJ4gmBMQ4";
+
+const $ = id => document.getElementById(id);
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+}[c]));
+
+function teamList(m) {
+  return (m.opponents || []).slice(0,2).map(x=>x.opponent || {});
 }
-function score(m,t){
- const r=(m.results||[]).find(x=>x.team_id===t.id);
- return r?.score??"—";
+
+function score(m,t) {
+  const r = (m.results || []).find(x=>x.team_id===t.id);
+  return r?.score ?? "—";
 }
-function matchCard(m,type){
- const teams=teamList(m);
- const a=teams[0]||{name:"Équipe inconnue"};
- const b=teams[1]||{name:"Équipe inconnue"};
- const tournament=m.tournament?.name||m.league?.name||"Rocket League";
- const date=m.begin_at||m.scheduled_at||m.end_at;
- const dateText=date?new Date(date).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"Date inconnue";
- const tag=type==="live"?"EN DIRECT":type==="past"?"TERMINÉ":"À VENIR";
- return `<article class="card">
- <div class="row"><span class="tag">${tag}</span><span class="muted">${esc(tournament)}</span></div>
- <p class="muted">${esc(dateText)}</p>
- <div class="row"><div class="team"><span class="logo">${esc((a.acronym||a.name||"?").slice(0,3))}</span>${esc(a.name||"Inconnu")}</div><span class="score">${esc(score(m,a))}</span></div>
- <div class="muted" style="text-align:center;margin:8px">VS</div>
- <div class="row"><div class="team"><span class="logo">${esc((b.acronym||b.name||"?").slice(0,3))}</span>${esc(b.name||"Inconnu")}</div><span class="score">${esc(score(m,b))}</span></div>
- </article>`;
+
+function matchCard(m,type) {
+  const teams = teamList(m);
+  const a = teams[0] || {name:"Équipe inconnue"};
+  const b = teams[1] || {name:"Équipe inconnue"};
+
+  const tournament =
+    m.tournament?.name || m.league?.name || "Rocket League";
+
+  const date = m.begin_at || m.scheduled_at || m.end_at;
+
+  const dateText = date
+    ? new Date(date).toLocaleString("fr-FR",{
+        day:"2-digit",
+        month:"short",
+        hour:"2-digit",
+        minute:"2-digit"
+      })
+    : "Date inconnue";
+
+  const tag =
+    type==="live" ? "EN DIRECT" :
+    type==="past" ? "TERMINÉ" : "À VENIR";
+
+  return `
+  <article class="card">
+    <div class="row">
+      <span class="tag">${tag}</span>
+      <span class="muted">${esc(tournament)}</span>
+    </div>
+
+    <p class="muted">${esc(dateText)}</p>
+
+    <div class="row">
+      <div class="team">
+        <span class="logo">${esc((a.acronym||a.name||"?").slice(0,3))}</span>
+        ${esc(a.name||"Inconnu")}
+      </div>
+      <span class="score">${esc(score(m,a))}</span>
+    </div>
+
+    <div class="muted" style="text-align:center;margin:8px">VS</div>
+
+    <div class="row">
+      <div class="team">
+        <span class="logo">${esc((b.acronym||b.name||"?").slice(0,3))}</span>
+        ${esc(b.name||"Inconnu")}
+      </div>
+      <span class="score">${esc(score(m,b))}</span>
+    </div>
+  </article>`;
 }
-function display(id,matches,type,message){
- $(id).innerHTML=matches.length?matches.map(m=>matchCard(m,type)).join(""):`<div class="card empty">${message}</div>`;
+
+function display(id,matches,type,message) {
+  $(id).innerHTML = matches.length
+    ? matches.map(m=>matchCard(m,type)).join("")
+    : `<div class="card empty">${message}</div>`;
 }
-async function load(){
- try{
-  const endpoints=["live","upcoming","past"];
-  const data=await Promise.all(endpoints.map(async p=>{
-   const r=await fetch(API+"/"+p,{cache:"no-store"});
-   if(!r.ok)throw Error("HTTP "+r.status);
-   return r.json();
-  }));
-  display("live",data[0],"live","Aucun match en direct actuellement.");
-  display("upcoming",data[1],"upcoming","Aucun match à venir annoncé.");
-  display("past",data[2].slice(0,10),"past","Aucun résultat disponible.");
-  $("status").textContent="● Connecté";
-  $("updated").textContent="Actualisé "+new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
- }catch(e){
-  $("status").textContent="● Hors ligne";
-  $("live").innerHTML='<div class="card empty">Impossible de contacter le serveur. Vérifie que le tunnel Cloudflare fonctionne.</div>';
- }
+
+async function load() {
+  try {
+    const endpoints = ["live","upcoming","past"];
+
+    const data = await Promise.all(endpoints.map(async p=>{
+      const r = await fetch(API+"/"+p,{cache:"no-store"});
+      if(!r.ok) throw Error("HTTP "+r.status);
+      return r.json();
+    }));
+
+    display("live",data[0],"live","Aucun match en direct actuellement.");
+    display("upcoming",data[1],"upcoming","Aucun match à venir annoncé.");
+    display("past",data[2].slice(0,10),"past","Aucun résultat disponible.");
+
+    $("status").textContent = "● Connecté";
+
+    $("updated").textContent =
+      "Actualisé "+new Date().toLocaleTimeString("fr-FR",{
+        hour:"2-digit",
+        minute:"2-digit"
+      });
+
+  } catch(e) {
+    console.error(e);
+    $("status").textContent = "● Hors ligne";
+    $("live").innerHTML =
+      '<div class="card empty">Impossible de contacter le serveur.</div>';
+  }
 }
+
+/* Navigation */
 
 document.querySelectorAll("nav button").forEach(button=>{
- button.addEventListener("click",()=>{
-  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===button));
-  ["scores","agenda","favoris"].forEach(id=>$(id).hidden=id!==button.dataset.tab);
- });
+  button.addEventListener("click",()=>{
+    document.querySelectorAll("nav button").forEach(b=>{
+      b.classList.toggle("active",b===button);
+    });
+
+    ["scores","agenda","favoris"].forEach(id=>{
+      $(id).hidden = id!==button.dataset.tab;
+    });
+  });
 });
 
-const KEY="rl-live-favorites";
-function getFavorites(){return JSON.parse(localStorage.getItem(KEY)||"[]");}
-function renderFavorites(){$("favoritesList").textContent=getFavorites().join(" · ")||"Aucun favori";}
+/* Favoris */
+
+const KEY = "rl-live-favorites";
+
+function getFavorites() {
+  return JSON.parse(localStorage.getItem(KEY)||"[]");
+}
+
+function renderFavorites() {
+  $("favoritesList").textContent =
+    getFavorites().join(" · ") || "Aucun favori";
+}
+
 $("save").addEventListener("click",()=>{
- const value=$("teamInput").value.trim();
- if(!value)return;
- const list=getFavorites();
- if(!list.includes(value))list.push(value);
- localStorage.setItem(KEY,JSON.stringify(list));
- $("teamInput").value="";
- renderFavorites();
+  const value = $("teamInput").value.trim();
+  if(!value) return;
+
+  const list = getFavorites();
+
+  if(!list.includes(value)) list.push(value);
+
+  localStorage.setItem(KEY,JSON.stringify(list));
+  $("teamInput").value = "";
+  renderFavorites();
 });
+
 renderFavorites();
+
+/* Notifications Push */
+
+function urlBase64ToUint8Array(value) {
+  const padding = "=".repeat((4-value.length%4)%4);
+
+  const raw = atob(
+    (value+padding).replace(/-/g,"+").replace(/_/g,"/")
+  );
+
+  return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+}
+
+async function enablePush() {
+  const button = $("enablePush");
+
+  try {
+    if(!("serviceWorker" in navigator) || !("PushManager" in window)) {
+      throw Error("Notifications non prises en charge.");
+    }
+
+    const standalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      navigator.standalone;
+
+    if(!standalone) {
+      alert(
+        "Sur iPhone : ajoute RL Live à l'écran d'accueil avec le bouton Partager, puis ouvre l'application depuis son icône."
+      );
+      return;
+    }
+
+    button.disabled = true;
+
+    const registration = await navigator.serviceWorker.ready;
+
+    const permission = await Notification.requestPermission();
+
+    if(permission!=="granted") {
+      throw Error("Permission de notification refusée.");
+    }
+
+    let subscription =
+      await registration.pushManager.getSubscription();
+
+    if(!subscription) {
+      subscription = await registration.pushManager.subscribe({
+        userVisibleOnly:true,
+        applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
+      });
+    }
+
+    const response = await fetch(API+"/subscribe",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(subscription)
+    });
+
+    if(!response.ok) {
+      throw Error("Erreur serveur : "+response.status);
+    }
+
+    button.textContent = "✓ Notifications activées";
+    alert("Notifications RL Live activées !");
+
+  } catch(error) {
+    console.error(error);
+    alert("Impossible d'activer les notifications : "+error.message);
+    button.disabled = false;
+  }
+}
+
+$("enablePush").addEventListener("click",enablePush);
+
+/* Démarrage */
+
 load();
 setInterval(load,60000);
 
-if("serviceWorker"in navigator){
- window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+if("serviceWorker" in navigator) {
+  window.addEventListener("load",()=>{
+    navigator.serviceWorker.register("./sw.js").catch(console.error);
+  });
 }
 </script>
 </body>
