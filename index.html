@@ -8,6 +8,22 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>RL LIVE</title>
+  nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 4px calc(10px + env(safe-area-inset-bottom));
+  background: #11100d;
+  border-top: 1px solid #b88a32;
+}
+
+body {
+  padding-bottom: 90px;
+}
 <style>
 :root {
   color-scheme: dark;
