@@ -1,0 +1,16 @@
+RL LIVE — Version 0.1
+
+IMPORTANT : cette version est une maquette installable. Elle n'affiche pas encore de vrais scores en direct. Aucun score n'est inventé.
+
+Pour l'installer sur iPhone :
+1. Publie le contenu du dossier sur un hébergement HTTPS (GitHub Pages gratuit fonctionne).
+2. Ouvre l'adresse du site dans Safari sur l'iPhone.
+3. Bouton Partager > Sur l'écran d'accueil > Ajouter.
+
+Fichiers :
+- index.html : application
+- manifest.webmanifest : configuration PWA
+- sw.js : cache hors ligne
+- icon-192.png / icon-512.png : icônes
+
+Le widget natif iOS de type FotMob n'est pas inclus : une PWA ne peut pas créer de widget iOS natif.
