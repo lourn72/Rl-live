@@ -8,1064 +8,243 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>RL LIVE</title>
-
 <style>
-:root {
-  color-scheme: dark;
-  --bg:#101010;
-  --surface:#191919;
-  --surface2:#222222;
-  --line:#303030;
-  --muted:#999999;
-  --gold:#e4b84b;
-  --gold-light:#f5d783;
-  --green:#42d69b;
-  --red:#ff6565;
-}
-
-* {
-  box-sizing:border-box;
-  -webkit-tap-highlight-color:transparent;
-}
-
-body {
-  margin:0;
-  padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom));
-  background:var(--bg);
-  color:#f5f5f5;
-  font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-}
-
-main {
-  max-width:700px;
-  margin:auto;
-  min-height:100vh;
-}
-
-button {
-  font:inherit;
-  cursor:pointer;
-}
-
-header {
-  padding:19px 17px 15px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid var(--line);
-}
-
-.brand {
-  font-size:25px;
-  font-weight:950;
-  letter-spacing:-1px;
-}
-
-.brand span {
-  color:var(--gold);
-}
-
-.header-subtitle {
-  color:var(--muted);
-  font-size:11px;
-  margin-top:3px;
-}
-
-.header-live {
-  display:flex;
-  align-items:center;
-  gap:6px;
-  color:var(--muted);
-  font-size:11px;
-}
-
-.live-dot {
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--green);
-  box-shadow:0 0 8px #42d69b88;
-}
-
-/* Navigation principale */
-.bottom-nav {
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  z-index:1000;
-  display:flex;
-  justify-content:space-around;
-  background:#181818;
-  border-top:1px solid #333;
-  padding:8px 5px calc(8px + env(safe-area-inset-bottom));
-  backdrop-filter:blur(16px);
-}
-
-.bottom-nav button {
-  flex:1;
-  max-width:150px;
-  border:0;
-  background:transparent;
-  color:#858585;
-  padding:6px 2px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:4px;
-  font-size:10px;
-  font-weight:650;
-}
-
-.bottom-nav button .nav-icon {
-  font-size:20px;
-  line-height:22px;
-}
-
-.bottom-nav button.active {
-  color:var(--gold);
-}
-
-/* Pages */
-.page {
-  padding:0 13px 15px;
-}
-
-.page[hidden],
-.subpage[hidden] {
-  display:none;
-}
-
-.page-title {
-  font-size:22px;
-  font-weight:850;
-  margin:20px 3px 4px;
-  letter-spacing:-.5px;
-}
-
-.page-description {
-  color:var(--muted);
-  font-size:12px;
-  margin:0 3px 17px;
-}
-
-/* Sous-navigation des scores */
-.score-tabs {
-  display:flex;
-  gap:8px;
-  overflow-x:auto;
-  padding:3px 0 14px;
-  scrollbar-width:none;
-}
-
-.score-tabs::-webkit-scrollbar {
-  display:none;
-}
-
-.score-tabs button {
-  flex-shrink:0;
-  border:1px solid var(--line);
-  background:var(--surface);
-  color:#aaa;
-  padding:9px 16px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:750;
-}
-
-.score-tabs button.active {
-  background:var(--gold);
-  border-color:var(--gold);
-  color:#17130a;
-}
-
-/* Compétitions */
-.competition {
-  margin-bottom:13px;
-  overflow:hidden;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-}
-
-.competition-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:12px 13px;
-  background:#202020;
-  border-bottom:1px solid var(--line);
-  gap:10px;
-}
-
-.competition-name {
-  font-size:12px;
-  font-weight:800;
-  color:#eee;
-}
-
-.competition-subtitle {
-  color:var(--muted);
-  font-size:10px;
-  margin-top:3px;
-}
-
-.competition-star {
-  color:var(--gold);
-  font-size:16px;
-}
-
-/* Match */
-.match {
-  padding:12px 13px;
-  border-bottom:1px solid #2b2b2b;
-}
-
-.match:last-child {
-  border-bottom:0;
-}
-
-.match-meta {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  color:var(--muted);
-  font-size:10px;
-  margin-bottom:10px;
-}
-
-.match-status {
-  font-weight:850;
-  color:var(--gold);
-  letter-spacing:.3px;
-}
-
-.match-status.live {
-  color:var(--green);
-}
-
-.match-status.finished {
-  color:#aaa;
-}
-
-.match-teams {
-  display:grid;
-  grid-template-columns:minmax(0,1fr) 34px;
-  gap:5px 12px;
-  align-items:center;
-}
-
-.team-name {
-  min-width:0;
-  display:flex;
-  align-items:center;
-  gap:9px;
-  font-weight:700;
-  font-size:13px;
-}
-
-.team-initial {
-  width:27px;
-  height:27px;
-  flex-shrink:0;
-  border-radius:50%;
-  background:#34302a;
-  color:var(--gold-light);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:9px;
-  font-weight:900;
-}
-
-.team-name-text {
-  overflow:hidden;
-  text-overflow:ellipsis;
-  white-space:nowrap;
-}
-
-.team-score {
-  text-align:right;
-  font-size:16px;
-  font-weight:850;
-  font-variant-numeric:tabular-nums;
-}
-
-.match-footer {
-  display:flex;
-  justify-content:flex-end;
-  margin-top:9px;
-}
-
-.match-favorite {
-  background:transparent;
-  border:0;
-  color:#777;
-  padding:2px 4px;
-  font-size:17px;
-}
-
-.match-favorite.selected {
-  color:var(--gold);
-}
-
-/* États vides */
-.empty {
-  padding:32px 16px;
-  text-align:center;
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  color:var(--muted);
-  line-height:1.6;
-}
-
-.empty-icon {
-  font-size:27px;
-  margin-bottom:8px;
-}
-
-/* Favoris */
-.form-card,
-.settings-card {
-  background:var(--surface);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:15px;
-  margin-bottom:13px;
-}
-
-input {
-  width:100%;
-  padding:13px;
-  background:#101010;
-  color:white;
-  border:1px solid #444;
-  border-radius:9px;
-  outline:none;
-  margin:9px 0;
-  font-size:14px;
-}
-
-input:focus {
-  border-color:var(--gold);
-}
-
-.primary-button {
-  width:100%;
-  padding:12px;
-  background:var(--gold);
-  color:#17130a;
-  border:0;
-  border-radius:9px;
-  font-weight:850;
-}
-
-.favorite-item {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:12px 2px;
-  border-bottom:1px solid var(--line);
-  font-weight:700;
-}
-
-.favorite-item:last-child {
-  border-bottom:0;
-}
-
-.remove-favorite {
-  border:0;
-  background:transparent;
-  color:#999;
-  padding:5px 10px;
-  font-size:17px;
-}
-
-/* Paramètres */
-.settings-title {
-  font-size:13px;
-  font-weight:850;
-  color:var(--gold);
-  margin:4px 0 12px;
-}
-
-.setting-line {
-  padding:13px 0;
-  border-bottom:1px solid var(--line);
-}
-
-.setting-line:last-child {
-  border-bottom:0;
-}
-
-.setting-name {
-  font-weight:750;
-  margin-bottom:5px;
-}
-
-.setting-description {
-  color:var(--muted);
-  font-size:12px;
-  line-height:1.5;
-}
-
-#notificationState {
-  color:var(--gold-light);
-  font-weight:750;
-  margin:7px 0;
-}
-
-#enablePush {
-  margin-top:12px;
-}
-
-.updated {
-  color:var(--muted);
-  font-size:10px;
-  text-align:right;
-  padding:5px 2px 12px;
-}
-
-@media (min-width:650px) {
-  .page {
-    padding-left:20px;
-    padding-right:20px;
-  }
-}
+:root{color-scheme:dark;--bg:#101010;--surface:#191919;--surface2:#222;--line:#303030;--muted:#999;--gold:#e4b84b;--green:#42d69b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom));background:var(--bg);color:#f5f5f5;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:700px;margin:auto;min-height:100vh}
+header{padding:18px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
+.brand{font-size:25px;font-weight:950;letter-spacing:-1px}.brand span{color:var(--gold)}
+.subtitle{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:1px}
+.header-label{font-size:11px;color:var(--muted)}
+.page{padding:0 13px 18px}.page[hidden],.subpage[hidden]{display:none}
+h1{font-size:23px;margin:20px 3px 4px;letter-spacing:-.5px}
+.description{font-size:12px;color:var(--muted);margin:0 3px 17px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 14px;scrollbar-width:none}
+.tabs button{flex-shrink:0;border:1px solid var(--line);background:var(--surface);color:#aaa;padding:9px 16px;border-radius:20px;font-weight:750;font-size:12px}
+.tabs button.active{background:var(--gold);border-color:var(--gold);color:#17130a}
+.competition{margin-bottom:13px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.competition-head{padding:12px 13px;background:var(--surface2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.competition-name{font-weight:800;font-size:12px}.competition-count{font-size:10px;color:var(--muted);margin-top:3px}.star{color:var(--gold)}
+.match{padding:12px 13px;border-bottom:1px solid #2b2b2b;cursor:pointer}
+.match:last-child{border-bottom:0}
+.match-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;margin-bottom:10px}
+.status{font-weight:850;color:var(--gold)}.status.live{color:var(--green)}
+.teams{display:grid;grid-template-columns:minmax(0,1fr) 35px;gap:7px 12px;align-items:center}
+.team{display:flex;align-items:center;gap:9px;font-weight:700;min-width:0}
+.initial{width:27px;height:27px;flex-shrink:0;border-radius:50%;background:#34302a;color:#f5d783;display:grid;place-items:center;font-size:9px;font-weight:900}
+.team-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.score{text-align:right;font-size:16px;font-weight:850;font-variant-numeric:tabular-nums}
+.match-actions{display:flex;justify-content:flex-end;margin-top:7px}
+.favorite{background:none;border:0;color:#888;font-size:18px;padding:2px 5px}
+.favorite.selected{color:var(--gold)}
+.empty{padding:28px 15px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--muted);line-height:1.6}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:13px}
+.section-title{font-size:12px;font-weight:850;color:var(--gold);margin:2px 0 12px}
+input{width:100%;padding:13px;background:#101010;color:white;border:1px solid #444;border-radius:9px;margin:8px 0;font-size:14px}
+.primary{width:100%;padding:12px;background:var(--gold);color:#17130a;border:0;border-radius:9px;font-weight:850}
+.favorite-item,.setting-line{padding:13px 0;border-bottom:1px solid var(--line)}
+.favorite-item:last-child,.setting-line:last-child{border-bottom:0}
+.favorite-item{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.remove{border:0;background:none;color:#aaa;font-size:19px}
+.setting-name{font-weight:750;margin-bottom:5px}.setting-desc{font-size:12px;color:var(--muted);line-height:1.5}
+#notificationState{color:var(--gold);font-weight:750;margin:7px 0}
+.updated{text-align:right;color:var(--muted);font-size:10px;padding:8px 2px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;background:#181818;border-top:1px solid #333;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+.bottom-nav button{flex:1;max-width:150px;border:0;background:none;color:#858585;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700}
+.bottom-nav button.active{color:var(--gold)}.nav-icon{font-size:20px;line-height:22px}
+@media(min-width:650px){.page{padding-left:20px;padding-right:20px}}
 </style>
 </head>
-
 <body>
 <main>
-
 <header>
-  <div>
-    <div class="brand">RL <span>LIVE</span></div>
-    <div class="header-subtitle">ROCKET LEAGUE ESPORT</div>
-  </div>
-  <div class="header-live">
-    <span class="live-dot"></span>
-    ESPORT
-  </div>
+ <div><div class="brand">RL <span>LIVE</span></div><div class="subtitle">ROCKET LEAGUE ESPORT</div></div>
+ <div class="header-label">ESPORT</div>
 </header>
 
-<!-- SCORES -->
 <section class="page" id="scores">
-  <h1 class="page-title">Scores</h1>
-  <p class="page-description">Toute l'actualité Rocket League en direct.</p>
-
-  <div class="score-tabs">
-    <button class="active" data-score-tab="live">En direct</button>
-    <button data-score-tab="past">Résultats</button>
-  </div>
-
-  <div class="subpage" id="score-live">
-    <div id="live">
-      <div class="empty">Chargement des matchs…</div>
-    </div>
-  </div>
-
-  <div class="subpage" id="score-past" hidden>
-    <div id="past">
-      <div class="empty">Chargement des résultats…</div>
-    </div>
-  </div>
-
-  <div class="updated" id="updated"></div>
+ <h1>Scores</h1><p class="description">Les compétitions Rocket League en direct.</p>
+ <div class="tabs">
+  <button class="active" data-score-tab="live">En direct</button>
+  <button data-score-tab="past">Résultats</button>
+ </div>
+ <div id="score-live"><div id="live"><div class="empty">Chargement…</div></div></div>
+ <div id="score-past" hidden><div id="past"></div></div>
+ <div class="updated" id="updated"></div>
 </section>
 
-<!-- AGENDA -->
 <section class="page" id="agenda" hidden>
-  <h1 class="page-title">Calendrier</h1>
-  <p class="page-description">Les prochaines rencontres programmées.</p>
-
-  <div id="upcoming">
-    <div class="empty">Chargement du calendrier…</div>
-  </div>
+ <h1>Calendrier</h1><p class="description">Les prochaines rencontres programmées.</p>
+ <div id="upcoming"><div class="empty">Chargement…</div></div>
 </section>
 
-<!-- FAVORIS -->
 <section class="page" id="favoris" hidden>
-  <h1 class="page-title">Favoris</h1>
-  <p class="page-description">Retrouve facilement tes équipes préférées.</p>
-
-  <div class="form-card">
-    <div class="settings-title">AJOUTER UNE ÉQUIPE</div>
-    <input id="teamInput" placeholder="Ex : Karmine Corp">
-    <button id="save" class="primary-button">+ Ajouter aux favoris</button>
-  </div>
-
-  <div class="settings-title">MES ÉQUIPES</div>
-  <div class="form-card" id="favoritesList">
-    <div class="empty">Aucune équipe favorite pour le moment.</div>
-  </div>
-
-  <div class="settings-title">MATCHS DES FAVORIS</div>
-  <div id="favoriteMatches">
-    <div class="empty">Ajoute des équipes pour retrouver leurs matchs ici.</div>
-  </div>
+ <h1>Favoris</h1><p class="description">Tes équipes préférées et leurs rencontres.</p>
+ <div class="card">
+  <div class="section-title">AJOUTER UNE ÉQUIPE</div>
+  <input id="teamInput" placeholder="Ex : Karmine Corp">
+  <button class="primary" id="save">+ Ajouter aux favoris</button>
+ </div>
+ <div class="section-title">MES ÉQUIPES</div>
+ <div class="card" id="favoritesList"></div>
+ <div class="section-title">MATCHS DES FAVORIS</div>
+ <div id="favoriteMatches"></div>
 </section>
 
-<!-- PARAMÈTRES -->
 <section class="page" id="parametres" hidden>
-  <h1 class="page-title">Paramètres</h1>
-  <p class="page-description">Personnalise ton expérience RL LIVE.</p>
-
-  <div class="settings-card">
-    <div class="settings-title">NOTIFICATIONS</div>
-
-    <div class="setting-line">
-      <div class="setting-name">État des notifications</div>
-      <div id="notificationState">Vérification…</div>
-      <div class="setting-description">
-        Alertes lorsqu'un match commence ou lorsqu'un score évolue.
-      </div>
-    </div>
-
-    <div class="setting-line">
-      <div class="setting-name">Notifications push</div>
-      <div class="setting-description">
-        Reçois les alertes RL LIVE même lorsque l'application est fermée.
-      </div>
-      <button id="enablePush" class="primary-button">
-        🔔 Activer les notifications
-      </button>
-    </div>
-
-    <div class="setting-line">
-      <div class="setting-name">Réglages iPhone</div>
-      <div class="setting-description">
-        Si les alertes ne fonctionnent plus, vérifie dans Réglages → Notifications → RL LIVE que les notifications sont autorisées.
-      </div>
-    </div>
+ <h1>Paramètres</h1><p class="description">Personnalise ton expérience RL LIVE.</p>
+ <div class="card">
+  <div class="section-title">NOTIFICATIONS</div>
+  <div class="setting-line">
+   <div class="setting-name">État des notifications</div>
+   <div id="notificationState">Vérification…</div>
+   <div class="setting-desc">Alertes Rocket League même lorsque l'application est fermée.</div>
   </div>
-
-  <div class="settings-card">
-    <div class="settings-title">APPLICATION</div>
-    <div class="setting-line">
-      <div class="setting-name">RL LIVE</div>
-      <div class="setting-description">
-        Suivi des compétitions Rocket League · Données PandaScore.
-      </div>
-    </div>
-    <div class="setting-line">
-      <div class="setting-name">Actualisation</div>
-      <div class="setting-description">
-        Les données affichées sont actualisées automatiquement toutes les 20 secondes.
-      </div>
-    </div>
+  <div class="setting-line">
+   <div class="setting-name">Notifications push</div>
+   <div class="setting-desc">Active les alertes sur ton iPhone.</div>
+   <button class="primary" id="enablePush" style="margin-top:12px">🔔 Activer les notifications</button>
   </div>
+  <div class="setting-line">
+   <div class="setting-name">Réglages iPhone</div>
+   <div class="setting-desc">Ajoute RL LIVE à l'écran d'accueil. Si les alertes sont bloquées, vérifie Réglages → Notifications.</div>
+  </div>
+ </div>
+ <div class="card">
+  <div class="section-title">APPLICATION</div>
+  <div class="setting-line"><div class="setting-name">Données</div><div class="setting-desc">Données fournies par PandaScore via le serveur RL LIVE.</div></div>
+  <div class="setting-line"><div class="setting-name">Actualisation</div><div class="setting-desc">Toutes les 20 secondes.</div></div>
+ </div>
 </section>
-
 </main>
 
-<!-- BARRE DE NAVIGATION -->
 <nav class="bottom-nav">
-  <button class="active" data-page="scores">
-    <span class="nav-icon">▤</span>
-    Scores
-  </button>
-  <button data-page="agenda">
-    <span class="nav-icon">▦</span>
-    Agenda
-  </button>
-  <button data-page="favoris">
-    <span class="nav-icon">☆</span>
-    Favoris
-  </button>
-  <button data-page="parametres">
-    <span class="nav-icon">⚙</span>
-    Réglages
-  </button>
+ <button class="active" data-page="scores"><span class="nav-icon">▤</span>Scores</button>
+ <button data-page="agenda"><span class="nav-icon">▦</span>Agenda</button>
+ <button data-page="favoris"><span class="nav-icon">☆</span>Favoris</button>
+ <button data-page="parametres"><span class="nav-icon">⚙</span>Réglages</button>
 </nav>
 
 <script>
-const API = "https://rllive.duckdns.org";
-
-const VAPID_PUBLIC_KEY =
-"BCVP3mSntrWPbhqHn2EvNb_P9xCdAmT22gbFRWHzb8pndMrg8v5AgNQuJxKWYAYLvAz84pyhitA52HgJ4gmBMQ4";
-
-const $ = id => document.getElementById(id);
-
-const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
-}[c]));
-
-let matchesCache = {
-  live:[],
-  upcoming:[],
-  past:[]
-};
-
-/* DONNÉES DES MATCHS */
-
-function teamList(m) {
-  return (m.opponents || [])
-    .slice(0,2)
-    .map(x=>x.opponent || {});
+const API="https://rllive.duckdns.org";
+const VAPID_PUBLIC_KEY="BCVP3mSntrWPbhqHn2EvNb_P9xCdAmT22gbFRWHzb8pndMrg8v5AgNQuJxKWYAYLvAz84pyhitA52HgJ4gmBMQ4";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cache={live:[],upcoming:[],past:[]};
+const FAVORITES_KEY="rl-live-favorites";
+function getFavorites(){try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]")}catch{return []}}
+function saveFavorites(a){localStorage.setItem(FAVORITES_KEY,JSON.stringify(a))}
+function teams(m){return (m.opponents||[]).slice(0,2).map(x=>x.opponent||{})}
+function score(m,t){return (m.results||[]).find(x=>x.team_id===t.id)?.score??"—"}
+function initials(t){return String(t.acronym||t.name||"?").slice(0,3).toUpperCase()}
+function card(m,type){
+ const [a,b]=teams(m);
+ const A=a||{name:"Équipe inconnue"},B=b||{name:"Équipe inconnue"};
+ const date=m.begin_at||m.scheduled_at||m.end_at;
+ const dateText=date?new Date(date).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"Date inconnue";
+ const fav=getFavorites().some(n=>[A.name,B.name].some(t=>t&&t.toLowerCase()===n.toLowerCase()));
+ const status=type==="live"?"● EN DIRECT":type==="past"?"TERMINÉ":"À VENIR";
+ return `<article class="match" data-match-id="${esc(m.id)}" tabindex="0">
+ <div class="match-meta"><span class="status ${type==="live"?"live":""}">${status}</span><span>${esc(dateText)}</span></div>
+ <div class="teams">
+  <div class="team"><span class="initial">${esc(initials(A))}</span><span class="team-name">${esc(A.name||"Inconnu")}</span></div><div class="score">${esc(score(m,A))}</div>
+  <div class="team"><span class="initial">${esc(initials(B))}</span><span class="team-name">${esc(B.name||"Inconnu")}</span></div><div class="score">${esc(score(m,B))}</div>
+ </div>
+ <div class="match-actions"><button class="favorite ${fav?"selected":""}" data-match-favorite="${esc(A.name||"")}" aria-label="Favori">${fav?"★":"☆"}</button></div>
+ </article>`;
 }
-
-function score(m,t) {
-  const result = (m.results || [])
-    .find(x=>x.team_id===t.id);
-
-  return result?.score ?? "—";
+function render(id,list,type,message){
+ const el=$(id);
+ if(!list?.length){el.innerHTML=`<div class="empty">🏎️<br>${message}</div>`;return}
+ const groups=new Map();
+ list.forEach(m=>{const name=m.tournament?.name||m.league?.name||"Rocket League";if(!groups.has(name))groups.set(name,[]);groups.get(name).push(m)});
+ el.innerHTML=[...groups].map(([name,items])=>`<div class="competition">
+ <div class="competition-head"><div><div class="competition-name">${esc(name)}</div><div class="competition-count">${items.length} rencontre${items.length>1?"s":""}</div></div><span class="star">★</span></div>
+ ${items.map(m=>card(m,type)).join("")}</div>`).join("");
 }
-
-function initials(team) {
-  const name = team.acronym || team.name || "?";
-  return name.slice(0,3).toUpperCase();
+function renderFavorites(){
+ const list=getFavorites();
+ $("favoritesList").innerHTML=list.length?list.map(n=>`<div class="favorite-item"><span>★ ${esc(n)}</span><button class="remove" data-remove="${esc(n)}">×</button></div>`).join(""):'<div class="empty">Aucune équipe favorite.</div>';
+ const all=[...cache.live,...cache.upcoming,...cache.past];
+ const found=all.filter(m=>teams(m).some(t=>list.some(n=>n.toLowerCase()===String(t.name||"").toLowerCase())));
+ render("favoriteMatches",found,"upcoming","Aucun match trouvé pour tes favoris.");
 }
-
-function matchDate(m) {
-  return m.begin_at || m.scheduled_at || m.end_at || null;
-}
-
-function statusText(m,type) {
-  if(type==="live") return "● EN DIRECT";
-  if(type==="past") return "TERMINÉ";
-  return "À VENIR";
-}
-
-function matchCard(m,type) {
-  const teams = teamList(m);
-
-  const a = teams[0] || {name:"Équipe inconnue"};
-  const b = teams[1] || {name:"Équipe inconnue"};
-
-  const tournament =
-    m.tournament?.name ||
-    m.league?.name ||
-    "Rocket League";
-
-  const date = matchDate(m);
-
-  const dateText = date
-    ? new Date(date).toLocaleString("fr-FR",{
-        day:"2-digit",
-        month:"short",
-        hour:"2-digit",
-        minute:"2-digit"
-      })
-    : "Date inconnue";
-
-  const statusClass =
-    type==="live" ? "live" :
-    type==="past" ? "finished" : "";
-
-  const isFavorite = getFavorites().some(name=>
-    [a.name,b.name].some(team=>
-      team && team.toLowerCase()===name.toLowerCase()
-    )
-  );
-
-  return `
-  <article class="match">
-    <div class="match-meta">
-      <span class="match-status ${statusClass}">
-        ${statusText(m,type)}
-      </span>
-      <span>${esc(dateText)}</span>
-    </div>
-
-    <div class="match-teams">
-      <div class="team-name">
-        <span class="team-initial">${esc(initials(a))}</span>
-        <span class="team-name-text">${esc(a.name || "Inconnu")}</span>
-      </div>
-      <div class="team-score">${esc(score(m,a))}</div>
-
-      <div class="team-name">
-        <span class="team-initial">${esc(initials(b))}</span>
-        <span class="team-name-text">${esc(b.name || "Inconnu")}</span>
-      </div>
-      <div class="team-score">${esc(score(m,b))}</div>
-    </div>
-
-    <div class="match-footer">
-      <button
-        class="match-favorite ${isFavorite ? "selected" : ""}"
-        data-match-favorite="${esc(a.name || "")}"
-        aria-label="Ajouter ${esc(a.name || "équipe")} aux favoris"
-      >${isFavorite ? "★" : "☆"}</button>
-    </div>
-  </article>`;
-}
-
-/* REGROUPEMENT PAR COMPÉTITION */
-
-function renderMatches(id,matches,type,emptyMessage) {
-  const container = $(id);
-
-  if(!matches || !matches.length) {
-    container.innerHTML = `
-      <div class="empty">
-        <div class="empty-icon">🏎️</div>
-        ${emptyMessage}
-      </div>`;
-    return;
-  }
-
-  const groups = new Map();
-
-  matches.forEach(match=>{
-    const name =
-      match.tournament?.name ||
-      match.league?.name ||
-      "Rocket League";
-
-    if(!groups.has(name)) groups.set(name,[]);
-    groups.get(name).push(match);
-  });
-
-  container.innerHTML = [...groups.entries()].map(([name,list])=>`
-    <div class="competition">
-      <div class="competition-header">
-        <div>
-          <div class="competition-name">${esc(name)}</div>
-          <div class="competition-subtitle">
-            ${list.length} rencontre${list.length>1 ? "s" : ""}
-          </div>
-        </div>
-        <span class="competition-star">★</span>
-      </div>
-      ${list.map(match=>matchCard(match,type)).join("")}
-    </div>
-  `).join("");
-}
-
-/* FAVORIS */
-
-const KEY = "rl-live-favorites";
-
-function getFavorites() {
-  try {
-    return JSON.parse(localStorage.getItem(KEY) || "[]");
-  } catch {
-    return [];
-  }
-}
-
-function saveFavorites(list) {
-  localStorage.setItem(KEY,JSON.stringify(list));
-}
-
-function renderFavorites() {
-  const list = getFavorites();
-
-  $("favoritesList").innerHTML = list.length
-    ? list.map(name=>`
-        <div class="favorite-item">
-          <span>★ ${esc(name)}</span>
-          <button class="remove-favorite" data-remove="${esc(name)}">×</button>
-        </div>
-      `).join("")
-    : '<div class="empty">Aucune équipe favorite pour le moment.</div>';
-
-  const allMatches = [
-    ...matchesCache.live,
-    ...matchesCache.upcoming,
-    ...matchesCache.past
-  ];
-
-  const favoriteMatches = allMatches.filter(m=>
-    teamList(m).some(team=>
-      list.some(name=>
-        name.toLowerCase() ===
-        String(team.name || "").toLowerCase()
-      )
-    )
-  );
-
-  renderMatches(
-    "favoriteMatches",
-    favoriteMatches,
-    "upcoming",
-    "Aucun match trouvé pour tes équipes favorites."
-  );
-}
-
 $("save").addEventListener("click",()=>{
-  const value = $("teamInput").value.trim();
-  if(!value) return;
-
-  const list = getFavorites();
-
-  if(!list.some(name=>name.toLowerCase()===value.toLowerCase())) {
-    list.push(value);
-  }
-
-  saveFavorites(list);
-  $("teamInput").value = "";
+ const value=$("teamInput").value.trim();if(!value)return;
+ const list=getFavorites();if(!list.some(n=>n.toLowerCase()===value.toLowerCase()))list.push(value);
+ saveFavorites(list);$("teamInput").value="";renderFavorites();
+});
+$("favoritesList").addEventListener("click",e=>{
+ const b=e.target.closest("[data-remove]");if(!b)return;
+ saveFavorites(getFavorites().filter(n=>n!==b.dataset.remove));renderFavorites();
+});
+document.addEventListener("click",e=>{
+ const fav=e.target.closest("[data-match-favorite]");
+ if(fav){e.stopPropagation();const name=fav.dataset.matchFavorite;let list=getFavorites();
+ if(list.some(n=>n.toLowerCase()===name.toLowerCase()))list=list.filter(n=>n.toLowerCase()!==name.toLowerCase());else list.push(name);
+ saveFavorites(list);renderFavorites();return}
+ const m=e.target.closest("[data-match-id]");if(!m)return;
+ const selected=[...cache.live,...cache.upcoming,...cache.past].find(x=>String(x.id)===m.dataset.matchId);
+ if(selected){sessionStorage.setItem("rl-live-selected-match",JSON.stringify(selected));location.href="./match.html"}
+});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-match-id]")){e.preventDefault();e.target.click()}});
+async function load(){
+ try{
+  const data=await Promise.all(["live","upcoming","past"].map(async endpoint=>{
+   const r=await fetch(API+"/"+endpoint,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return r.json();
+  }));
+  cache={live:data[0],upcoming:data[1],past:data[2]};
+  render("live",cache.live,"live","Aucun match en direct actuellement.");
+  render("upcoming",cache.upcoming,"upcoming","Aucun match à venir annoncé.");
+  render("past",cache.past.slice(0,20),"past","Aucun résultat disponible.");
+  $("updated").textContent="Actualisé à "+new Date().toLocaleTimeString("fr-FR");
   renderFavorites();
-});
-
-$("favoritesList").addEventListener("click",event=>{
-  const button = event.target.closest("[data-remove]");
-  if(!button) return;
-
-  const name = button.dataset.remove;
-  saveFavorites(getFavorites().filter(x=>x!==name));
-  renderFavorites();
-});
-
-document.addEventListener("click",event=>{
-  const button = event.target.closest("[data-match-favorite]");
-  if(!button) return;
-
-  const name = button.dataset.matchFavorite;
-  if(!name) return;
-
-  const list = getFavorites();
-
-  if(list.some(x=>x.toLowerCase()===name.toLowerCase())) {
-    saveFavorites(list.filter(x=>x.toLowerCase()!==name.toLowerCase()));
-  } else {
-    list.push(name);
-    saveFavorites(list);
-  }
-
-  renderFavorites();
-});
-
-/* CHARGEMENT API */
-
-async function load() {
-  try {
-    const data = await Promise.all(
-      ["live","upcoming","past"].map(async endpoint=>{
-        const response = await fetch(API+"/"+endpoint,{
-          cache:"no-store"
-        });
-
-        if(!response.ok) {
-          throw Error("HTTP "+response.status);
-        }
-
-        return response.json();
-      })
-    );
-
-    matchesCache.live = data[0];
-    matchesCache.upcoming = data[1];
-    matchesCache.past = data[2];
-
-    renderMatches(
-      "live",
-      matchesCache.live,
-      "live",
-      "Aucun match en direct actuellement."
-    );
-
-    renderMatches(
-      "upcoming",
-      matchesCache.upcoming,
-      "upcoming",
-      "Aucun match à venir annoncé."
-    );
-
-    renderMatches(
-      "past",
-      matchesCache.past.slice(0,20),
-      "past",
-      "Aucun résultat disponible."
-    );
-
-    $("updated").textContent =
-      "Dernière actualisation : "+
-      new Date().toLocaleTimeString("fr-FR",{
-        hour:"2-digit",
-        minute:"2-digit",
-        second:"2-digit"
-      });
-
-    renderFavorites();
-
-  } catch(error) {
-    console.error(error);
-
-    $("live").innerHTML =
-      '<div class="empty">Impossible de contacter le serveur.</div>';
-
-    $("updated").textContent = "Connexion indisponible";
-  }
+ }catch(e){console.error(e);$("live").innerHTML='<div class="empty">Impossible de contacter le serveur.</div>';$("updated").textContent="Connexion indisponible"}
 }
-
-/* NAVIGATION PRINCIPALE */
-
-document.querySelectorAll(".bottom-nav button").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const page = button.dataset.page;
-
-    document.querySelectorAll(".bottom-nav button").forEach(b=>{
-      b.classList.toggle("active",b===button);
-    });
-
-    ["scores","agenda","favoris","parametres"].forEach(id=>{
-      $(id).hidden = id!==page;
-    });
-
-    if(page==="parametres") refreshNotificationState();
-    if(page==="favoris") renderFavorites();
-  });
-});
-
-/* SOUS-NAVIGATION SCORES */
-
-document.querySelectorAll("[data-score-tab]").forEach(button=>{
-  button.addEventListener("click",()=>{
-    const tab = button.dataset.scoreTab;
-
-    document.querySelectorAll("[data-score-tab]").forEach(b=>{
-      b.classList.toggle("active",b===button);
-    });
-
-    $("score-live").hidden = tab!=="live";
-    $("score-past").hidden = tab!=="past";
-  });
-});
-
-/* NOTIFICATIONS */
-
-function urlBase64ToUint8Array(value) {
-  const padding = "=".repeat((4-value.length%4)%4);
-
-  const raw = atob(
-    (value+padding).replace(/-/g,"+").replace(/_/g,"/")
-  );
-
-  return Uint8Array.from(
-    [...raw].map(c=>c.charCodeAt(0))
-  );
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{
+ const page=b.dataset.page;
+ document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x===b));
+ ["scores","agenda","favoris","parametres"].forEach(id=>$(id).hidden=id!==page);
+ if(page==="parametres")refreshNotificationState();if(page==="favoris")renderFavorites();
+}));
+document.querySelectorAll("[data-score-tab]").forEach(b=>b.addEventListener("click",()=>{
+ const tab=b.dataset.scoreTab;
+ document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ $("score-live").hidden=tab!=="live";$("score-past").hidden=tab!=="past";
+}));
+function urlBase64ToUint8Array(value){
+ const padding="=".repeat((4-value.length%4)%4);
+ const raw=atob((value+padding).replace(/-/g,"+").replace(/_/g,"/"));
+ return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
 }
-
-async function refreshNotificationState() {
-  if(!("Notification" in window)) {
-    $("notificationState").textContent =
-      "Non prises en charge sur cet appareil";
-    return;
-  }
-
-  const permission = Notification.permission;
-
-  if(permission==="granted") {
-    try {
-      const registration = await navigator.serviceWorker.ready;
-      const subscription =
-        await registration.pushManager.getSubscription();
-
-      $("notificationState").textContent = subscription
-        ? "✓ Activées sur cet appareil"
-        : "Autorisation accordée, abonnement absent";
-
-    } catch {
-      $("notificationState").textContent =
-        "Autorisation accordée";
-    }
-
-  } else if(permission==="denied") {
-    $("notificationState").textContent =
-      "Bloquées dans les réglages iPhone";
-  } else {
-    $("notificationState").textContent =
-      "Pas encore activées";
-  }
+async function refreshNotificationState(){
+ if(!("Notification"in window)){$("notificationState").textContent="Non prises en charge";return}
+ if(Notification.permission==="denied"){$("notificationState").textContent="Bloquées dans les réglages iPhone";return}
+ if(Notification.permission!=="granted"){$("notificationState").textContent="Pas encore activées";return}
+ try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();$("notificationState").textContent=sub?"✓ Activées sur cet appareil":"Autorisation accordée, abonnement absent"}catch{$("notificationState").textContent="Autorisation accordée"}
 }
-
-async function enablePush() {
-  const button = $("enablePush");
-
-  try {
-    if(!("serviceWorker" in navigator) ||
-       !("PushManager" in window)) {
-      throw Error("Notifications non prises en charge.");
-    }
-
-    const standalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      navigator.standalone;
-
-    if(!standalone) {
-      alert(
-        "Sur iPhone : ajoute RL LIVE à l'écran d'accueil avec le bouton Partager, puis ouvre l'application depuis son icône."
-      );
-      return;
-    }
-
-    button.disabled = true;
-    button.textContent = "Activation…";
-
-    const registration = await navigator.serviceWorker.ready;
-
-    const permission = await Notification.requestPermission();
-
-    if(permission!=="granted") {
-      throw Error("Permission de notification refusée.");
-    }
-
-    let subscription =
-      await registration.pushManager.getSubscription();
-
-    if(!subscription) {
-      subscription = await registration.pushManager.subscribe({
-        userVisibleOnly:true,
-        applicationServerKey:
-          urlBase64ToUint8Array(VAPID_PUBLIC_KEY)
-      });
-    }
-
-    const response = await fetch(API+"/subscribe",{
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify(subscription)
-    });
-
-    if(!response.ok) {
-      throw Error("Erreur serveur : "+response.status);
-    }
-
-    button.textContent = "✓ Notifications activées";
-
-    await refreshNotificationState();
-
-    alert("Notifications RL LIVE activées !");
-
-  } catch(error) {
-    console.error(error);
-
-    alert("Impossible d'activer les notifications : "+error.message);
-
-    button.disabled = false;
-    button.textContent = "🔔 Activer les notifications";
-  }
+async function enablePush(){
+ const button=$("enablePush");
+ try{
+  if(!("serviceWorker"in navigator)||!("PushManager"in window))throw Error("Notifications non prises en charge.");
+  const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(!standalone){alert("Sur iPhone : ajoute RL LIVE à l'écran d'accueil puis ouvre-le depuis son icône.");return}
+  button.disabled=true;button.textContent="Activation…";
+  const reg=await navigator.serviceWorker.ready;
+  const permission=await Notification.requestPermission();if(permission!=="granted")throw Error("Permission refusée.");
+  let sub=await reg.pushManager.getSubscription();
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
+  const response=await fetch(API+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)});
+  if(!response.ok)throw Error("Erreur serveur : "+response.status);
+  button.textContent="✓ Notifications activées";await refreshNotificationState();alert("Notifications RL LIVE activées !");
+ }catch(e){console.error(e);alert("Impossible d'activer les notifications : "+e.message);button.disabled=false;button.textContent="🔔 Activer les notifications"}
 }
-
 $("enablePush").addEventListener("click",enablePush);
-
-/* DÉMARRAGE */
-
-renderFavorites();
-load();
-
-setInterval(load,20000);
-
-if("serviceWorker" in navigator) {
-  window.addEventListener("load",()=>{
-    navigator.serviceWorker.register("./sw.js")
-      .then(()=>refreshNotificationState())
-      .catch(console.error);
-  });
-}
-
+renderFavorites();load();setInterval(load,20000);
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(refreshNotificationState).catch(console.error));
 refreshNotificationState();
 </script>
-
 </body>
 </html>
 ```
