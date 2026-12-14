@@ -47,6 +47,7 @@ button {
   padding:11px 15px;
   border-radius:12px;
   font-weight:700;
+  cursor:pointer;
 }
 button.active {background:#304779;border-color:var(--blue)}
 button:disabled {opacity:.6}
@@ -166,6 +167,7 @@ input {
 </main>
 
 <script>
+/* CONFIGURATION */
 const API = "https://rllive.duckdns.org";
 
 const VAPID_PUBLIC_KEY =
@@ -173,6 +175,7 @@ const VAPID_PUBLIC_KEY =
 
 const $ = id => document.getElementById(id);
 
+/* SÉCURITÉ HTML */
 const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({
   "&":"&amp;",
   "<":"&lt;",
@@ -181,6 +184,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({
   "'":"&#39;"
 }[c]));
 
+/* MATCHS */
 function teamList(m) {
   return (m.opponents || []).slice(0,2).map(x=>x.opponent || {});
 }
@@ -248,6 +252,7 @@ function display(id,matches,type,message) {
     : `<div class="card empty">${message}</div>`;
 }
 
+/* CHARGEMENT API */
 async function load() {
   try {
     const endpoints = ["live","upcoming","past"];
@@ -278,8 +283,7 @@ async function load() {
   }
 }
 
-/* Navigation */
-
+/* NAVIGATION */
 document.querySelectorAll("nav button").forEach(button=>{
   button.addEventListener("click",()=>{
     document.querySelectorAll("nav button").forEach(b=>{
@@ -292,12 +296,15 @@ document.querySelectorAll("nav button").forEach(button=>{
   });
 });
 
-/* Favoris */
-
+/* FAVORIS */
 const KEY = "rl-live-favorites";
 
 function getFavorites() {
-  return JSON.parse(localStorage.getItem(KEY)||"[]");
+  try {
+    return JSON.parse(localStorage.getItem(KEY)||"[]");
+  } catch {
+    return [];
+  }
 }
 
 function renderFavorites() {
@@ -320,8 +327,7 @@ $("save").addEventListener("click",()=>{
 
 renderFavorites();
 
-/* Notifications Push */
-
+/* NOTIFICATIONS PUSH */
 function urlBase64ToUint8Array(value) {
   const padding = "=".repeat((4-value.length%4)%4);
 
@@ -393,11 +399,13 @@ async function enablePush() {
 
 $("enablePush").addEventListener("click",enablePush);
 
-/* Démarrage */
-
+/* DÉMARRAGE */
 load();
+
+/* Actualisation des données toutes les 60 secondes */
 setInterval(load,60000);
 
+/* SERVICE WORKER */
 if("serviceWorker" in navigator) {
   window.addEventListener("load",()=>{
     navigator.serviceWorker.register("./sw.js").catch(console.error);
