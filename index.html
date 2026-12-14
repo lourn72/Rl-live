@@ -1,250 +1,410 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101010">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>RL LIVE</title>
+<meta name="theme-color" content="#111116">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<title>RL LIVE — Rocket League Esport</title>
 <style>
-:root{color-scheme:dark;--bg:#101010;--surface:#191919;--surface2:#222;--line:#303030;--muted:#999;--gold:#e4b84b;--green:#42d69b}
+:root{
+ --bg:#101015;--panel:#191a21;--panel2:#20212a;--panel3:#262832;--line:#30313b;
+ --text:#f4f4f7;--muted:#999ba8;--gold:#edbd58;--gold2:#ffda8b;--green:#4bd6a0;
+ --red:#ff6e76;--blue:#8baeff;--radius:17px; color-scheme:dark;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom));background:var(--bg);color:#f5f5f5;font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-main{max-width:700px;margin:auto;min-height:100vh}
-header{padding:18px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}
-.brand{font-size:25px;font-weight:950;letter-spacing:-1px}.brand span{color:var(--gold)}
-.subtitle{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:1px}
-.header-label{font-size:11px;color:var(--muted)}
-.page{padding:0 13px 18px}.page[hidden],.subpage[hidden]{display:none}
-h1{font-size:23px;margin:20px 3px 4px;letter-spacing:-.5px}
-.description{font-size:12px;color:var(--muted);margin:0 3px 17px}
-.tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 14px;scrollbar-width:none}
-.tabs button{flex-shrink:0;border:1px solid var(--line);background:var(--surface);color:#aaa;padding:9px 16px;border-radius:20px;font-weight:750;font-size:12px}
-.tabs button.active{background:var(--gold);border-color:var(--gold);color:#17130a}
-.competition{margin-bottom:13px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.competition-head{padding:12px 13px;background:var(--surface2);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.competition-name{font-weight:800;font-size:12px}.competition-count{font-size:10px;color:var(--muted);margin-top:3px}.star{color:var(--gold)}
-.match{padding:12px 13px;border-bottom:1px solid #2b2b2b;cursor:pointer}
-.match:last-child{border-bottom:0}
-.match-meta{display:flex;justify-content:space-between;gap:8px;color:var(--muted);font-size:10px;margin-bottom:10px}
-.status{font-weight:850;color:var(--gold)}.status.live{color:var(--green)}
-.teams{display:grid;grid-template-columns:minmax(0,1fr) 35px;gap:7px 12px;align-items:center}
-.team{display:flex;align-items:center;gap:9px;font-weight:700;min-width:0}
-.initial{width:27px;height:27px;flex-shrink:0;border-radius:50%;background:#34302a;color:#f5d783;display:grid;place-items:center;font-size:9px;font-weight:900}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% -180px,#292333 0,transparent 58%),var(--bg);color:var(--text);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(86px + env(safe-area-inset-bottom))}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#app{max-width:920px;margin:auto;min-height:100vh}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #ffffff12;background:#111116d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}
+.brand{border:0;background:none;color:var(--text);display:flex;align-items:center;gap:11px;padding:0;text-align:left}
+.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#ffe1a0,#c18b32);display:grid;place-items:center;color:#17130b;font-weight:1000;font-size:15px;box-shadow:0 5px 22px #edbd5833}
+.brand-name{font-weight:950;letter-spacing:-.7px;font-size:20px;line-height:1}
+.brand-name span{color:var(--gold)}
+.brand-sub{font-size:9px;letter-spacing:1.9px;color:var(--muted);margin-top:5px;font-weight:800}
+.top-actions{display:flex;align-items:center;gap:9px}
+.live-pill{display:flex;align-items:center;gap:7px;border:1px solid #4bd6a044;background:#4bd6a012;color:var(--green);border-radius:30px;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:.7px}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--gold);font-size:17px}
+main{padding:0 18px 22px}
+.page{display:none;animation:fade .18s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}
+.page-head{padding:25px 2px 17px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.eyebrow{font-size:10px;font-weight:900;letter-spacing:1.8px;color:var(--gold);text-transform:uppercase}
+h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
+.subtitle{color:var(--muted);font-size:12px;margin:0}
+.section{margin:16px 0 22px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 1px 11px}
+.section-head h2{font-size:15px;letter-spacing:-.25px;margin:0;font-weight:850}
+.section-link{border:0;background:none;color:var(--gold);font-size:11px;font-weight:850;padding:6px}
+.hero{position:relative;overflow:hidden;padding:22px;border-radius:22px;background:linear-gradient(120deg,#302638 0%,#1d202b 52%,#20201e 100%);border:1px solid #edbd5833;box-shadow:0 14px 40px #0003}
+.hero:after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-95px;top:-115px;border:1px solid #edbd5833;box-shadow:0 0 0 25px #edbd5808,0 0 0 55px #edbd5806}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.hero-label{font-size:10px;font-weight:950;letter-spacing:1.3px;color:var(--gold2)}
+.hero-copy{font-size:24px;line-height:1.12;letter-spacing:-.8px;font-weight:950;max-width:440px;margin:17px 0 7px;position:relative;z-index:1}
+.hero-copy span{color:var(--gold)}
+.hero-desc{font-size:12px;color:#c1bfca;max-width:420px;position:relative;z-index:1;margin:0 0 17px}
+.hero-actions{display:flex;gap:9px;position:relative;z-index:1;flex-wrap:wrap}
+.btn-primary,.btn-secondary{border-radius:11px;padding:11px 15px;font-size:11px;font-weight:900;border:1px solid transparent}
+.btn-primary{background:linear-gradient(135deg,#ffdc91,#d7a544);color:#1b160d}
+.btn-secondary{background:#ffffff0b;border-color:#ffffff20;color:var(--text)}
+.grid-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.statbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px}
+.stat-num{font-size:20px;font-weight:950;letter-spacing:-.7px}
+.stat-label{font-size:9px;color:var(--muted);letter-spacing:.8px;text-transform:uppercase;font-weight:800;margin-top:3px}
+.tabs{display:flex;gap:7px;overflow:auto;scrollbar-width:none;padding:2px 0 12px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;border:1px solid var(--line);border-radius:30px;background:var(--panel);color:var(--muted);padding:8px 14px;font-size:11px;font-weight:850}
+.tab.active{background:var(--gold);border-color:var(--gold);color:#1b160d}
+.match-group{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.group-head{padding:12px 14px;background:linear-gradient(90deg,#ffffff08,transparent);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.group-name{font-size:11px;font-weight:900}
+.group-count{font-size:10px;color:var(--muted);margin-top:2px}
+.group-star{color:var(--gold);font-size:15px}
+.match-card{display:grid;grid-template-columns:minmax(0,1fr) 68px;gap:8px;padding:14px;border-bottom:1px solid #ffffff0b;cursor:pointer;transition:background .15s}
+.match-card:last-child{border-bottom:0}
+.match-card:hover{background:#ffffff06}
+.match-info{min-width:0}
+.match-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:9px;color:var(--muted);font-weight:800;margin-bottom:9px}
+.status{letter-spacing:.7px}
+.status.live{color:var(--green)}
+.status.upcoming{color:var(--gold)}
+.status.past{color:var(--muted)}
+.status.live:before{content:"";display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin:0 6px 1px 0}
+.teams-line{display:grid;grid-template-columns:minmax(0,1fr) 29px;align-items:center;gap:6px 12px}
+.team-line{display:flex;align-items:center;gap:9px;min-width:0;font-size:12px;font-weight:800}
+.team-badge{width:26px;height:26px;flex:0 0 26px;border-radius:9px;background:linear-gradient(145deg,#38333c,#292a34);display:grid;place-items:center;color:var(--gold2);font-size:8px;font-weight:950;border:1px solid #ffffff12}
 .team-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.score{text-align:right;font-size:16px;font-weight:850;font-variant-numeric:tabular-nums}
-.match-actions{display:flex;justify-content:flex-end;margin-top:7px}
-.favorite{background:none;border:0;color:#888;font-size:18px;padding:2px 5px}
-.favorite.selected{color:var(--gold)}
-.empty{padding:28px 15px;text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--muted);line-height:1.6}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:13px}
-.section-title{font-size:12px;font-weight:850;color:var(--gold);margin:2px 0 12px}
-input{width:100%;padding:13px;background:#101010;color:white;border:1px solid #444;border-radius:9px;margin:8px 0;font-size:14px}
-.primary{width:100%;padding:12px;background:var(--gold);color:#17130a;border:0;border-radius:9px;font-weight:850}
-.favorite-item,.setting-line{padding:13px 0;border-bottom:1px solid var(--line)}
-.favorite-item:last-child,.setting-line:last-child{border-bottom:0}
-.favorite-item{display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.remove{border:0;background:none;color:#aaa;font-size:19px}
-.setting-name{font-weight:750;margin-bottom:5px}.setting-desc{font-size:12px;color:var(--muted);line-height:1.5}
-#notificationState{color:var(--gold);font-weight:750;margin:7px 0}
-.updated{text-align:right;color:var(--muted);font-size:10px;padding:8px 2px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;background:#181818;border-top:1px solid #333;padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
-.bottom-nav button{flex:1;max-width:150px;border:0;background:none;color:#858585;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;font-weight:700}
-.bottom-nav button.active{color:var(--gold)}.nav-icon{font-size:20px;line-height:22px}
-@media(min-width:650px){.page{padding-left:20px;padding-right:20px}}
+.team-score{text-align:right;font-size:16px;font-weight:950;font-variant-numeric:tabular-nums}
+.match-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:7px}
+.match-time{font-size:10px;color:var(--muted);font-weight:800;text-align:right}
+.match-star{border:0;background:none;color:#777;font-size:18px;padding:3px}
+.match-star.on{color:var(--gold)}
+.empty{border:1px dashed #ffffff22;border-radius:16px;padding:28px 17px;text-align:center;color:var(--muted);background:#ffffff04}
+.empty strong{display:block;color:var(--text);font-size:13px;margin-bottom:5px}
+.empty small{font-size:11px}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:0 0 13px}
+.search{min-width:160px;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);font-size:12px}
+.select{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);font-size:11px}
+.calendar-day{margin:15px 0}
+.day-label{font-size:10px;font-weight:950;letter-spacing:1.2px;color:var(--gold);padding:0 3px 8px;text-transform:uppercase}
+.team-form{display:flex;gap:8px}
+.team-form input{flex:1;min-width:0;background:#111218;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font-size:12px}
+.team-list{display:flex;flex-wrap:wrap;gap:8px}
+.team-chip{display:flex;align-items:center;gap:8px;border:1px solid #edbd5844;background:#edbd580d;border-radius:30px;padding:8px 10px 8px 12px;font-size:11px;font-weight:850}
+.team-chip button{border:0;background:none;color:var(--muted);font-size:15px;padding:0 2px}
+.settings-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:12px 0}
+.settings-title{padding:13px 15px;border-bottom:1px solid var(--line);font-size:10px;color:var(--gold);letter-spacing:1.3px;font-weight:950}
+.setting-row{padding:14px 15px;border-bottom:1px solid #ffffff0b;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.setting-row:last-child{border-bottom:0}
+.setting-name{font-size:12px;font-weight:850}
+.setting-desc{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.5;max-width:520px}
+.switch{width:43px;height:25px;flex:0 0 43px;border:0;border-radius:30px;background:#444651;padding:3px;transition:background .15s}
+.switch:after{content:"";display:block;width:19px;height:19px;background:#fff;border-radius:50%;transition:transform .15s}
+.switch[aria-checked="true"]{background:var(--gold)}
+.switch[aria-checked="true"]:after{transform:translateX(18px);background:#241b0b}
+.match-detail-top{display:flex;align-items:center;gap:10px;padding:18px 0 12px}
+.back-btn{border:1px solid var(--line);background:var(--panel);color:var(--gold);width:38px;height:38px;border-radius:12px;font-size:19px}
+.detail-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#20212a,#17181e);overflow:hidden}
+.detail-heading{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
+.detail-teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;gap:9px;padding:27px 14px}
+.detail-team{font-size:13px;font-weight:900;overflow-wrap:anywhere}
+.detail-logo{width:53px;height:53px;border-radius:16px;background:linear-gradient(145deg,#3b3541,#262833);border:1px solid #ffffff18;display:grid;place-items:center;margin:0 auto 10px;color:var(--gold2);font-weight:950}
+.detail-score{font-size:29px;font-weight:1000;color:var(--gold);letter-spacing:-1px}
+.detail-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.detail-meta div{padding:12px 15px;background:var(--panel);min-width:0}
+.detail-meta small{display:block;color:var(--muted);font-size:9px;text-transform:uppercase;letter-spacing:.8px;font-weight:850}
+.detail-meta strong{display:block;font-size:11px;margin-top:4px;overflow-wrap:anywhere}
+.detail-tabs{display:flex;gap:17px;overflow:auto;border-bottom:1px solid var(--line);padding:0 15px}
+.detail-tabs button{border:0;background:none;color:var(--muted);padding:13px 2px;font-size:11px;font-weight:850;white-space:nowrap}
+.detail-tabs button.active{color:var(--gold);border-bottom:2px solid var(--gold)}
+.detail-panel{padding:16px;min-height:100px;font-size:12px;color:#d4d4dc}
+.detail-panel ul{margin:0;padding-left:17px}
+.detail-panel li{margin:7px 0}
+.footer-note{text-align:center;color:#777;font-size:9px;padding:20px 5px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#15151beF;border-top:1px solid #ffffff17;backdrop-filter:blur(18px);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.nav-inner{width:min(920px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav-btn{border:0;background:none;color:#858693;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px;font-size:9px;font-weight:850}
+.nav-icon{font-size:19px;line-height:21px}
+.nav-btn.active{color:var(--gold)}
+.nav-btn.active .nav-icon{filter:drop-shadow(0 0 7px #edbd5866)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:#2a2b34;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:11px;z-index:50;transition:.2s;box-shadow:0 8px 30px #0008}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+@media(min-width:700px){main{padding-left:25px;padding-right:25px}.hero{padding:28px}.hero-copy{font-size:30px}.grid-stats{max-width:550px}.match-card{padding:16px 18px}}
+@media(max-width:430px){.topbar{padding:0 14px}.live-pill{font-size:9px;padding:6px 8px}.page-head{padding-top:21px}h1{font-size:26px}.hero{padding:18px}.hero-copy{font-size:22px}.grid-stats{gap:7px}.statbox{padding:10px}.stat-num{font-size:18px}}
 </style>
 </head>
 <body>
-<main>
-<header>
- <div><div class="brand">RL <span>LIVE</span></div><div class="subtitle">ROCKET LEAGUE ESPORT</div></div>
- <div class="header-label">ESPORT</div>
+<div id="app">
+<header class="topbar">
+ <button class="brand" id="brandHome" aria-label="Accueil RL LIVE">
+  <span class="brand-mark">RL</span><span><span class="brand-name">RL <span>LIVE</span></span><span class="brand-sub">ROCKET LEAGUE ESPORT</span></span>
+ </button>
+ <div class="top-actions"><div class="live-pill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="refreshBtn" title="Actualiser" aria-label="Actualiser">↻</button></div>
 </header>
 
-<section class="page" id="scores">
- <h1>Scores</h1><p class="description">Les compétitions Rocket League en direct.</p>
- <div class="tabs">
-  <button class="active" data-score-tab="live">En direct</button>
-  <button data-score-tab="past">Résultats</button>
+<main>
+<section class="page active" id="page-scores">
+ <div class="page-head"><div><div class="eyebrow">Le hub Rocket League</div><h1>Scores & Direct</h1><p class="subtitle">Toutes les compétitions, au même endroit.</p></div></div>
+ <div class="hero">
+  <div class="hero-top"><span class="hero-label">RL LIVE · MATCH CENTER</span><span class="live-pill"><i class="live-dot"></i> <span id="heroLiveCount">EN DIRECT</span></span></div>
+  <div class="hero-copy">L’esport Rocket League,<br><span>en temps réel.</span></div>
+  <p class="hero-desc">Scores en direct, calendrier RLCS, équipes favorites et notifications sur ton appareil.</p>
+  <div class="hero-actions"><button class="btn-primary" id="jumpLive">Voir les matchs</button><button class="btn-secondary" id="jumpCalendar">Calendrier →</button></div>
  </div>
- <div id="score-live"><div id="live"><div class="empty">Chargement…</div></div></div>
- <div id="score-past" hidden><div id="past"></div></div>
- <div class="updated" id="updated"></div>
+ <div class="grid-stats">
+  <div class="statbox"><div class="stat-num" id="statLive">—</div><div class="stat-label">En direct</div></div>
+  <div class="statbox"><div class="stat-num" id="statUpcoming">—</div><div class="stat-label">À venir</div></div>
+  <div class="statbox"><div class="stat-num" id="statPast">—</div><div class="stat-label">Résultats</div></div>
+ </div>
+ <div class="section" id="scoresSection">
+  <div class="section-head"><h2>Centre des matchs</h2><span class="subtitle" id="lastUpdated">Chargement…</span></div>
+  <div class="tabs" id="scoreTabs">
+   <button class="tab active" data-score-tab="live">En direct</button><button class="tab" data-score-tab="upcoming">À venir</button><button class="tab" data-score-tab="past">Résultats</button>
+  </div>
+  <div id="score-live"><div class="empty"><strong>Chargement des scores…</strong><small>Connexion au serveur RL LIVE.</small></div></div>
+  <div id="score-upcoming" hidden></div><div id="score-past" hidden></div>
+ </div>
 </section>
 
-<section class="page" id="agenda" hidden>
- <h1>Calendrier</h1><p class="description">Les prochaines rencontres programmées.</p>
- <div id="upcoming"><div class="empty">Chargement…</div></div>
+<section class="page" id="page-calendar">
+ <div class="page-head"><div><div class="eyebrow">Programme des tournois</div><h1>Calendrier</h1><p class="subtitle">Les prochaines rencontres annoncées.</p></div></div>
+ <div class="toolbar"><input class="search" id="calendarSearch" placeholder="Rechercher une équipe ou un tournoi…" aria-label="Rechercher"><select class="select" id="calendarRegion"><option value="all">Toutes les régions</option><option value="EU">Europe</option><option value="NA">Amérique du Nord</option><option value="SAM">SAM</option><option value="MENA">MENA</option></select></div>
+ <div id="calendarList"><div class="empty"><strong>Chargement du calendrier…</strong></div></div>
 </section>
 
-<section class="page" id="favoris" hidden>
- <h1>Favoris</h1><p class="description">Tes équipes préférées et leurs rencontres.</p>
- <div class="card">
-  <div class="section-title">AJOUTER UNE ÉQUIPE</div>
-  <input id="teamInput" placeholder="Ex : Karmine Corp">
-  <button class="primary" id="save">+ Ajouter aux favoris</button>
- </div>
- <div class="section-title">MES ÉQUIPES</div>
- <div class="card" id="favoritesList"></div>
- <div class="section-title">MATCHS DES FAVORIS</div>
- <div id="favoriteMatches"></div>
+<section class="page" id="page-favorites">
+ <div class="page-head"><div><div class="eyebrow">Tes équipes</div><h1>Favoris</h1><p class="subtitle">Retrouve leurs matchs plus rapidement.</p></div></div>
+ <div class="settings-card"><div class="settings-title">AJOUTER UNE ÉQUIPE</div><div style="padding:14px"><form class="team-form" id="favoriteForm"><input id="favoriteInput" placeholder="Ex. Karmine Corp" autocomplete="off" aria-label="Nom de l'équipe"><button class="btn-primary" type="submit">Ajouter +</button></form></div></div>
+ <div class="section"><div class="section-head"><h2>Équipes suivies</h2><span class="subtitle" id="favoriteCount">0 équipe</span></div><div class="team-list" id="favoriteTeams"></div></div>
+ <div class="section"><div class="section-head"><h2>Matchs des favoris</h2></div><div id="favoriteMatches"><div class="empty"><strong>Aucune équipe suivie</strong><small>Ajoute une équipe pour retrouver ses rencontres ici.</small></div></div></div>
 </section>
 
-<section class="page" id="parametres" hidden>
- <h1>Paramètres</h1><p class="description">Personnalise ton expérience RL LIVE.</p>
- <div class="card">
-  <div class="section-title">NOTIFICATIONS</div>
-  <div class="setting-line">
-   <div class="setting-name">État des notifications</div>
-   <div id="notificationState">Vérification…</div>
-   <div class="setting-desc">Alertes Rocket League même lorsque l'application est fermée.</div>
-  </div>
-  <div class="setting-line">
-   <div class="setting-name">Notifications push</div>
-   <div class="setting-desc">Active les alertes sur ton iPhone.</div>
-   <button class="primary" id="enablePush" style="margin-top:12px">🔔 Activer les notifications</button>
-  </div>
-  <div class="setting-line">
-   <div class="setting-name">Réglages iPhone</div>
-   <div class="setting-desc">Ajoute RL LIVE à l'écran d'accueil. Si les alertes sont bloquées, vérifie Réglages → Notifications.</div>
-  </div>
+<section class="page" id="page-settings">
+ <div class="page-head"><div><div class="eyebrow">Personnalisation</div><h1>Paramètres</h1><p class="subtitle">Notifications et préférences d’affichage.</p></div></div>
+ <div class="settings-card">
+  <div class="settings-title">NOTIFICATIONS PUSH</div>
+  <div class="setting-row"><div><div class="setting-name">État des notifications</div><div class="setting-desc" id="pushState">Vérification de cet appareil…</div></div><button class="btn-primary" id="enablePush" style="white-space:nowrap">Activer</button></div>
+  <div class="setting-row"><div><div class="setting-name">Notifications activées sur cet appareil</div><div class="setting-desc">Autorise RL LIVE à envoyer les alertes push configurées sur le serveur.</div></div><button class="switch" id="pushToggle" role="switch" aria-checked="false" aria-label="Notifications activées"></button></div>
+  <div class="setting-row"><div><div class="setting-name">À propos des alertes</div><div class="setting-desc">L’abonnement push est géré par le serveur RL LIVE. Les filtres par type d’événement ne sont pas encore configurables depuis cette page.</div></div></div>
  </div>
- <div class="card">
-  <div class="section-title">APPLICATION</div>
-  <div class="setting-line"><div class="setting-name">Données</div><div class="setting-desc">Données fournies par PandaScore via le serveur RL LIVE.</div></div>
-  <div class="setting-line"><div class="setting-name">Actualisation</div><div class="setting-desc">Toutes les 20 secondes.</div></div>
+ <div class="settings-card">
+  <div class="settings-title">PRÉFÉRENCES D’AFFICHAGE</div>
+  <div class="setting-row"><div><div class="setting-name">Mode sans spoiler</div><div class="setting-desc">Masque les scores des rencontres terminées dans les listes.</div></div><button class="switch" id="spoilerToggle" role="switch" aria-checked="false" aria-label="Mode sans spoiler"></button></div>
+  <div class="setting-row"><div><div class="setting-name">Région par défaut</div><div class="setting-desc">Filtre les rencontres lorsque la région est renseignée par la source.</div></div><select class="select" id="defaultRegion"><option value="all">Global</option><option value="EU">EU</option><option value="NA">NA</option><option value="SAM">SAM</option><option value="MENA">MENA</option></select></div>
+  <div class="setting-row"><div><div class="setting-name">Format de l’heure</div><div class="setting-desc">Affichage des heures du calendrier et des matchs.</div></div><select class="select" id="clockFormat"><option value="24">24 h</option><option value="12">12 h</option></select></div>
  </div>
+ <div class="settings-card"><div class="settings-title">APPLICATION</div><div class="setting-row"><div><div class="setting-name">Source des données</div><div class="setting-desc">PandaScore, relayé par le serveur RL LIVE. Le jeton API reste côté serveur.</div></div></div><div class="setting-row"><div><div class="setting-name">Actualisation automatique</div><div class="setting-desc">Les données sont actualisées toutes les 20 secondes.</div></div></div><div class="setting-row"><div><div class="setting-name">Version</div><div class="setting-desc">RL LIVE · Interface web</div></div></div></div>
+ <button class="btn-secondary" id="resetSettings" style="width:100%">Réinitialiser les préférences d’affichage</button>
 </section>
+
+<section class="page" id="page-match">
+ <div class="match-detail-top"><button class="back-btn" id="backFromMatch" aria-label="Retour">‹</button><div><div class="eyebrow">Match center</div><div style="font-size:14px;font-weight:900">Détail de la rencontre</div></div></div>
+ <div id="matchDetail"><div class="empty"><strong>Aucun match sélectionné</strong><small>Retourne aux scores et sélectionne une rencontre.</small></div></div>
+</section>
+<div class="footer-note">RL LIVE · Les données affichées dépendent des informations disponibles via PandaScore.</div>
 </main>
+</div>
 
-<nav class="bottom-nav">
- <button class="active" data-page="scores"><span class="nav-icon">▤</span>Scores</button>
- <button data-page="agenda"><span class="nav-icon">▦</span>Agenda</button>
- <button data-page="favoris"><span class="nav-icon">☆</span>Favoris</button>
- <button data-page="parametres"><span class="nav-icon">⚙</span>Réglages</button>
-</nav>
+<nav class="bottom-nav"><div class="nav-inner">
+ <button class="nav-btn active" data-page="scores"><span class="nav-icon">▤</span>Scores</button>
+ <button class="nav-btn" data-page="calendar"><span class="nav-icon">▦</span>Calendrier</button>
+ <button class="nav-btn" data-page="favorites"><span class="nav-icon">☆</span>Favoris</button>
+ <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Réglages</button>
+</div></nav>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
+"use strict";
 const API="https://rllive.duckdns.org";
 const VAPID_PUBLIC_KEY="BCVP3mSntrWPbhqHn2EvNb_P9xCdAmT22gbFRWHzb8pndMrg8v5AgNQuJxKWYAYLvAz84pyhitA52HgJ4gmBMQ4";
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let cache={live:[],upcoming:[],past:[]};
 const FAVORITES_KEY="rl-live-favorites";
+const PREFS_KEY="rl-live-preferences";
+const DEFAULT_PREFS={spoiler:false,region:"all",clock:"24",push:false};
+let cache={live:[],upcoming:[],past:[]}, selectedMatch=null, scoreTab="live", previousPage="scores";
+let prefs=loadPrefs(), loading=false;
+
+function loadPrefs(){try{return {...DEFAULT_PREFS,...JSON.parse(localStorage.getItem(PREFS_KEY)||"{}")}}catch{return {...DEFAULT_PREFS}}}
+function savePrefs(){localStorage.setItem(PREFS_KEY,JSON.stringify(prefs));applyPrefs()}
 function getFavorites(){try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]")}catch{return []}}
-function saveFavorites(a){localStorage.setItem(FAVORITES_KEY,JSON.stringify(a))}
-function teams(m){return (m.opponents||[]).slice(0,2).map(x=>x.opponent||{})}
-function score(m,t){return (m.results||[]).find(x=>x.team_id===t.id)?.score??"—"}
-function initials(t){return String(t.acronym||t.name||"?").slice(0,3).toUpperCase()}
-function card(m,type){
- const [a,b]=teams(m);
- const A=a||{name:"Équipe inconnue"},B=b||{name:"Équipe inconnue"};
- const date=m.begin_at||m.scheduled_at||m.end_at;
- const dateText=date?new Date(date).toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"Date inconnue";
- const fav=getFavorites().some(n=>[A.name,B.name].some(t=>t&&t.toLowerCase()===n.toLowerCase()));
- const status=type==="live"?"● EN DIRECT":type==="past"?"TERMINÉ":"À VENIR";
- return `<article class="match" data-match-id="${esc(m.id)}" tabindex="0">
- <div class="match-meta"><span class="status ${type==="live"?"live":""}">${status}</span><span>${esc(dateText)}</span></div>
- <div class="teams">
-  <div class="team"><span class="initial">${esc(initials(A))}</span><span class="team-name">${esc(A.name||"Inconnu")}</span></div><div class="score">${esc(score(m,A))}</div>
-  <div class="team"><span class="initial">${esc(initials(B))}</span><span class="team-name">${esc(B.name||"Inconnu")}</span></div><div class="score">${esc(score(m,B))}</div>
- </div>
- <div class="match-actions"><button class="favorite ${fav?"selected":""}" data-match-favorite="${esc(A.name||"")}" aria-label="Favori">${fav?"★":"☆"}</button></div>
- </article>`;
+function saveFavorites(items){localStorage.setItem(FAVORITES_KEY,JSON.stringify(items))}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function arr(v){if(Array.isArray(v))return v;if(Array.isArray(v?.data))return v.data;if(Array.isArray(v?.results))return v.results;return []}
+function getTeams(m){return (m?.opponents||[]).slice(0,2).map(x=>x?.opponent||{})}
+function getScore(m,t){return (m?.results||[]).find(x=>x?.team_id===t?.id)?.score??"—"}
+function initials(t){return String(t?.acronym||t?.name||"?").trim().slice(0,3).toUpperCase()}
+function regionOf(m){return String(m?.region||m?.tournament?.region||m?.league?.region||m?.serie?.region||"").toUpperCase()}
+function matchDate(m){return m?.begin_at||m?.scheduled_at||m?.end_at||m?.original_scheduled_at||null}
+function dateText(value,withDay=true){if(!value)return "Date non communiquée";const d=new Date(value);if(Number.isNaN(d.getTime()))return "Date non communiquée";return d.toLocaleString("fr-FR",{...(withDay?{weekday:"short",day:"2-digit",month:"short"}:{}),hour:"2-digit",minute:"2-digit",hour12:prefs.clock==="12"})}
+function groupDate(value){if(!value)return "Date à confirmer";const d=new Date(value);if(Number.isNaN(d.getTime()))return "Date à confirmer";return d.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})}
+function tournamentName(m){return m?.tournament?.name||m?.serie?.full_name||m?.serie?.name||m?.league?.name||"Rocket League"}
+function matchStatus(type){return type==="live"?"EN DIRECT":type==="past"?"TERMINÉ":"À VENIR"}
+function isFavoriteMatch(m){const fav=getFavorites().map(x=>x.toLowerCase());return getTeams(m).some(t=>fav.includes(String(t?.name||"").toLowerCase()))}
+function visibleByRegion(m,region){if(!region||region==="all")return true;const r=regionOf(m);return !r||r===region||r.includes(region)}
+function safeList(list,type,region="all"){return (list||[]).filter(m=>visibleByRegion(m,region))}
+function toast(message){const el=$("toast");el.textContent=message;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2300)}
+function matchCard(m,type){
+ const [a,b]=getTeams(m), A=a||{name:"Équipe inconnue"}, B=b||{name:"Équipe inconnue"};
+ const fav=isFavoriteMatch(m), hiddenScore=prefs.spoiler&&type==="past";
+ const date=dateText(matchDate(m)), id=esc(m.id??"");
+ const scoreA=hiddenScore?"• •":getScore(m,A), scoreB=hiddenScore?"• •":getScore(m,B);
+ return `<article class="match-card" data-match-id="${id}" tabindex="0" role="button" aria-label="Voir ${esc(A.name)} contre ${esc(B.name)}">
+ <div class="match-info"><div class="match-meta"><span class="status ${type}">${matchStatus(type)}</span><span>${esc(date)}</span>${regionOf(m)?`<span>· ${esc(regionOf(m))}</span>`:""}</div>
+ <div class="teams-line"><div class="team-line"><span class="team-badge">${esc(initials(A))}</span><span class="team-name">${esc(A.name||"Équipe inconnue")}</span></div><div class="team-score">${esc(scoreA)}</div>
+ <div class="team-line"><span class="team-badge">${esc(initials(B))}</span><span class="team-name">${esc(B.name||"Équipe inconnue")}</span></div><div class="team-score">${esc(scoreB)}</div></div></div>
+ <div class="match-side"><span class="match-time">${type==="live"?"LIVE":type==="past"?"FINI":"MATCH"}</span><button class="match-star ${fav?"on":""}" data-favorite-match="${esc(A.name||"")}" title="Suivre cette équipe" aria-label="Suivre ${esc(A.name||"l'équipe")}">${fav?"★":"☆"}</button></div></article>`;
 }
-function render(id,list,type,message){
- const el=$(id);
- if(!list?.length){el.innerHTML=`<div class="empty">🏎️<br>${message}</div>`;return}
+function renderGroups(target,list,type,emptyTitle,emptyDesc){
+ const el=$(target);if(!list?.length){el.innerHTML=`<div class="empty"><strong>${esc(emptyTitle)}</strong><small>${esc(emptyDesc)}</small></div>`;return}
  const groups=new Map();
- list.forEach(m=>{const name=m.tournament?.name||m.league?.name||"Rocket League";if(!groups.has(name))groups.set(name,[]);groups.get(name).push(m)});
- el.innerHTML=[...groups].map(([name,items])=>`<div class="competition">
- <div class="competition-head"><div><div class="competition-name">${esc(name)}</div><div class="competition-count">${items.length} rencontre${items.length>1?"s":""}</div></div><span class="star">★</span></div>
- ${items.map(m=>card(m,type)).join("")}</div>`).join("");
+ list.forEach(m=>{const n=tournamentName(m);if(!groups.has(n))groups.set(n,[]);groups.get(n).push(m)});
+ el.innerHTML=[...groups].map(([name,items])=>`<div class="match-group"><div class="group-head"><div><div class="group-name">${esc(name)}</div><div class="group-count">${items.length} rencontre${items.length>1?"s":""}</div></div><span class="group-star">✦</span></div>${items.map(m=>matchCard(m,type)).join("")}</div>`).join("");
+}
+function renderScores(){
+ renderGroups("score-live",safeList(cache.live,prefs.region),"live","Aucun match en direct","Les matchs en cours apparaîtront ici dès qu’ils seront disponibles.");
+ renderGroups("score-upcoming",safeList(cache.upcoming,prefs.region),"upcoming","Aucun match à venir","Aucune rencontre annoncée pour le moment.");
+ renderGroups("score-past",safeList(cache.past,prefs.region),"past","Aucun résultat disponible","Les résultats terminés apparaîtront ici.");
+ $("liveCount").textContent=`${cache.live.length} LIVE`; $("heroLiveCount").textContent=cache.live.length?`${cache.live.length} EN DIRECT`:"SUIVI EN DIRECT";
+ $("statLive").textContent=cache.live.length;$("statUpcoming").textContent=cache.upcoming.length;$("statPast").textContent=cache.past.length;
+}
+function renderCalendar(){
+ const q=$("calendarSearch").value.trim().toLowerCase(), region=$("calendarRegion").value;
+ let list=safeList(cache.upcoming,region);
+ if(q)list=list.filter(m=>[tournamentName(m),...getTeams(m).map(t=>t.name)].join(" ").toLowerCase().includes(q));
+ if(!list.length){$("calendarList").innerHTML='<div class="empty"><strong>Aucune rencontre trouvée</strong><small>Essaie une autre recherche ou reviens plus tard.</small></div>';return}
+ const groups=new Map();list.sort((a,b)=>new Date(matchDate(a)||0)-new Date(matchDate(b)||0)).forEach(m=>{const d=groupDate(matchDate(m));if(!groups.has(d))groups.set(d,[]);groups.get(d).push(m)});
+ $("calendarList").innerHTML=[...groups].map(([day,items])=>`<div class="calendar-day"><div class="day-label">${esc(day)}</div>${items.map(m=>matchCard(m,"upcoming")).join("")}</div>`).join("");
 }
 function renderFavorites(){
- const list=getFavorites();
- $("favoritesList").innerHTML=list.length?list.map(n=>`<div class="favorite-item"><span>★ ${esc(n)}</span><button class="remove" data-remove="${esc(n)}">×</button></div>`).join(""):'<div class="empty">Aucune équipe favorite.</div>';
- const all=[...cache.live,...cache.upcoming,...cache.past];
- const found=all.filter(m=>teams(m).some(t=>list.some(n=>n.toLowerCase()===String(t.name||"").toLowerCase())));
- render("favoriteMatches",found,"upcoming","Aucun match trouvé pour tes favoris.");
+ const list=getFavorites();$("favoriteCount").textContent=`${list.length} équipe${list.length>1?"s":""}`;
+ $("favoriteTeams").innerHTML=list.length?list.map(n=>`<span class="team-chip">★ ${esc(n)} <button data-remove-favorite="${esc(n)}" aria-label="Retirer ${esc(n)}">×</button></span>`).join(""):'<div class="empty" style="width:100%"><strong>Aucune équipe suivie</strong><small>Ajoute une équipe avec son nom exact.</small></div>';
+ const all=[...cache.live,...cache.upcoming,...cache.past], matches=all.filter(isFavoriteMatch);
+ renderGroups("favoriteMatches",matches,"upcoming","Aucun match trouvé","Aucun match correspondant à tes équipes favorites dans les données reçues.");
 }
-$("save").addEventListener("click",()=>{
- const value=$("teamInput").value.trim();if(!value)return;
- const list=getFavorites();if(!list.some(n=>n.toLowerCase()===value.toLowerCase()))list.push(value);
- saveFavorites(list);$("teamInput").value="";renderFavorites();
-});
-$("favoritesList").addEventListener("click",e=>{
- const b=e.target.closest("[data-remove]");if(!b)return;
- saveFavorites(getFavorites().filter(n=>n!==b.dataset.remove));renderFavorites();
-});
-document.addEventListener("click",e=>{
- const fav=e.target.closest("[data-match-favorite]");
- if(fav){e.stopPropagation();const name=fav.dataset.matchFavorite;let list=getFavorites();
- if(list.some(n=>n.toLowerCase()===name.toLowerCase()))list=list.filter(n=>n.toLowerCase()!==name.toLowerCase());else list.push(name);
- saveFavorites(list);renderFavorites();return}
- const m=e.target.closest("[data-match-id]");if(!m)return;
- const selected=[...cache.live,...cache.upcoming,...cache.past].find(x=>String(x.id)===m.dataset.matchId);
- if(selected){sessionStorage.setItem("rl-live-selected-match",JSON.stringify(selected));location.href="./match.html"}
-});
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-match-id]")){e.preventDefault();e.target.click()}});
-async function load(){
- try{
-  const data=await Promise.all(["live","upcoming","past"].map(async endpoint=>{
-   const r=await fetch(API+"/"+endpoint,{cache:"no-store"});if(!r.ok)throw Error("HTTP "+r.status);return r.json();
-  }));
-  cache={live:data[0],upcoming:data[1],past:data[2]};
-  render("live",cache.live,"live","Aucun match en direct actuellement.");
-  render("upcoming",cache.upcoming,"upcoming","Aucun match à venir annoncé.");
-  render("past",cache.past.slice(0,20),"past","Aucun résultat disponible.");
-  $("updated").textContent="Actualisé à "+new Date().toLocaleTimeString("fr-FR");
-  renderFavorites();
- }catch(e){console.error(e);$("live").innerHTML='<div class="empty">Impossible de contacter le serveur.</div>';$("updated").textContent="Connexion indisponible"}
+function openPage(name){
+ if(name==="match")return;
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ if(name==="calendar")renderCalendar();if(name==="favorites")renderFavorites();if(name==="settings")refreshPushState();
 }
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>{
- const page=b.dataset.page;
- document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x===b));
- ["scores","agenda","favoris","parametres"].forEach(id=>$(id).hidden=id!==page);
- if(page==="parametres")refreshNotificationState();if(page==="favoris")renderFavorites();
-}));
-document.querySelectorAll("[data-score-tab]").forEach(b=>b.addEventListener("click",()=>{
- const tab=b.dataset.scoreTab;
- document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));
- $("score-live").hidden=tab!=="live";$("score-past").hidden=tab!=="past";
-}));
-function urlBase64ToUint8Array(value){
- const padding="=".repeat((4-value.length%4)%4);
- const raw=atob((value+padding).replace(/-/g,"+").replace(/_/g,"/"));
- return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+function showMatch(m){
+ selectedMatch=m;previousPage=document.querySelector(".page.active")?.id?.replace("page-","")||"scores";
+ sessionStorage.setItem("rl-live-selected-match",JSON.stringify(m));
+ renderMatchDetail(m);document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-match"));
+ document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("active"));
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-async function refreshNotificationState(){
- if(!("Notification"in window)){$("notificationState").textContent="Non prises en charge";return}
- if(Notification.permission==="denied"){$("notificationState").textContent="Bloquées dans les réglages iPhone";return}
- if(Notification.permission!=="granted"){$("notificationState").textContent="Pas encore activées";return}
- try{const reg=await navigator.serviceWorker.ready;const sub=await reg.pushManager.getSubscription();$("notificationState").textContent=sub?"✓ Activées sur cet appareil":"Autorisation accordée, abonnement absent"}catch{$("notificationState").textContent="Autorisation accordée"}
+function renderMatchDetail(m){
+ const [a,b]=getTeams(m), A=a||{name:"Équipe inconnue"},B=b||{name:"Équipe inconnue"};
+ const type=cache.live.some(x=>String(x.id)===String(m.id))?"live":cache.past.some(x=>String(x.id)===String(m.id))?"past":"upcoming";
+ const status=matchStatus(type), sA=getScore(m,A),sB=getScore(m,B);
+ const tournament=tournamentName(m), league=m?.league?.name||"Non communiqué", serie=m?.serie?.name||"Non communiqué";
+ const format=m?.number_of_games?`BO${m.number_of_games}`:(m?.match_type||"Non communiqué");
+ const date=dateText(matchDate(m)), rawStatus=m?.status||"";
+ const games=Array.isArray(m?.games)?m.games:[];
+ const stream=m?.streams_list||m?.streams||[];
+ $("matchDetail").innerHTML=`<div class="detail-card"><div class="detail-heading"><div><span class="status ${type}">${status}</span><div class="subtitle" style="margin-top:4px">${esc(tournament)}</div></div><button class="match-star ${isFavoriteMatch(m)?"on":""}" id="detailFollow" aria-label="Suivre l'équipe">★</button></div>
+ <div class="detail-teams"><div class="detail-team"><div class="detail-logo">${esc(initials(A))}</div>${esc(A.name||"Équipe inconnue")}<div class="subtitle">${esc(A.acronym||"")}</div></div>
+ <div><div class="detail-score">${esc(prefs.spoiler&&type==="past"?"• •":sA)} <span style="color:var(--muted)">:</span> ${esc(prefs.spoiler&&type==="past"?"• •":sB)}</div><div class="subtitle" style="margin-top:5px">${type==="live"?"Série en cours":type==="past"?"Résultat final":"À venir"}</div></div>
+ <div class="detail-team"><div class="detail-logo">${esc(initials(B))}</div>${esc(B.name||"Équipe inconnue")}<div class="subtitle">${esc(B.acronym||"")}</div></div></div>
+ <div class="detail-meta"><div><small>Date</small><strong>${esc(date)}</strong></div><div><small>Statut source</small><strong>${esc(rawStatus||status)}</strong></div><div><small>Tournoi</small><strong>${esc(tournament)}</strong></div><div><small>Ligue</small><strong>${esc(league)}</strong></div><div><small>Série</small><strong>${esc(serie)}</strong></div><div><small>Format</small><strong>${esc(format)}</strong></div></div></div>
+ <div class="settings-card" style="margin-top:13px"><div class="detail-tabs"><button class="active" data-detail-tab="overview">Aperçu</button><button data-detail-tab="games">Games</button><button data-detail-tab="stats">Stats</button><button data-detail-tab="lineups">Lineups</button></div><div class="detail-panel" id="detailPanel">${detailPanel("overview",m,A,B,games,stream)}</div></div>`;
+ $("detailFollow").addEventListener("click",()=>{const name=A.name||"";toggleFavorite(name);$("detailFollow").classList.toggle("on",getFavorites().some(x=>x.toLowerCase()===name.toLowerCase()));});
 }
+function detailPanel(tab,m,A,B,games,streams){
+ if(tab==="games"){
+  if(!games.length)return "Les scores détaillés par game ne sont pas fournis par la source pour cette rencontre.";
+  return `<ul>${games.map((g,i)=>`<li>Game ${i+1} · ${esc(g?.status||"Statut non communiqué")} · ${esc(g?.map?.name||g?.map||"Carte non renseignée")}</li>`).join("")}</ul>`;
+ }
+ if(tab==="stats")return "Les statistiques détaillées (tirs, arrêts, démos et possession) ne sont pas disponibles dans les données reçues pour ce match.";
+ if(tab==="lineups")return "Les compositions individuelles ne sont pas fournies par la source pour cette rencontre.";
+ const streamUrl=Array.isArray(streams)?streams.map(x=>x?.raw_url||x?.url).find(Boolean):null;
+ return `<p style="margin-top:0">Informations de la rencontre issues du flux PandaScore. Les données détaillées s’afficheront ici lorsqu’elles seront disponibles.</p>${streamUrl?`<p><a href="${esc(streamUrl)}" target="_blank" rel="noopener" style="color:var(--gold)">Ouvrir la diffusion officielle ↗</a></p>`:"<p style='color:var(--muted)'>Aucun lien de diffusion n’est fourni pour cette rencontre.</p>"}`;
+}
+function toggleFavorite(name){
+ if(!name)return;let list=getFavorites();const found=list.some(x=>x.toLowerCase()===name.toLowerCase());
+ list=found?list.filter(x=>x.toLowerCase()!==name.toLowerCase()):[...list,name];saveFavorites(list);renderFavorites();toast(found?"Équipe retirée des favoris":"Équipe ajoutée aux favoris");
+}
+async function loadData(){
+ if(loading)return;loading=true;$("refreshBtn").disabled=true;
+ const endpoints=["live","upcoming","past"];
+ const results=await Promise.allSettled(endpoints.map(async key=>{const res=await fetch(`${API}/${key}`,{cache:"no-store"});if(!res.ok)throw Error(`${key}: HTTP ${res.status}`);return arr(await res.json())}));
+ let failures=0;
+ results.forEach((r,i)=>{if(r.status==="fulfilled")cache[endpoints[i]]=r.value;else failures++});
+ renderScores();renderCalendar();renderFavorites();
+ $("lastUpdated").textContent=failures===3?"Serveur indisponible":`Mis à jour ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`;
+ if(failures===3){$("score-live").innerHTML='<div class="empty"><strong>Connexion au serveur impossible</strong><small>Vérifie ta connexion puis actualise.</small></div>'}
+ loading=false;$("refreshBtn").disabled=false;
+}
+function applyPrefs(){
+ $("spoilerToggle").setAttribute("aria-checked",String(!!prefs.spoiler));
+ $("defaultRegion").value=prefs.region;$("clockFormat").value=prefs.clock;
+ renderScores();renderCalendar();renderFavorites();
+ if(selectedMatch&&$("page-match").classList.contains("active"))renderMatchDetail(selectedMatch);
+}
+function setSwitch(el,on){el.setAttribute("aria-checked",String(!!on))}
+async function refreshPushState(){
+ const toggle=$("pushToggle"),state=$("pushState");
+ if(!("Notification"in window)||!("serviceWorker"in navigator)||!("PushManager"in window)){state.textContent="Notifications push non prises en charge sur ce navigateur.";setSwitch(toggle,false);return}
+ if(Notification.permission==="denied"){state.textContent="Bloquées dans les réglages du navigateur.";setSwitch(toggle,false);return}
+ try{const reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();const active=!!sub&&Notification.permission==="granted";setSwitch(toggle,active);state.textContent=active?"Actives sur cet appareil.":"Pas encore activées sur cet appareil.";$("enablePush").textContent=active?"Activées":"Activer"}
+ catch{state.textContent="État des notifications indisponible."}
+}
+function base64ToBytes(value){const pad="=".repeat((4-value.length%4)%4);const raw=atob((value+pad).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)))}
 async function enablePush(){
  const button=$("enablePush");
  try{
-  if(!("serviceWorker"in navigator)||!("PushManager"in window))throw Error("Notifications non prises en charge.");
+  if(!("serviceWorker"in navigator)||!("PushManager"in window))throw Error("Ce navigateur ne prend pas en charge les notifications push.");
   const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-  if(!standalone){alert("Sur iPhone : ajoute RL LIVE à l'écran d'accueil puis ouvre-le depuis son icône.");return}
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone){toast("Sur iPhone, ajoute RL LIVE à l’écran d’accueil puis ouvre l’icône.");return}
   button.disabled=true;button.textContent="Activation…";
-  const reg=await navigator.serviceWorker.ready;
-  const permission=await Notification.requestPermission();if(permission!=="granted")throw Error("Permission refusée.");
+  const reg=await navigator.serviceWorker.ready,permission=await Notification.requestPermission();
+  if(permission!=="granted")throw Error("Autorisation de notification refusée.");
   let sub=await reg.pushManager.getSubscription();
-  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlBase64ToUint8Array(VAPID_PUBLIC_KEY)});
-  const response=await fetch(API+"/subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)});
-  if(!response.ok)throw Error("Erreur serveur : "+response.status);
-  button.textContent="✓ Notifications activées";await refreshNotificationState();alert("Notifications RL LIVE activées !");
- }catch(e){console.error(e);alert("Impossible d'activer les notifications : "+e.message);button.disabled=false;button.textContent="🔔 Activer les notifications"}
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:base64ToBytes(VAPID_PUBLIC_KEY)});
+  const res=await fetch(`${API}/subscribe`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(sub)});
+  if(!res.ok)throw Error(`Le serveur a répondu ${res.status}.`);
+  prefs.push=true;savePrefs();await refreshPushState();toast("Notifications RL LIVE activées.");
+ }catch(e){console.error(e);toast(e.message||"Activation impossible.");button.textContent="Réessayer"}
+ finally{button.disabled=false}
 }
+function disablePush(){
+ navigator.serviceWorker?.ready.then(async reg=>{const sub=await reg.pushManager.getSubscription();if(sub)await sub.unsubscribe();}).finally(()=>{prefs.push=false;savePrefs();refreshPushState();toast("Notifications désactivées sur cet appareil.")});
+}
+
+document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
+$("brandHome").addEventListener("click",()=>openPage("scores"));
+$("refreshBtn").addEventListener("click",loadData);
+$("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({behavior:"smooth"});});
+$("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
+$("scoreTabs").addEventListener("click",e=>{const b=e.target.closest("[data-score-tab]");if(!b)return;scoreTab=b.dataset.scoreTab;document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));["live","upcoming","past"].forEach(k=>$(`score-${k}`).hidden=k!==scoreTab)});
+$("calendarSearch").addEventListener("input",renderCalendar);$("calendarRegion").addEventListener("change",renderCalendar);
+$("favoriteForm").addEventListener("submit",e=>{e.preventDefault();const n=$("favoriteInput").value.trim();if(!n)return;let list=getFavorites();if(list.some(x=>x.toLowerCase()===n.toLowerCase())){toast("Cette équipe est déjà suivie.");return}saveFavorites([...list,n]);$("favoriteInput").value="";renderFavorites();toast("Équipe ajoutée aux favoris.")});
+document.addEventListener("click",e=>{
+ const remove=e.target.closest("[data-remove-favorite]");if(remove){saveFavorites(getFavorites().filter(x=>x!==remove.dataset.removeFavorite));renderFavorites();return}
+ const fav=e.target.closest("[data-favorite-match]");if(fav){e.stopPropagation();toggleFavorite(fav.dataset.favoriteMatch);return}
+ const card=e.target.closest("[data-match-id]");if(card){const all=[...cache.live,...cache.upcoming,...cache.past];const m=all.find(x=>String(x.id)===card.dataset.matchId);if(m)showMatch(m);return}
+ const tab=e.target.closest("[data-detail-tab]");if(tab&&selectedMatch){document.querySelectorAll("[data-detail-tab]").forEach(x=>x.classList.toggle("active",x===tab));const [a,b]=getTeams(selectedMatch);$("detailPanel").innerHTML=detailPanel(tab.dataset.detailTab,selectedMatch,a||{},b||{},selectedMatch.games||[],selectedMatch.streams_list||selectedMatch.streams||[])}
+});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-match-id]")){e.preventDefault();e.target.click()}});
+$("backFromMatch").addEventListener("click",()=>openPage(previousPage==="match"?"scores":previousPage));
 $("enablePush").addEventListener("click",enablePush);
-renderFavorites();load();setInterval(load,20000);
-if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(refreshNotificationState).catch(console.error));
-refreshNotificationState();
+$("pushToggle").addEventListener("click",async()=>{const on=$("pushToggle").getAttribute("aria-checked")==="true";if(on)disablePush();else enablePush()});
+$("spoilerToggle").addEventListener("click",()=>{prefs.spoiler=!prefs.spoiler;savePrefs()});
+$("defaultRegion").addEventListener("change",e=>{prefs.region=e.target.value;savePrefs()});
+$("clockFormat").addEventListener("change",e=>{prefs.clock=e.target.value;savePrefs()});
+$("resetSettings").addEventListener("click",()=>{prefs={...DEFAULT_PREFS};savePrefs();refreshPushState();toast("Préférences d’affichage réinitialisées.")});
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(refreshPushState).catch(err=>console.warn("Service worker:",err)))}
+applyPrefs();loadData();refreshPushState();setInterval(loadData,20000);
 </script>
 </body>
 </html>
-<!-- Nouvelle publication -->
