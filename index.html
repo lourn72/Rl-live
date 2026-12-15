@@ -514,7 +514,7 @@ function icsEscape(v){return String(v||"").replace(/\\/g,"\\\\").replace(/;/g,"\
 function exportCalendar(){
  const rows=(cache.upcoming||[]).filter(m=>matchDate(m)&&!Number.isNaN(new Date(matchDate(m)).getTime()));if(!rows.length){toast("Aucun match à venir à exporter.");return}
  const stamp=d=>new Date(d).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
- const events=rows.map(m=>{const ts=getTeams(m),a=ts[0]||{},b=ts[1]||{},start=new Date(matchDate(m));return ["BEGIN:VEVENT","UID:"+icsEscape(m.id||start.getTime())+"@rllive","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),"DTEND:"+stamp(new Date(start.getTime()+3600000)),"SUMMARY:"+icsEscape((a.name||"Équipe A")+" vs "+(b.name||"Équipe B")),"DESCRIPTION:"+icsEscape(tournamentName(m)+" · "+(m.league?.name||"Rocket League")),"END:VEVENT"].join("\r\n")});
+ const events=rows.map(m=>{const ts=getTeams(m),a=ts[0]||{},b=ts[1]||{},start=new Date(matchDate(m));return ["BEGIN:VEVENT","UID:"+icsEscape(m.id||start.getTime())+"@rllive","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),...(m.end_at?["DTEND:"+stamp(m.end_at)]:[]),"SUMMARY:"+icsEscape((a.name||"Équipe A")+" vs "+(b.name||"Équipe B")),"DESCRIPTION:"+icsEscape(tournamentName(m)+" · "+(m.league?.name||"Rocket League")),"END:VEVENT"].join("\r\n")});
  const content=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RL LIVE//Rocket League//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH",...events,"END:VCALENDAR"].join("\r\n"),url=URL.createObjectURL(new Blob([content],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="rl-live-calendrier.ics";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast(rows.length+" match(s) exporté(s).");
 }
 function renderCalendar(){
