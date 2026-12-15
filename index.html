@@ -241,6 +241,31 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 
 .rank-history{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.rank-history-title{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;font-weight:900;margin-bottom:8px}.rank-history-title span{color:var(--muted);font-size:9px;font-weight:700}.rank-history-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.rank-history-card{min-width:0;padding:9px 8px;border:1px solid var(--line);border-radius:11px;background:#111218}.rank-history-card b{font-size:10px}.rank-history-value{font-size:14px;font-weight:950;color:var(--gold);margin-top:3px}.rank-history-delta{font-size:8px;color:var(--muted);margin-top:2px}.rank-history-card svg{display:block;width:100%;height:44px;margin-top:5px;overflow:visible}.rank-history-empty{font-size:9px;color:var(--muted);line-height:1.45;margin-top:5px}@media(max-width:390px){.rank-history-grid{grid-template-columns:1fr}.rank-history-card svg{height:36px}}
 </style>
+<style>
+.nav-inner{display:flex;overflow-x:auto;scrollbar-width:none;gap:3px}.nav-inner::-webkit-scrollbar{display:none}.nav-btn{flex:1 0 70px}
+.team-profile-card,.team-compare-card,.tournament-card,.tournament-detail-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.team-profile-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}.team-profile-head .detail-logo{width:54px;height:54px;flex:0 0 54px}
+.team-profile-name{font-size:17px;font-weight:950}.team-profile-meta{font-size:10px;color:var(--muted)}
+.team-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.team-kpi{padding:9px 6px;background:#ffffff06;border:1px solid #ffffff0d;border-radius:11px;text-align:center;min-width:0}
+.team-kpi strong{display:block;font-size:17px;font-weight:950}.team-kpi span{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+.team-list-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;margin-top:12px}
+.team-directory-item{display:flex;align-items:center;gap:9px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;color:var(--text);min-width:0}
+.team-directory-item .team-name{font-size:11px;font-weight:850}.team-directory-item small{display:block;color:var(--muted);font-size:9px}
+.team-compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.team-compare-grid select{width:100%;min-width:0}
+.team-versus{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0;font-weight:950;color:var(--gold)}
+.team-form-strip{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.form-dot{width:23px;height:23px;border-radius:7px;display:grid;place-items:center;font-size:10px;font-weight:950;background:#ffffff12;color:var(--muted)}
+.form-dot.win{background:#4bd6a022;color:var(--green)}.form-dot.loss{background:#ff6e7622;color:var(--red)}
+.tournament-list{display:grid;gap:10px}.tournament-card{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;color:var(--text);width:100%}
+.tournament-card strong{display:block;font-size:12px}.tournament-card small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.tournament-card .tournament-count{color:var(--gold);font-size:11px;font-weight:900;white-space:nowrap}
+.tournament-match-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px;border-bottom:1px solid #ffffff10;font-size:11px}
+.tournament-match-row:last-child{border-bottom:0}.tournament-match-row strong{display:block}.tournament-match-row small{color:var(--muted);font-size:9px}
+.tournament-round-label{font-size:10px;letter-spacing:1px;color:var(--gold);font-weight:950;margin:16px 0 5px}
+.news-search-wrap{margin:0 0 12px}
+@media(max-width:430px){.team-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.team-compare-grid{grid-template-columns:1fr}.team-profile-name{font-size:15px}}
+</style>
 </head>
 <body>
 <div id="app">
@@ -277,10 +302,24 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 
 <section class="page" id="page-calendar">
  <div class="page-head"><div><div class="eyebrow">Programme des tournois</div><h1>Calendrier</h1><p class="subtitle">Les prochaines rencontres annoncées.</p></div></div>
- <div class="toolbar"><input class="search" id="calendarSearch" placeholder="Rechercher une équipe ou un tournoi…" aria-label="Rechercher"><select class="select" id="calendarRegion"><option value="all">Toutes les régions</option><option value="EU">Europe</option><option value="NA">Amérique du Nord</option><option value="SAM">SAM</option><option value="MENA">MENA</option></select></div>
+ <div class="toolbar"><input class="search" id="calendarSearch" placeholder="Rechercher une équipe ou un tournoi…" aria-label="Rechercher"><select class="select" id="calendarRegion"><option value="all">Toutes les régions</option><option value="EU">Europe</option><option value="NA">Amérique du Nord</option><option value="SAM">SAM</option><option value="MENA">MENA</option></select><button class="btn-secondary" id="exportCalendar" type="button">Exporter .ics ↓</button></div>
  <div id="calendarList"><div class="empty"><strong>Chargement du calendrier…</strong></div></div>
 </section>
 
+
+<section class="page" id="page-teams">
+ <div class="page-head"><div><div class="eyebrow">Team intelligence</div><h1>Équipes</h1><p class="subtitle">Fiches et comparaisons calculées à partir des matchs connus par RL LIVE.</p></div></div>
+ <div class="toolbar"><input class="search" id="teamSearch" placeholder="Rechercher une équipe…" aria-label="Rechercher une équipe"></div>
+ <div id="teamDirectory" class="team-list-grid"><div class="empty"><strong>Chargement des équipes…</strong></div></div>
+ <div class="section"><div class="section-head"><h2>Fiche équipe</h2><span class="subtitle">Historique disponible</span></div><div id="teamProfile"><div class="empty"><strong>Sélectionne une équipe</strong><small>Choisis une équipe dans la liste ci-dessus.</small></div></div></div>
+ <div class="section"><div class="section-head"><h2>Comparateur</h2><span class="subtitle">Face-à-face</span></div><div class="team-compare-card"><div class="team-compare-grid"><select class="select" id="teamCompareA" aria-label="Première équipe"><option value="">Équipe A</option></select><select class="select" id="teamCompareB" aria-label="Deuxième équipe"><option value="">Équipe B</option></select></div><div id="teamComparison"><div class="empty" style="margin-top:12px"><strong>Choisis deux équipes</strong><small>Comparaison basée sur les matchs chargés.</small></div></div></div></div>
+</section>
+<section class="page" id="page-tournaments">
+ <div class="page-head"><div><div class="eyebrow">Tournament center</div><h1>Tournois</h1><p class="subtitle">Compétitions et progression des rencontres disponibles.</p></div></div>
+ <div class="toolbar"><input class="search" id="tournamentSearch" placeholder="Rechercher un tournoi…" aria-label="Rechercher un tournoi"></div>
+ <div id="tournamentList" class="tournament-list"><div class="empty"><strong>Chargement des tournois…</strong></div></div>
+ <div class="section"><div class="section-head"><h2>Rencontres du tournoi</h2></div><div id="tournamentDetail"><div class="empty"><strong>Sélectionne un tournoi</strong></div></div></div>
+</section>
 <section class="page" id="page-players">
   <div class="page-head"><div><div class="eyebrow">Rocket League · Player tracker</div><h1>Recherche de joueurs</h1><p class="subtitle">Recherche un pseudo et consulte les statistiques disponibles.</p></div></div>
   <div class="news-intro" style="margin-top:0"><div class="eyebrow">RL LIVE · PLAYER TRACKER</div><h2>Retrouve un joueur Rocket League.</h2><p>La recherche analyse les replays publics disponibles sur Ballchasing. Si aucun replay n'est trouvé, tu peux ouvrir les recherches externes.</p></div>
@@ -302,7 +341,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 <section class="page" id="page-news">
  <div class="page-head"><div><div class="eyebrow">Le fil de l'esport</div><h1>Actualités</h1><p class="subtitle">Les dernières nouvelles de la scène Rocket League.</p></div></div>
  <div class="news-intro"><div class="eyebrow">RL LIVE · NEWSROOM</div><h2>Tout ce qui bouge sur la scène Rocket League.</h2><p>Mercato, RLCS, résultats, annonces et mises à jour du jeu. Les articles s'ouvrent chez leur média d'origine.</p></div>
- <div class="news-filters" id="newsFilters"><button class="news-filter active" data-news-filter="all">Toutes</button><button class="news-filter" data-news-filter="mercato">Mercato</button><button class="news-filter" data-news-filter="rlcs">RLCS & tournois</button><button class="news-filter" data-news-filter="game">Jeu & mises à jour</button><button class="news-filter" data-news-filter="ue6">UE6</button></div>
+ <div class="news-search-wrap"><input class="search" id="newsSearch" placeholder="Rechercher un article, une équipe ou un joueur…" aria-label="Rechercher dans les actualités"></div><div class="news-filters" id="newsFilters"><button class="news-filter active" data-news-filter="all">Toutes</button><button class="news-filter" data-news-filter="mercato">Mercato</button><button class="news-filter" data-news-filter="rlcs">RLCS & tournois</button><button class="news-filter" data-news-filter="game">Jeu & mises à jour</button><button class="news-filter" data-news-filter="ue6">UE6</button></div>
  <div class="section-head"><h2>À la une</h2><button class="section-link" id="refreshNews">Actualiser ↻</button></div>
  <div id="newsList" class="news-list"><div class="empty"><strong>Chargement des actualités…</strong><small>Récupération des derniers articles Rocket League.</small></div></div>
  <div class="news-links"><a class="news-source-card" href="https://www.team-aaa.com/fr/portal/rocket-league" target="_blank" rel="noopener"><b>Team-aAa</b><span>Actualités Rocket League en français, mercato et compétitions.</span></a><a class="news-source-card" href="https://www.rocketleague.com/competitive" target="_blank" rel="noopener"><b>Rocket League officiel</b><span>Annonces et actualités officielles de la scène compétitive.</span></a></div>
@@ -343,10 +382,12 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 </main>
 </div>
 
-<nav class="bottom-nav"><div class="nav-inner" style="grid-template-columns:repeat(6,1fr)">
+<nav class="bottom-nav"><div class="nav-inner">
  <button class="nav-btn active" data-page="scores"><span class="nav-icon">▤</span>Scores</button>
  <button class="nav-btn" data-page="calendar"><span class="nav-icon">▦</span>Calendrier</button>
  <button class="nav-btn" data-page="players"><span class="nav-icon">♙</span>Joueurs</button>
+ <button class="nav-btn" data-page="teams"><span class="nav-icon">♟</span>Équipes</button>
+ <button class="nav-btn" data-page="tournaments"><span class="nav-icon">🏆</span>Tournois</button>
   <button class="nav-btn" data-page="news"><span class="nav-icon">▧</span>Actus</button>
  <button class="nav-btn" data-page="favorites"><span class="nav-icon">☆</span>Favoris</button>
  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Réglages</button>
@@ -363,7 +404,7 @@ const PREFS_KEY="rl-live-preferences";
 const DEFAULT_PREFS={spoiler:false,region:"all",clock:"24",push:false};
 let cache={live:[],upcoming:[],past:[]}, selectedMatch=null, scoreTab="live", previousPage="scores";
 let prefs=loadPrefs(), loading=false;
-let newsItems=[],newsFilter="all",newsLoading=false;
+let newsItems=[],newsFilter="all",newsLoading=false,selectedTeamId="",selectedTournamentId="";
 
 function loadPrefs(){try{return {...DEFAULT_PREFS,...JSON.parse(localStorage.getItem(PREFS_KEY)||"{}")}}catch{return {...DEFAULT_PREFS}}}
 function savePrefs(){localStorage.setItem(PREFS_KEY,JSON.stringify(prefs));applyPrefs()}
@@ -413,6 +454,68 @@ function renderScores(){
  renderGroups("score-past",safeList(cache.past,prefs.region),"past","Aucun résultat disponible","Les résultats terminés apparaîtront ici.");
  $("liveCount").textContent=`${cache.live.length} LIVE`; $("heroLiveCount").textContent=cache.live.length?`${cache.live.length} EN DIRECT`:"SUIVI EN DIRECT";
  $("statLive").textContent=cache.live.length;$("statUpcoming").textContent=cache.upcoming.length;$("statPast").textContent=cache.past.length;
+}
+
+function allCachedMatches(){
+ const seen=new Set(),out=[];["live","upcoming","past"].forEach(type=>(cache[type]||[]).forEach(m=>{const key=String(m?.id??JSON.stringify([m?.name,matchDate(m)]));if(!seen.has(key)){seen.add(key);out.push({match:m,type})}}));return out;
+}
+function allKnownTeams(){
+ const map=new Map();allCachedMatches().forEach(x=>getTeams(x.match).forEach(t=>{if(t?.name){const k=String(t.id??t.name.toLowerCase());if(!map.has(k))map.set(k,t)}}));return [...map.values()].sort((a,b)=>String(a.name).localeCompare(String(b.name),"fr"));
+}
+function teamMatches(team){return team?allCachedMatches().filter(x=>getTeams(x.match).some(t=>String(t.id??t.name)===String(team.id??team.name))):[]}
+function resultForTeam(m,team){
+ const own=getTeams(m).find(t=>String(t.id??t.name)===String(team.id??team.name)),opp=getTeams(m).find(t=>String(t.id??t.name)!==String(own?.id??own?.name));if(!own)return "—";
+ const winner=m?.winner_id??m?.winner?.id;if(winner!==undefined&&winner!==null)return String(winner)===String(own.id)?"V":"D";
+ const a=Number(getScore(m,own)),b=Number(opp?getScore(m,opp):NaN);return Number.isFinite(a)&&Number.isFinite(b)?(a>b?"V":a<b?"D":"N"):"—";
+}
+function teamMetrics(team){
+ const rows=teamMatches(team),played=rows.filter(x=>x.type==="past"||x.match?.status==="finished");let wins=0,losses=0,draws=0,scored=0,conceded=0;
+ played.forEach(x=>{const r=resultForTeam(x.match,team);if(r==="V")wins++;else if(r==="D")losses++;else if(r==="N")draws++;const own=getTeams(x.match).find(t=>String(t.id??t.name)===String(team.id??team.name)),opp=getTeams(x.match).find(t=>String(t.id??t.name)!==String(own?.id??own?.name));const a=Number(getScore(x.match,own)),b=Number(opp?getScore(x.match,opp):NaN);if(Number.isFinite(a))scored+=a;if(Number.isFinite(b))conceded+=b;});
+ return {rows,played:played.length,wins,losses,draws,scored,conceded,upcoming:rows.filter(x=>x.type==="upcoming").length,live:rows.filter(x=>x.type==="live").length,rate:played.length?Math.round(wins/played.length*100):0};
+}
+function renderTeamDirectory(){
+ const root=$("teamDirectory"),q=$("teamSearch").value.trim().toLowerCase(),teams=allKnownTeams().filter(t=>t.name.toLowerCase().includes(q));
+ if(!teams.length){root.innerHTML='<div class="empty"><strong>Aucune équipe trouvée</strong><small>Les équipes apparaissent lorsqu’elles figurent dans les matchs récupérés par RL LIVE.</small></div>';return}
+ root.innerHTML=teams.map(t=>'<button class="team-directory-item" data-team-open="'+esc(t.id??t.name)+'">'+teamLogo(t)+'<span class="team-name">'+esc(t.name)+'<small>'+esc(t.acronym||t.location||"Équipe")+'</small></span></button>').join("");
+ const opts=teams.map(t=>'<option value="'+esc(t.id??t.name)+'">'+esc(t.name)+'</option>').join("");
+ ["teamCompareA","teamCompareB"].forEach(id=>{const el=$(id),old=el.value;el.innerHTML='<option value="">Choisir une équipe</option>'+opts;if(teams.some(t=>String(t.id??t.name)===old))el.value=old});
+ if(!selectedTeamId||!allKnownTeams().some(t=>String(t.id??t.name)===selectedTeamId))selectedTeamId=String(teams[0].id??teams[0].name);renderTeamProfile();renderTeamComparison();
+}
+function renderTeamProfile(){
+ const root=$("teamProfile"),team=allKnownTeams().find(t=>String(t.id??t.name)===selectedTeamId);if(!team){root.innerHTML='<div class="empty"><strong>Aucune fiche disponible</strong></div>';return}
+ const s=teamMetrics(team),recent=s.rows.filter(x=>x.type==="past").sort((a,b)=>new Date(matchDate(b.match)||0)-new Date(matchDate(a.match)||0)).slice(0,5);
+ root.innerHTML='<div class="team-profile-card"><div class="team-profile-head">'+teamLogo(team,"detail")+'<div><div class="team-profile-name">'+esc(team.name)+'</div><div class="team-profile-meta">'+esc(team.acronym||"")+' · '+esc(team.location||"Région non précisée")+'</div></div></div><div class="team-kpis"><div class="team-kpi"><strong>'+s.played+'</strong><span>Matchs terminés</span></div><div class="team-kpi"><strong>'+s.wins+'</strong><span>Victoires</span></div><div class="team-kpi"><strong>'+s.losses+'</strong><span>Défaites</span></div><div class="team-kpi"><strong>'+s.rate+'%</strong><span>Taux de victoire</span></div></div><div class="team-profile-meta">Buts en série : '+s.scored+' marqués · '+s.conceded+' encaissés · '+s.draws+' nul(s) · '+s.live+' en direct · '+s.upcoming+' à venir</div><div class="team-form-strip">'+(recent.map(x=>{const r=resultForTeam(x.match,team);return '<span class="form-dot '+(r==="V"?"win":r==="D"?"loss":"")+'" title="'+esc(matchDate(x.match)||"")+'">'+r+'</span>'}).join("")||'<small class="team-profile-meta">Pas encore d’historique récent.</small>')+'</div></div><div class="section"><div class="section-head"><h2>Dernières rencontres</h2></div>'+(recent.map(x=>matchCard(x.match,"past")).join("")||'<div class="empty"><strong>Aucun résultat disponible</strong></div>')+'</div>';
+}
+function renderTeamComparison(){
+ const root=$("teamComparison");if(!root)return;const teams=allKnownTeams(),a=teams.find(t=>String(t.id??t.name)===$("teamCompareA").value),b=teams.find(t=>String(t.id??t.name)===$("teamCompareB").value);
+ if(!a||!b||String(a.id??a.name)===String(b.id??b.name)){root.innerHTML='<div class="empty" style="margin-top:12px"><strong>Choisis deux équipes différentes</strong><small>Les statistiques utilisent les matchs présents dans le cache.</small></div>';return}
+ const sa=teamMetrics(a),sb=teamMetrics(b),h2h=allCachedMatches().filter(x=>{const ids=getTeams(x.match).map(t=>String(t.id??t.name));return ids.includes(String(a.id??a.name))&&ids.includes(String(b.id??b.name))}).sort((x,y)=>new Date(matchDate(y.match)||0)-new Date(matchDate(x.match)||0));let aw=0,bw=0;
+ h2h.filter(x=>x.type==="past").forEach(x=>{const r=resultForTeam(x.match,a);if(r==="V")aw++;if(r==="D")bw++});
+ root.innerHTML='<div class="team-versus">'+esc(a.name)+' <b>'+aw+' – '+bw+'</b> '+esc(b.name)+'</div><div class="team-compare-grid"><div class="team-kpis"><div class="team-kpi"><strong>'+sa.wins+'</strong><span>Victoires · '+esc(a.acronym||a.name)+'</span></div><div class="team-kpi"><strong>'+sa.rate+'%</strong><span>Win rate</span></div></div><div class="team-kpis"><div class="team-kpi"><strong>'+sb.wins+'</strong><span>Victoires · '+esc(b.acronym||b.name)+'</span></div><div class="team-kpi"><strong>'+sb.rate+'%</strong><span>Win rate</span></div></div></div><div class="team-profile-meta" style="text-align:center">'+h2h.length+' confrontation(s) trouvée(s).</div>'+(h2h.map(x=>matchCard(x.match,x.type)).join("")||'<div class="empty"><strong>Aucune confrontation connue</strong></div>');
+}
+function renderTeams(){renderTeamDirectory();renderTeamProfile();renderTeamComparison()}
+function tournamentGroups(){
+ const groups=new Map();allCachedMatches().forEach(row=>{const m=row.match,t=m.tournament||{},id=String(t.id??m.tournament_id??t.name??tournamentName(m));if(!groups.has(id))groups.set(id,{id,name:t.name||tournamentName(m),region:t.region||regionOf(m),tier:t.tier||"",hasBracket:!!t.has_bracket,rows:[]});const g=groups.get(id);g.hasBracket=g.hasBracket||!!t.has_bracket;g.rows.push(row)});
+ return [...groups.values()].sort((a,b)=>Math.max(...b.rows.map(x=>new Date(matchDate(x.match)||0).getTime()).filter(Number.isFinite),0)-Math.max(...a.rows.map(x=>new Date(matchDate(x.match)||0).getTime()).filter(Number.isFinite),0));
+}
+function renderTournamentDirectory(){
+ const root=$("tournamentList"),q=$("tournamentSearch").value.trim().toLowerCase(),groups=tournamentGroups().filter(g=>(g.name+" "+g.region).toLowerCase().includes(q));
+ if(!groups.length){root.innerHTML='<div class="empty"><strong>Aucun tournoi dans les données chargées</strong><small>La liste dépend des matchs renvoyés par PandaScore.</small></div>';return}
+ root.innerHTML=groups.map(g=>'<button class="tournament-card" data-tournament-open="'+esc(g.id)+'"><span><strong>'+esc(g.name)+'</strong><small>'+esc(g.region||"Région non précisée")+' · '+g.rows.filter(x=>x.type==="past").length+' terminé(s) · '+g.rows.filter(x=>x.type==="live").length+' en direct</small></span><span class="tournament-count">'+g.rows.length+' match(s) →</span></button>').join("");
+ if(!selectedTournamentId||!groups.some(g=>g.id===selectedTournamentId))selectedTournamentId=groups[0].id;renderTournamentDetail();
+}
+function renderTournamentDetail(){
+ const root=$("tournamentDetail"),g=tournamentGroups().find(x=>x.id===selectedTournamentId);if(!g){root.innerHTML='<div class="empty"><strong>Sélectionne un tournoi</strong></div>';return}
+ const rows=[...g.rows].sort((a,b)=>new Date(matchDate(a.match)||0)-new Date(matchDate(b.match)||0));
+ root.innerHTML='<div class="tournament-detail-card"><div class="eyebrow">'+esc(g.region||"ROCKET LEAGUE")+'</div><h2 style="margin:5px 0 8px">'+esc(g.name)+'</h2><div class="team-profile-meta">'+rows.length+' rencontre(s) chargée(s) · '+rows.filter(x=>x.type==="past").length+' résultat(s) · '+rows.filter(x=>x.type==="upcoming").length+' à venir</div><div class="tournament-round-label">TABLEAU DES RENCONTRES · CHRONOLOGIE</div>'+rows.map(x=>{const ts=getTeams(x.match),a=ts[0]||{},b=ts[1]||{},win=x.match.winner?.name||(x.match.winner_id?ts.find(t=>String(t.id)===String(x.match.winner_id))?.name:"");return '<div class="tournament-match-row"><div><strong>'+esc(a.name||"Équipe A")+' vs '+esc(b.name||"Équipe B")+'</strong><small>'+esc(dateText(matchDate(x.match)))+' · '+esc(x.match.status||matchStatus(x.type))+'</small></div><div style="text-align:right"><strong>'+esc(getScore(x.match,a))+' – '+esc(getScore(x.match,b))+'</strong><small>'+(win?"Vainqueur : "+esc(win):"Vainqueur non communiqué")+'</small></div></div>'}).join("")+'<div class="player-hint" style="margin-top:12px">'+(g.hasBracket?"PandaScore signale un bracket pour ce tournoi, mais le flux RL LIVE ne transmet pas les liens entre les tours. Cette vue est une chronologie vérifiée, pas un arbre de qualification.":"Aucun bracket officiel n’est signalé dans les données disponibles. RL LIVE n’invente pas de tableau de qualification.")+'</div></div>';
+}
+function renderTournaments(){renderTournamentDirectory();renderTournamentDetail()}
+function icsEscape(v){return String(v||"").replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\r?\n/g,"\\n")}
+function exportCalendar(){
+ const rows=(cache.upcoming||[]).filter(m=>matchDate(m)&&!Number.isNaN(new Date(matchDate(m)).getTime()));if(!rows.length){toast("Aucun match à venir à exporter.");return}
+ const stamp=d=>new Date(d).toISOString().replace(/[-:]/g,"").replace(/\.\d{3}Z$/,"Z");
+ const events=rows.map(m=>{const ts=getTeams(m),a=ts[0]||{},b=ts[1]||{},start=new Date(matchDate(m));return ["BEGIN:VEVENT","UID:"+icsEscape(m.id||start.getTime())+"@rllive","DTSTAMP:"+stamp(new Date()),"DTSTART:"+stamp(start),"DTEND:"+stamp(new Date(start.getTime()+3600000)),"SUMMARY:"+icsEscape((a.name||"Équipe A")+" vs "+(b.name||"Équipe B")),"DESCRIPTION:"+icsEscape(tournamentName(m)+" · "+(m.league?.name||"Rocket League")),"END:VEVENT"].join("\r\n")});
+ const content=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//RL LIVE//Rocket League//FR","CALSCALE:GREGORIAN","METHOD:PUBLISH",...events,"END:VCALENDAR"].join("\r\n"),url=URL.createObjectURL(new Blob([content],{type:"text/calendar;charset=utf-8"})),a=document.createElement("a");a.href=url;a.download="rl-live-calendrier.ics";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);toast(rows.length+" match(s) exporté(s).");
 }
 function renderCalendar(){
  const q=$("calendarSearch").value.trim().toLowerCase(), region=$("calendarRegion").value;
@@ -494,7 +597,8 @@ async function hydrateNewsImages(items){ /* Images RSS chargées directement, sa
 
 function renderNews(){
  const list=$("newsList");if(!list)return;
- const items=newsFilter==="all"?newsItems:newsItems.filter(x=>newsCategory(x)===newsFilter);
+ const query=($("newsSearch")?.value||"").trim().toLowerCase();
+ const items=newsItems.filter(x=>(newsFilter==="all"||newsCategory(x)===newsFilter)&&(!query||[x.title,x.description,x.content,x.sourceName].join(" ").replace(/<[^>]*>/g," ").toLowerCase().includes(query)));
  document.querySelectorAll("[data-news-filter]").forEach(b=>b.classList.toggle("active",b.dataset.newsFilter===newsFilter));
  if(!items.length){list.innerHTML='<div class="empty"><strong>Aucun article dans cette catégorie</strong><small>Essaie un autre filtre ou actualise le fil.</small></div>';return}
  list.innerHTML=items.map(item=>{
@@ -632,7 +736,7 @@ function openPage(name){
  if(name==="match")return;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- if(name==="calendar")renderCalendar();if(name==="news")loadNews();if(name==="favorites")renderFavorites();if(name==="settings")refreshPushState();
+ if(name==="calendar")renderCalendar();if(name==="news")loadNews();if(name==="favorites")renderFavorites();if(name==="teams")renderTeams();if(name==="tournaments")renderTournaments();if(name==="settings")refreshPushState();
 }
 function showMatch(m){
  selectedMatch=m;previousPage=document.querySelector(".page.active")?.id?.replace("page-","")||"scores";
@@ -659,12 +763,18 @@ function renderMatchDetail(m){
  $("detailFollow").addEventListener("click",()=>{const name=A.name||"";toggleFavorite(name);$("detailFollow").classList.toggle("on",getFavorites().some(x=>x.toLowerCase()===name.toLowerCase()));});
 }
 function detailPanel(tab,m,A,B,games,streams){
+ if(tab==="stats"){
+  const list=Array.isArray(games)?games:[],wins={};list.forEach(g=>{const id=g?.winner?.id;if(id!==undefined&&id!==null)wins[String(id)]=(wins[String(id)]||0)+1});
+  const teams=getTeams(m),a=teams[0]||{},b=teams[1]||{},wa=wins[String(a.id)]||0,wb=wins[String(b.id)]||0;
+  const times=list.map(g=>Number(g?.length)).filter(n=>Number.isFinite(n)&&n>0),avg=times.length?Math.round(times.reduce((x,y)=>x+y,0)/times.length):0;
+  return '<div class="team-kpis"><div class="team-kpi"><strong>'+list.length+'</strong><span>Games</span></div><div class="team-kpi"><strong>'+wa+'</strong><span>Games gagnées · '+esc(a.name||"A")+'</span></div><div class="team-kpi"><strong>'+wb+'</strong><span>Games gagnées · '+esc(b.name||"B")+'</span></div><div class="team-kpi"><strong>'+(avg?Math.floor(avg/60)+' min':'—')+'</strong><span>Durée moyenne</span></div></div><p class="player-hint">Calculé depuis les games disponibles. Les tirs, arrêts, démos et la possession ne sont pas transmis dans ce flux.</p>';
+ }
  if(tab==="games"){
   if(!games.length)return "Les scores détaillés par game ne sont pas fournis par la source pour cette rencontre.";
   return `<ul>${games.map((g,i)=>`<li>Game ${i+1} · ${esc(g?.status||"Statut non communiqué")} · ${esc(g?.map?.name||g?.map||"Carte non renseignée")}</li>`).join("")}</ul>`;
  }
- if(tab==="stats")return "Les statistiques détaillées (tirs, arrêts, démos et possession) ne sont pas disponibles dans les données reçues pour ce match.";
- if(tab==="lineups")return "Les compositions individuelles ne sont pas fournies par la source pour cette rencontre.";
+ 
+ if(tab==="lineups")return '<p>La source actuelle ne transmet pas les compositions individuelles. RL LIVE affiche les équipes confirmées plutôt que d’inventer des joueurs.</p><div class="team-versus">'+esc(A?.name||"Équipe A")+' <span>VS</span> '+esc(B?.name||"Équipe B")+'</div>';
  const streamUrl=Array.isArray(streams)?streams.map(x=>x?.raw_url||x?.url).find(Boolean):null;
  return `<p style="margin-top:0">Informations de la rencontre issues du flux PandaScore. Les données détaillées s’afficheront ici lorsqu’elles seront disponibles.</p>${streamUrl?`<p><a href="${esc(streamUrl)}" target="_blank" rel="noopener" style="color:var(--gold)">Ouvrir la diffusion officielle ↗</a></p>`:"<p style='color:var(--muted)'>Aucun lien de diffusion n’est fourni pour cette rencontre.</p>"}`;
 }
@@ -678,7 +788,7 @@ async function loadData(){
  const results=await Promise.allSettled(endpoints.map(async key=>{const res=await fetch(`${API}/${key}`,{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error(`${key}: HTTP ${res.status}`);return arr(await res.json())}));
  let failures=0;
  results.forEach((r,i)=>{if(r.status==="fulfilled")cache[endpoints[i]]=r.value;else{failures++;console.warn(`RL LIVE: impossible de charger ${endpoints[i]}`,r.reason)}});
- renderScores();renderCalendar();renderFavorites();
+ renderScores();renderCalendar();renderFavorites();renderTeams();renderTournaments();
  $("lastUpdated").textContent=failures===3?"Serveur indisponible":failures>0?`Données partielles · ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`:`Mis à jour ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`;
  if(failures===3){$("score-live").innerHTML='<div class="empty"><strong>Connexion au serveur impossible</strong><small>Vérifie ta connexion puis actualise.</small></div>'}
  loading=false;$("refreshBtn").disabled=false;
@@ -753,11 +863,16 @@ $("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({b
 $("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
 $("scoreTabs").addEventListener("click",e=>{const b=e.target.closest("[data-score-tab]");if(!b)return;scoreTab=b.dataset.scoreTab;document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));["live","upcoming","past"].forEach(k=>$(`score-${k}`).hidden=k!==scoreTab)});
 $("calendarSearch").addEventListener("input",renderCalendar);$("calendarRegion").addEventListener("change",renderCalendar);
+ $("exportCalendar").addEventListener("click",exportCalendar);$("teamSearch").addEventListener("input",renderTeamDirectory);
+ $("teamCompareA").addEventListener("change",renderTeamComparison);$("teamCompareB").addEventListener("change",renderTeamComparison);
+ $("tournamentSearch").addEventListener("input",renderTournamentDirectory);$("newsSearch").addEventListener("input",renderNews);
 $("playerSearchForm").addEventListener("submit",e=>{e.preventDefault();runPlayerSearch();});
 $("playerResults").addEventListener("click",e=>{const b=e.target.closest("[data-player-profile]");if(!b)return;runPlayerSearch(b.dataset.playerProfile);});
 
 $("favoriteForm").addEventListener("submit",e=>{e.preventDefault();const n=$("favoriteInput").value.trim();if(!n)return;let list=getFavorites();if(list.some(x=>x.toLowerCase()===n.toLowerCase())){toast("Cette équipe est déjà suivie.");return}saveFavorites([...list,n]);$("favoriteInput").value="";renderFavorites();toast("Équipe ajoutée aux favoris.")});
 document.addEventListener("click",e=>{
+ const team=e.target.closest("[data-team-open]");if(team){selectedTeamId=team.dataset.teamOpen;renderTeams();$("teamProfile").scrollIntoView({behavior:"smooth",block:"start"});return}
+ const tournament=e.target.closest("[data-tournament-open]");if(tournament){selectedTournamentId=tournament.dataset.tournamentOpen;renderTournaments();$("tournamentDetail").scrollIntoView({behavior:"smooth",block:"start"});return}
  const remove=e.target.closest("[data-remove-favorite]");if(remove){saveFavorites(getFavorites().filter(x=>x!==remove.dataset.removeFavorite));renderFavorites();return}
  const fav=e.target.closest("[data-favorite-match]");if(fav){e.stopPropagation();toggleFavorite(fav.dataset.favoriteMatch);return}
  const card=e.target.closest("[data-match-id]");if(card){const all=[...cache.live,...cache.upcoming,...cache.past];const m=all.find(x=>String(x.id)===card.dataset.matchId);if(m)showMatch(m);return}
