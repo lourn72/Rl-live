@@ -283,7 +283,20 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 
 <section class="page" id="page-players">
  <div class="page-head"><div><div class="eyebrow">Rocket League · Player tracker</div><h1>Mes statistiques</h1><p class="subtitle">Tes deux comptes, tes rangs et ton MMR au même endroit.</p></div></div>
- <div class="news-intro" style="margin-top:0"><div class="eyebrow">RL LIVE · MES COMPTES</div><h2>Un tableau de bord pour tes deux profils.</h2><p>Ouvre chaque profil dans OmniStats pour consulter les valeurs actuelles, puis reporte rang et MMR ici. Les valeurs sont enregistrées sur cet appareil.</p></div>
+ <div class="news-intro" style="margin-top:0"><div class="eyebrow">RL LIVE · PLAYER LOOKUP</div><h2>Recherche un joueur Rocket League.</h2><p>Saisis un pseudo et choisis sa plateforme pour ouvrir directement les recherches disponibles.</p></div>
+ <div class="player-search-card">
+  <div class="player-search-title">Recherche de joueur</div>
+  <form class="player-form" id="publicPlayerLookup">
+   <input id="publicPlayerName" placeholder="Pseudo du joueur" autocomplete="off" maxlength="60" aria-label="Pseudo du joueur" required>
+   <button class="btn-primary" type="submit">Rechercher ↗</button>
+   <select id="publicPlayerPlatform" aria-label="Plateforme"><option value="epic">Epic Games</option><option value="psn">PlayStation</option><option value="steam">Steam</option><option value="xbox">Xbox</option></select>
+  </form>
+  <div class="player-hint">Choisis ensuite le service à consulter. Les résultats s'ouvrent sur leur site d'origine.</div>
+  <div id="publicPlayerLinks" class="player-feature-grid" hidden>
+   <a class="player-feature" id="publicTrackerLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>Rocket League Tracker ↗</b><span>Profil, rangs et MMR disponibles publiquement.</span></a>
+   <a class="player-feature" id="publicOmniLink" href="https://omnistats.org/rank-lookup" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>OmniStats Rank Lookup ↗</b><span>Recherche du rang et du MMR par pseudo.</span></a>
+  </div>
+ </div>
  <div id="rankProfiles" class="player-results"></div>
  <div class="player-result-message" style="margin-top:12px">⚠️ OmniStats ne fournit pas d'API publique documentée pour une synchronisation automatique tierce. RL LIVE ne récupère donc pas tes identifiants ni tes données privées : tu peux actualiser les valeurs manuellement depuis les profils officiels.</div>
  <div class="player-section-label">SUIVI DES MATCHS</div>
@@ -795,6 +808,16 @@ $("scoreTabs").addEventListener("click",e=>{const b=e.target.closest("[data-scor
 $("calendarSearch").addEventListener("input",renderCalendar);$("calendarRegion").addEventListener("change",renderCalendar);
  document.addEventListener("submit",e=>{const form=e.target.closest("[data-rank-profile]");if(form){e.preventDefault();saveRankProfile(form);}});
 $("playerSearchForm").addEventListener("submit",e=>{e.preventDefault();runPlayerSearch();});
+$("publicPlayerLookup").addEventListener("submit",e=>{
+ e.preventDefault();
+ const name=$("publicPlayerName").value.trim();
+ const platform=$("publicPlayerPlatform").value;
+ if(!name)return;
+ const slug=platform==="psn"?"psn":platform;
+ $("publicTrackerLink").href="https://rocketleague.tracker.network/rocket-league/profile/"+encodeURIComponent(slug)+"/"+encodeURIComponent(name)+"/overview";
+ $("publicOmniLink").href="https://omnistats.org/rank-lookup";
+ $("publicPlayerLinks").hidden=false;
+});
 $("playerResults").addEventListener("click",e=>{const b=e.target.closest("[data-player-profile]");if(!b)return;runPlayerSearch(b.dataset.playerProfile);});
 
 $("favoriteForm").addEventListener("submit",e=>{e.preventDefault();const n=$("favoriteInput").value.trim();if(!n)return;let list=getFavorites();if(list.some(x=>x.toLowerCase()===n.toLowerCase())){toast("Cette équipe est déjà suivie.");return}saveFavorites([...list,n]);$("favoriteInput").value="";renderFavorites();toast("Équipe ajoutée aux favoris.")});
