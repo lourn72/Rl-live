@@ -784,6 +784,64 @@ html[data-theme="broadcast"] select:focus-visible{outline:2px solid #ff8255;outl
 }
 
 </style>
+<style>
+
+/* Micro-interactions Broadcast */
+html[data-theme="broadcast"] .page.active{animation:rl-page-in .28s ease-out both}
+@keyframes rl-page-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+html[data-theme="broadcast"] .live-dot{animation:rl-live-pulse 1.8s ease-in-out infinite}
+@keyframes rl-live-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.78)}}
+html[data-theme="broadcast"] .match-group,
+html[data-theme="broadcast"] .settings-card,
+html[data-theme="broadcast"] .tournament-card,
+html[data-theme="broadcast"] .news-card,
+html[data-theme="broadcast"] .player-feature,
+html[data-theme="broadcast"] .team-directory-item{
+ transition:border-color .18s ease,background .18s ease,transform .18s ease
+}
+html[data-theme="broadcast"] .tournament-card:hover,
+html[data-theme="broadcast"] .news-card:hover,
+html[data-theme="broadcast"] .team-directory-item:hover{
+ transform:translateY(-2px);border-color:#594033
+}
+html[data-theme="broadcast"] .btn-primary,
+html[data-theme="broadcast"] .btn-secondary,
+html[data-theme="broadcast"] .icon-btn,
+html[data-theme="broadcast"] .category-shortcuts button{
+ transition:transform .16s ease,background .16s ease,border-color .16s ease
+}
+html[data-theme="broadcast"] .btn-primary:active,
+html[data-theme="broadcast"] .btn-secondary:active,
+html[data-theme="broadcast"] .icon-btn:active,
+html[data-theme="broadcast"] .category-shortcuts button:active{transform:scale(.97)}
+html[data-theme="broadcast"] .competition-actions{
+ display:flex;align-items:center;gap:14px;margin:-7px 0 20px;
+ padding:0 0 12px;border-bottom:1px solid #2d2d2d
+}
+html[data-theme="broadcast"] .competition-actions button{
+ display:inline-flex;align-items:center;gap:7px;padding:4px 0;
+ border:0;background:transparent;color:#b8b3aa;font:600 11px/1.4 Inter,"Helvetica Neue",Arial,sans-serif;
+ cursor:pointer
+}
+html[data-theme="broadcast"] .competition-actions button span{font-size:14px;color:#ff8255}
+html[data-theme="broadcast"] .competition-actions button:hover{color:#fff}
+html[data-theme="broadcast"] .competition-actions-separator{width:1px;height:15px;background:#3a3a3a}
+html[data-theme="broadcast"] .category-shortcuts button{box-shadow:none}
+@media(prefers-reduced-motion:reduce){
+ html[data-theme="broadcast"] .page.active,
+ html[data-theme="broadcast"] .live-dot,
+ html[data-theme="broadcast"] .match-group,
+ html[data-theme="broadcast"] .settings-card,
+ html[data-theme="broadcast"] .tournament-card,
+ html[data-theme="broadcast"] .news-card,
+ html[data-theme="broadcast"] .player-feature,
+ html[data-theme="broadcast"] .team-directory-item{animation:none!important;transition:none!important}
+}
+@media(max-width:700px){
+ html[data-theme="broadcast"] .competition-actions{margin-top:-3px;margin-bottom:16px}
+}
+
+</style>
 </head>
 <body>
 <div id="app">
@@ -791,7 +849,7 @@ html[data-theme="broadcast"] select:focus-visible{outline:2px solid #ff8255;outl
  <button class="brand" id="brandHome" aria-label="Accueil RL LIVE">
   <span class="brand-mark">RL</span><span class="brand-copy"><span class="brand-sub">ROCKET LEAGUE · ESPORT</span><span class="brand-name">RL <span>LIVE</span></span></span>
  </button>
- <div class="top-actions"><div class="live-pill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="settingsBtn" title="Paramètres" aria-label="Paramètres">⚙</button><button class="icon-btn" id="refreshBtn" title="Actualiser" aria-label="Actualiser">↻</button></div>
+ <div class="top-actions"><div class="live-pill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="settingsBtn" title="Paramètres" aria-label="Paramètres">⚙</button></div>
 </header>
 
 <main>
@@ -835,8 +893,8 @@ html[data-theme="broadcast"] select:focus-visible{outline:2px solid #ff8255;outl
  <div class="section"><div class="section-head"><h2>Comparateur</h2><span class="subtitle">Face-à-face</span></div><div class="team-compare-card"><div class="team-compare-grid"><select class="select" id="teamCompareA" aria-label="Première équipe"><option value="">Équipe A</option></select><select class="select" id="teamCompareB" aria-label="Deuxième équipe"><option value="">Équipe B</option></select></div><div id="teamComparison"><div class="empty" style="margin-top:12px"><strong>Choisis deux équipes</strong><small>Comparaison basée sur les matchs chargés.</small></div></div></div></div>
 </section>
 <section class="page" id="page-tournaments">
- <div class="category-shortcuts"><button type="button" data-page="calendar">▦ Calendrier</button><button type="button" id="exportShortcutTournament">↓ Exporter le calendrier</button></div>
- <div class="page-head"><div><div class="eyebrow">Tournament center</div><h1>Tournois</h1><p class="subtitle">Compétitions et progression des rencontres disponibles.</p></div></div>
+ <div class="page-head"><div><div class="eyebrow">TOURNOIS & COMPÉTITIONS</div><h1>Tournois</h1><p class="subtitle">Compétitions et progression des rencontres disponibles.</p></div></div>
+ <div class="competition-actions" aria-label="Actions du calendrier"><button type="button" data-page="calendar"><span aria-hidden="true">▦</span> Calendrier</button><span class="competition-actions-separator" aria-hidden="true"></span><button type="button" id="exportShortcutTournament"><span aria-hidden="true">↓</span> Exporter</button></div>
  <div class="toolbar"><input class="search" id="tournamentSearch" placeholder="Rechercher un tournoi…" aria-label="Rechercher un tournoi"></div>
  <div id="tournamentList" class="tournament-list"><div class="empty"><strong>Chargement des tournois…</strong></div></div>
  <div class="section"><div class="section-head"><h2>Rencontres du tournoi</h2></div><div id="tournamentDetail"><div class="empty"><strong>Sélectionne un tournoi</strong></div></div></div>
@@ -1398,7 +1456,7 @@ document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",(
 $("brandHome").addEventListener("click",()=>openPage("scores"));
 $("settingsBtn").addEventListener("click",()=>openPage("settings"));
 $("exportShortcut")?.addEventListener("click",exportCalendar);$("exportShortcutTournament")?.addEventListener("click",exportCalendar);
-$("refreshBtn").addEventListener("click",loadData);
+
 $("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({behavior:"smooth"});});
 $("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
 $("scoreTabs").addEventListener("click",e=>{const b=e.target.closest("[data-score-tab]");if(!b)return;scoreTab=b.dataset.scoreTab;document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));["live","upcoming","past"].forEach(k=>$(`score-${k}`).hidden=k!==scoreTab)});
