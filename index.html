@@ -405,7 +405,7 @@ async function loadData(){
  let failures=0;
  results.forEach((r,i)=>{if(r.status==="fulfilled")cache[endpoints[i]]=r.value;else{failures++;console.warn(`RL LIVE: impossible de charger ${endpoints[i]}`,r.reason)}});
  renderScores();renderCalendar();renderFavorites();
- $("lastUpdated").textContent=failures===3?"Serveur indisponible":failures>0?`Données partielles · ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`:`Mis à jour ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})`;
+ $("lastUpdated").textContent=failures===3?"Serveur indisponible":failures>0?`Données partielles · ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`:`Mis à jour ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`;
  if(failures===3){$("score-live").innerHTML='<div class="empty"><strong>Connexion au serveur impossible</strong><small>Vérifie ta connexion puis actualise.</small></div>'}
  loading=false;$("refreshBtn").disabled=false;
 }
