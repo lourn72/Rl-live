@@ -94,6 +94,17 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 .search{min-width:160px;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);font-size:12px}
 .select{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);font-size:11px}
 .calendar-day{margin:15px 0}
+.calendar-empty{position:relative;overflow:hidden;margin:22px 0 12px;padding:34px 22px 30px;text-align:center;border:1px solid #edbd5833;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#edbd581c,transparent 58%),linear-gradient(145deg,#22212a,#17181f 72%);box-shadow:0 16px 38px #0003}
+.calendar-empty:before,.calendar-empty:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #edbd5815;border-radius:50%;pointer-events:none}
+.calendar-empty:before{top:-115px;left:-85px;box-shadow:0 0 0 22px #edbd5806,0 0 0 45px #edbd5804}
+.calendar-empty:after{right:-100px;bottom:-130px;box-shadow:0 0 0 22px #edbd5806}
+.calendar-empty-icon{position:relative;display:grid;place-items:center;width:66px;height:66px;margin:0 auto 18px;border:1px solid #edbd5855;border-radius:21px;background:linear-gradient(145deg,#3b3027,#24232b);color:var(--gold2);font-size:30px;box-shadow:0 8px 26px #edbd5818}
+.calendar-empty-kicker{color:var(--gold);font-size:9px;font-weight:950;letter-spacing:1.8px;text-transform:uppercase}
+.calendar-empty h2{position:relative;margin:8px 0 7px;font-size:21px;letter-spacing:-.6px}
+.calendar-empty p{position:relative;max-width:330px;margin:0 auto;color:var(--muted);font-size:12px;line-height:1.65}
+.calendar-empty .btn-primary{position:relative;margin-top:19px}
+.calendar-empty-note{position:relative;margin-top:16px;color:#777987;font-size:9px;letter-spacing:.3px}
+.calendar-no-results{margin-top:16px}
 .day-label{font-size:10px;font-weight:950;letter-spacing:1.2px;color:var(--gold);padding:0 3px 8px;text-transform:uppercase}
 .team-form{display:flex;gap:8px}
 .team-form input{flex:1;min-width:0;background:#111218;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font-size:12px}
@@ -286,7 +297,11 @@ function renderCalendar(){
  const q=$("calendarSearch").value.trim().toLowerCase(), region=$("calendarRegion").value;
  let list=safeList(cache.upcoming,region);
  if(q)list=list.filter(m=>[tournamentName(m),...getTeams(m).map(t=>t.name)].join(" ").toLowerCase().includes(q));
- if(!list.length){$("calendarList").innerHTML='<div class="empty"><strong>Aucune rencontre trouvée</strong><small>Essaie une autre recherche ou reviens plus tard.</small></div>';return}
+ if(!list.length){
+  const noEvents=!cache.upcoming?.length&&!q&&region==="all";
+  $("calendarList").innerHTML=noEvents?'<div class="calendar-empty"><div class="calendar-empty-icon">▦</div><div class="calendar-empty-kicker">Calendrier RL LIVE</div><h2>Le calme avant le kickoff</h2><p>Aucun événement n’est actuellement programmé. Les prochaines rencontres apparaîtront ici dès que le calendrier sera mis à jour.</p><button class="btn-primary" type="button" onclick="loadData()">↻ Actualiser le calendrier</button><div class="calendar-empty-note">ON GARDE UN ŒIL SUR LES PROCHAINES RENCONTRES</div></div>':'<div class="empty calendar-no-results"><strong>Aucun événement trouvé</strong><small>Essaie une autre recherche ou modifie le filtre de région.</small></div>';
+  return;
+ }
  const groups=new Map();list.sort((a,b)=>new Date(matchDate(a)||0)-new Date(matchDate(b)||0)).forEach(m=>{const d=groupDate(matchDate(m));if(!groups.has(d))groups.set(d,[]);groups.get(d).push(m)});
  $("calendarList").innerHTML=[...groups].map(([day,items])=>`<div class="calendar-day"><div class="day-label">${esc(day)}</div>${items.map(m=>matchCard(m,"upcoming")).join("")}</div>`).join("");
 }
