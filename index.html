@@ -159,6 +159,29 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 .detail-panel{padding:16px;min-height:100px;font-size:12px;color:#d4d4dc}
 .detail-panel ul{margin:0;padding-left:17px}
 .detail-panel li{margin:7px 0}
+
+/* NEWS */
+.news-intro{position:relative;overflow:hidden;padding:20px;border:1px solid #edbd5833;border-radius:20px;background:radial-gradient(ellipse at 100% 0%,#edbd581c,transparent 58%),linear-gradient(145deg,#28232b,#17181f);margin:2px 0 16px}
+.news-intro .eyebrow{margin-bottom:8px}.news-intro h2{font-size:21px;line-height:1.2;letter-spacing:-.6px;margin:0 0 7px;max-width:430px}.news-intro p{font-size:11px;color:#c1bfca;margin:0;max-width:440px;line-height:1.6}
+.news-filters{display:flex;gap:7px;overflow:auto;scrollbar-width:none;padding:2px 0 13px}.news-filters::-webkit-scrollbar{display:none}
+.news-filter{flex:0 0 auto;border:1px solid var(--line);border-radius:30px;background:var(--panel);color:var(--muted);padding:8px 13px;font-size:10px;font-weight:850}
+.news-filter.active{background:var(--gold);border-color:var(--gold);color:#1b160d}
+.news-list{display:grid;gap:10px}
+.news-card{display:grid;grid-template-columns:104px minmax(0,1fr);gap:13px;padding:11px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#1d1e26,#17181e);text-decoration:none;color:var(--text);min-width:0;transition:border-color .15s,transform .15s}
+.news-card:active{transform:scale(.99);border-color:#edbd5870}
+.news-thumb{width:104px;height:91px;border-radius:10px;background:linear-gradient(145deg,#38303b,#22232c);object-fit:cover;display:grid;place-items:center;color:var(--gold2);font-size:25px;overflow:hidden}
+.news-thumb img{width:100%;height:100%;object-fit:cover}
+.news-content{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.news-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.5px;text-transform:uppercase}
+.news-content strong{font-size:12px;line-height:1.35;letter-spacing:-.15px}
+.news-content p{font-size:10px;line-height:1.45;color:var(--muted);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.news-source{font-size:9px;color:#888995;margin-top:1px}
+.news-load{width:100%;margin:12px 0}
+.news-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:18px}
+.news-source-card{display:block;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text);text-decoration:none}
+.news-source-card b{display:block;font-size:11px;margin-bottom:4px}.news-source-card span{display:block;font-size:9px;color:var(--muted);line-height:1.45}
+@media(max-width:390px){.news-card{grid-template-columns:82px minmax(0,1fr);gap:10px}.news-thumb{width:82px;height:82px}.news-content p{display:none}}
+
 .footer-note{text-align:center;color:#777;font-size:9px;padding:20px 5px}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#15151beF;border-top:1px solid #ffffff17;backdrop-filter:blur(18px);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 .nav-inner{width:min(920px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
@@ -234,6 +257,17 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
   <div class="player-feature"><b>📈 Progression</b><span>Évolution du MMR et historique récent.</span></div>
  </div>
 </section>
+
+<section class="page" id="page-news">
+ <div class="page-head"><div><div class="eyebrow">Le fil de l'esport</div><h1>Actualités</h1><p class="subtitle">Les dernières nouvelles de la scène Rocket League.</p></div></div>
+ <div class="news-intro"><div class="eyebrow">RL LIVE · NEWSROOM</div><h2>Tout ce qui bouge sur la scène Rocket League.</h2><p>Mercato, RLCS, résultats, annonces et mises à jour du jeu. Les articles s'ouvrent chez leur média d'origine.</p></div>
+ <div class="news-filters" id="newsFilters"><button class="news-filter active" data-news-filter="all">Toutes</button><button class="news-filter" data-news-filter="mercato">Mercato</button><button class="news-filter" data-news-filter="rlcs">RLCS & tournois</button><button class="news-filter" data-news-filter="game">Jeu & mises à jour</button></div>
+ <div class="section-head"><h2>À la une</h2><button class="section-link" id="refreshNews">Actualiser ↻</button></div>
+ <div id="newsList" class="news-list"><div class="empty"><strong>Chargement des actualités…</strong><small>Récupération des derniers articles Rocket League.</small></div></div>
+ <div class="news-links"><a class="news-source-card" href="https://www.team-aaa.com/fr/portal/rocket-league" target="_blank" rel="noopener"><b>Team-aAa</b><span>Actualités Rocket League en français, mercato et compétitions.</span></a><a class="news-source-card" href="https://www.rocketleague.com/competitive" target="_blank" rel="noopener"><b>Rocket League officiel</b><span>Annonces et actualités officielles de la scène compétitive.</span></a></div>
+ <p class="footer-note">Articles fournis par Team-aAa. RL LIVE n'héberge pas les articles et renvoie vers leur source.</p>
+</section>
+
 <section class="page" id="page-favorites">
  <div class="page-head"><div><div class="eyebrow">Tes équipes</div><h1>Favoris</h1><p class="subtitle">Retrouve leurs matchs plus rapidement.</p></div></div>
  <div class="settings-card"><div class="settings-title">AJOUTER UNE ÉQUIPE</div><div style="padding:14px"><form class="team-form" id="favoriteForm"><input id="favoriteInput" placeholder="Ex. Karmine Corp" autocomplete="off" aria-label="Nom de l'équipe"><button class="btn-primary" type="submit">Ajouter +</button></form></div></div>
@@ -268,11 +302,12 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 </main>
 </div>
 
-<nav class="bottom-nav"><div class="nav-inner" style="grid-template-columns:repeat(5,1fr)">
+<nav class="bottom-nav"><div class="nav-inner" style="grid-template-columns:repeat(6,1fr)">
  <button class="nav-btn active" data-page="scores"><span class="nav-icon">▤</span>Scores</button>
  <button class="nav-btn" data-page="calendar"><span class="nav-icon">▦</span>Calendrier</button>
  <button class="nav-btn" data-page="players"><span class="nav-icon">♙</span>Joueurs</button>
-  <button class="nav-btn" data-page="favorites"><span class="nav-icon">☆</span>Favoris</button>
+  <button class="nav-btn" data-page="news"><span class="nav-icon">▧</span>Actus</button>
+ <button class="nav-btn" data-page="favorites"><span class="nav-icon">☆</span>Favoris</button>
  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Réglages</button>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
@@ -287,6 +322,7 @@ const PREFS_KEY="rl-live-preferences";
 const DEFAULT_PREFS={spoiler:false,region:"all",clock:"24",push:false};
 let cache={live:[],upcoming:[],past:[]}, selectedMatch=null, scoreTab="live", previousPage="scores";
 let prefs=loadPrefs(), loading=false;
+let newsItems=[],newsFilter="all",newsLoading=false;
 
 function loadPrefs(){try{return {...DEFAULT_PREFS,...JSON.parse(localStorage.getItem(PREFS_KEY)||"{}")}}catch{return {...DEFAULT_PREFS}}}
 function savePrefs(){localStorage.setItem(PREFS_KEY,JSON.stringify(prefs));applyPrefs()}
@@ -355,11 +391,51 @@ function renderFavorites(){
  const all=[...cache.live,...cache.upcoming,...cache.past], matches=all.filter(isFavoriteMatch);
  renderGroups("favoriteMatches",matches,"upcoming","Aucun match trouvé","Aucun match correspondant à tes équipes favorites dans les données reçues.");
 }
+
+function newsCategory(item){
+ const t=(item.title||"").toLowerCase(),d=(item.description||"").toLowerCase(),v=t+" "+d;
+ if(/mercato|roster|transfert|recrute|recrut|joueur|coach|libère|liberé|options|effectif/.test(v))return "mercato";
+ if(/rlcs|major|championnat|coupe|tournoi|finale|worlds|esports world cup|open [0-9]/.test(v))return "rlcs";
+ return "game";
+}
+function renderNews(){
+ const list=$("newsList");if(!list)return;
+ const items=newsFilter==="all"?newsItems:newsItems.filter(x=>newsCategory(x)===newsFilter);
+ document.querySelectorAll("[data-news-filter]").forEach(b=>b.classList.toggle("active",b.dataset.newsFilter===newsFilter));
+ if(!items.length){list.innerHTML='<div class="empty"><strong>Aucun article dans cette catégorie</strong><small>Essaie un autre filtre ou actualise le fil.</small></div>';return}
+ list.innerHTML=items.map(item=>{
+  const url=/^https?:\/\//i.test(item.link||"")?item.link:"#";
+  const image=item.thumbnail||item.enclosure?.link||"";
+  const date=item.pubDate?new Date(item.pubDate):null;
+  const dateLabel=date&&!Number.isNaN(date.getTime())?date.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}):"Actualité";
+  const category=newsCategory(item),categoryLabel=category==="mercato"?"MERCATO":category==="rlcs"?"RLCS · COMPÉTITION":"ROCKET LEAGUE";
+  return `<a class="news-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><div class="news-thumb">${image?`<img src="${esc(image)}" alt="" loading="lazy" onerror="this.parentElement.textContent='RL'">`:"RL"}</div><div class="news-content"><div class="news-meta"><span>${categoryLabel}</span><span>·</span><span>${dateLabel}</span></div><strong>${esc(item.title||"Actualité Rocket League")}</strong><p>${esc((item.description||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").trim())}</p><span class="news-source">Team-aAa · Lire l'article ↗</span></div></a>`;
+ }).join("");
+}
+async function loadNews(){
+ if(newsLoading)return;newsLoading=true;
+ const list=$("newsList");if(list&&!newsItems.length)list.innerHTML='<div class="empty"><strong>Chargement des actualités…</strong><small>Récupération du fil Rocket League.</small></div>';
+ try{
+  const feed="https://www.team-aaa.com/rss/portal_rocket-league.xml";
+  const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
+  const response=await fetch(endpoint,{cache:"no-store",signal:AbortSignal.timeout(12000)});
+  if(!response.ok)throw Error("Flux indisponible");
+  const data=await response.json();
+  if(data.status!=="ok"||!Array.isArray(data.items))throw Error("Réponse du flux invalide");
+  newsItems=data.items;
+  renderNews();
+ }catch(error){
+  console.warn("RL LIVE actualités:",error);
+  if(list)list.innerHTML='<div class="empty"><strong>Le fil d’actualités est momentanément indisponible</strong><small>Tu peux consulter les sources directement ci-dessous ou réessayer dans un instant.</small><button class="btn-secondary news-load" id="retryNews">Réessayer</button></div>';
+  $("retryNews")?.addEventListener("click",loadNews);
+ }finally{newsLoading=false}
+}
+
 function openPage(name){
  if(name==="match")return;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- if(name==="calendar")renderCalendar();if(name==="favorites")renderFavorites();if(name==="settings")refreshPushState();
+ if(name==="calendar")renderCalendar();if(name==="news")loadNews();if(name==="favorites")renderFavorites();if(name==="settings")refreshPushState();
 }
 function showMatch(m){
  selectedMatch=m;previousPage=document.querySelector(".page.active")?.id?.replace("page-","")||"scores";
