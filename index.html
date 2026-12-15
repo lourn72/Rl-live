@@ -437,6 +437,78 @@ h1{font-size:30px;letter-spacing:-.7px;font-weight:700}
 .news-search-wrap{margin:0 0 12px}
 @media(max-width:430px){.team-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.team-compare-grid{grid-template-columns:1fr}.team-profile-name{font-size:15px}}
 </style>
+<style>
+
+/* Sélecteur de thèmes — quatre directions visuelles comparables */
+.theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:12px}
+.theme-option{display:grid;grid-template-columns:54px minmax(0,1fr) 16px;align-items:center;gap:10px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:5px;background:var(--panel2);color:var(--text);min-width:0}
+.theme-option[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.theme-option-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.theme-option-copy strong{font-size:12px;font-weight:700}
+.theme-option-copy small{font-size:10px;color:var(--muted)}
+.theme-check{opacity:0;color:var(--gold);font-weight:900}
+.theme-option[aria-pressed="true"] .theme-check{opacity:1}
+.theme-swatch{height:34px;border-radius:3px;padding:5px;display:flex;align-items:flex-end;gap:3px;border:1px solid #ffffff20}
+.theme-swatch i{display:block;width:9px;height:19px;border-radius:1px}
+.swatch-broadcast{background:#101010}.swatch-broadcast i:nth-child(1){background:#f3f0e9}.swatch-broadcast i:nth-child(2){background:#ff7139}.swatch-broadcast i:nth-child(3){background:#303030}
+.swatch-arena{background:#11132a}.swatch-arena i:nth-child(1){background:#a78bfa}.swatch-arena i:nth-child(2){background:#43d9f5}.swatch-arena i:nth-child(3){background:#292c50}
+.swatch-premium{background:#f1f0e9}.swatch-premium i:nth-child(1){background:#252b2a}.swatch-premium i:nth-child(2){background:#25845b}.swatch-premium i:nth-child(3){background:#d6d8d0}
+.swatch-dashboard{background:#171d25}.swatch-dashboard i:nth-child(1){background:#55a8ff}.swatch-dashboard i:nth-child(2){background:#f0b84c}.swatch-dashboard i:nth-child(3){background:#2b3848}
+html[data-theme="broadcast"]{
+ --bg:#101010;--panel:#191919;--panel2:#222222;--panel3:#303030;--line:#393939;
+ --text:#F3F0E9;--muted:#A6A39C;--gold:#FF7139;--gold2:#FF7139;--green:#73D6A0;--red:#FF7777;
+ color-scheme:dark;
+}
+html[data-theme="arena"]{
+ --bg:#101225;--panel:#171A32;--panel2:#202544;--panel3:#292F55;--line:#353B60;
+ --text:#F1F1FF;--muted:#A9B0D0;--gold:#A78BFA;--gold2:#43D9F5;--green:#65E0B0;--red:#FF829D;
+ color-scheme:dark;
+}
+html[data-theme="premium"]{
+ --bg:#F0F1EC;--panel:#FFFFFF;--panel2:#E7EAE4;--panel3:#DCE2DA;--line:#D4D9D1;
+ --text:#202925;--muted:#66736C;--gold:#23865B;--gold2:#23865B;--green:#23865B;--red:#C64D4D;
+ color-scheme:light;
+}
+html[data-theme="dashboard"]{
+ --bg:#0D131B;--panel:#151E29;--panel2:#1D2A39;--panel3:#26384B;--line:#304256;
+ --text:#EDF4FC;--muted:#A2B4C7;--gold:#55A8FF;--gold2:#55A8FF;--green:#55D6A0;--red:#FF7F8D;
+ color-scheme:dark;
+}
+html[data-theme] body{background:var(--bg);color:var(--text)}
+html[data-theme] .topbar{background:var(--panel);border-color:var(--line)}
+html[data-theme] .brand-mark{background:var(--gold);color:var(--bg)}
+html[data-theme] .brand-name span,html[data-theme] .eyebrow,html[data-theme] .hero-copy span,
+html[data-theme] .section-link,html[data-theme] .settings-title,html[data-theme] .detail-tabs button.active,
+html[data-theme] .player-section-label,html[data-theme] .day-label{color:var(--gold)}
+html[data-theme] .hero{background:var(--panel);border-color:var(--line);border-left-color:var(--gold)}
+html[data-theme] .hero:after{display:none}
+html[data-theme] .hero-desc,html[data-theme] .subtitle,html[data-theme] .setting-desc{color:var(--muted)}
+html[data-theme] .btn-primary{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+html[data-theme] .btn-secondary,html[data-theme] .icon-btn{background:var(--panel2);border-color:var(--line);color:var(--text)}
+html[data-theme] .nav-inner{background:var(--panel);border-color:var(--line)}
+html[data-theme] .nav-btn{color:var(--muted)}
+html[data-theme] .nav-btn.active{background:transparent;color:var(--gold);border-bottom-color:var(--gold);box-shadow:none}
+html[data-theme] .nav-btn.active .nav-icon{filter:none}
+html[data-theme] .statbox,html[data-theme] .match-card,html[data-theme] .match-group,
+html[data-theme] .settings-card,html[data-theme] .player-search-card,html[data-theme] .calendar-empty,
+html[data-theme] .news-intro,html[data-theme] .player-placeholder,html[data-theme] .player-feature,
+html[data-theme] .player-result-head,html[data-theme] .player-stat,html[data-theme] .player-match,
+html[data-theme] .player-profile-choice,html[data-theme] .team-chip,html[data-theme] .detail-card,
+html[data-theme] .detail-meta div,html[data-theme] .news-card,html[data-theme] .news-source-card,
+html[data-theme] .empty{background:var(--panel);border-color:var(--line);color:var(--text)}
+html[data-theme] .group-head,html[data-theme] .team-badge,html[data-theme] .detail-logo,
+html[data-theme] .news-thumb{background:var(--panel2);border-color:var(--line);color:var(--gold)}
+html[data-theme] .grid-stats,html[data-theme] .detail-meta{background:var(--line);border-color:var(--line)}
+html[data-theme] .search,html[data-theme] .select,html[data-theme] .player-form input,
+html[data-theme] .player-form select,html[data-theme] .team-form input{background:var(--panel);border-color:var(--line);color:var(--text)}
+html[data-theme] .tab.active,html[data-theme] .news-filter.active{color:var(--gold);border-bottom-color:var(--gold)}
+html[data-theme] .category-shortcuts button{background:var(--panel);border-color:var(--line);color:var(--gold)}
+html[data-theme="premium"] .live-pill{background:#E3F3EA;border-color:#B8DCC7;color:#23734F}
+html[data-theme="premium"] .bottom-nav{background:var(--bg)}
+html[data-theme="premium"] .nav-inner{background:var(--panel)}
+@media(max-width:700px){.theme-options{grid-template-columns:1fr}}
+
+</style>
 </head>
 <body>
 <div id="app">
@@ -534,6 +606,15 @@ h1{font-size:30px;letter-spacing:-.7px;font-weight:700}
 <section class="page" id="page-settings">
  <div class="page-head"><div><div class="eyebrow">Personnalisation</div><h1>Paramètres</h1><p class="subtitle">Notifications et préférences d’affichage.</p></div></div>
  <div class="settings-card">
+  <div class="settings-title">THÈME DE L’INTERFACE</div>
+  <div class="theme-options" id="themeChoices" role="group" aria-label="Choisir un thème">
+   <button class="theme-option" type="button" data-theme-choice="broadcast" aria-pressed="false"><span class="theme-swatch swatch-broadcast"><i></i><i></i><i></i></span><span class="theme-option-copy"><strong>Broadcast</strong><small>Noir · blanc · orange</small></span><span class="theme-check">✓</span></button>
+   <button class="theme-option" type="button" data-theme-choice="arena" aria-pressed="false"><span class="theme-swatch swatch-arena"><i></i><i></i><i></i></span><span class="theme-option-copy"><strong>Arena</strong><small>Bleu nuit · violet · cyan</small></span><span class="theme-check">✓</span></button>
+   <button class="theme-option" type="button" data-theme-choice="premium" aria-pressed="false"><span class="theme-swatch swatch-premium"><i></i><i></i><i></i></span><span class="theme-option-copy"><strong>Sport premium</strong><small>Clair · anthracite · vert</small></span><span class="theme-check">✓</span></button>
+   <button class="theme-option" type="button" data-theme-choice="dashboard" aria-pressed="false"><span class="theme-swatch swatch-dashboard"><i></i><i></i><i></i></span><span class="theme-option-copy"><strong>Dashboard pro</strong><small>Graphite · bleu électrique</small></span><span class="theme-check">✓</span></button>
+  </div>
+ </div>
+ <div class="settings-card">
   <div class="settings-title">NOTIFICATIONS PUSH</div>
   <div class="setting-row"><div><div class="setting-name">État des notifications</div><div class="setting-desc" id="pushState">Vérification de cet appareil…</div></div><button class="btn-primary" id="enablePush" style="white-space:nowrap">Activer</button></div>
   <div class="setting-row"><div><div class="setting-name">Notifications activées sur cet appareil</div><div class="setting-desc">Autorise RL LIVE à envoyer les alertes push configurées sur le serveur.</div></div><button class="switch" id="pushToggle" role="switch" aria-checked="false" aria-label="Notifications activées"></button></div>
@@ -573,7 +654,7 @@ const VAPID_PUBLIC_KEY="BCVP3mSntrWPbhqHn2EvNb_P9xCdAmT22gbFRWHzb8pndMrg8v5AgNQu
 const $=id=>document.getElementById(id);
 const FAVORITES_KEY="rl-live-favorites";
 const PREFS_KEY="rl-live-preferences";
-const DEFAULT_PREFS={spoiler:false,region:"all",clock:"24",push:false};
+const DEFAULT_PREFS={spoiler:false,region:"all",clock:"24",push:false,theme:"broadcast"};
 let cache={live:[],upcoming:[],past:[]}, selectedMatch=null, scoreTab="live", previousPage="scores";
 let prefs=loadPrefs(), loading=false;
 let newsItems=[],newsFilter="all",newsLoading=false,selectedTeamId="",selectedTournamentId="";
@@ -966,7 +1047,16 @@ async function loadData(){
  if(failures===3){$("score-live").innerHTML='<div class="empty"><strong>Connexion au serveur impossible</strong><small>Vérifie ta connexion puis actualise.</small></div>'}
  loading=false;$("refreshBtn").disabled=false;
 }
+function applyTheme(){
+ const allowed=["broadcast","arena","premium","dashboard"];
+ if(!allowed.includes(prefs.theme))prefs.theme="broadcast";
+ document.documentElement.dataset.theme=prefs.theme;
+ document.querySelectorAll("[data-theme-choice]").forEach(button=>{
+  button.setAttribute("aria-pressed",String(button.dataset.themeChoice===prefs.theme));
+ });
+}
 function applyPrefs(){
+ applyTheme();
  $("spoilerToggle").setAttribute("aria-checked",String(!!prefs.spoiler));
  $("defaultRegion").value=prefs.region;$("clockFormat").value=prefs.clock;
  renderScores();renderCalendar();renderFavorites();
@@ -1060,6 +1150,13 @@ $("pushToggle").addEventListener("click",async()=>{const on=$("pushToggle").getA
 $("spoilerToggle").addEventListener("click",()=>{prefs.spoiler=!prefs.spoiler;savePrefs()});
 $("defaultRegion").addEventListener("change",e=>{prefs.region=e.target.value;savePrefs()});
 $("clockFormat").addEventListener("change",e=>{prefs.clock=e.target.value;savePrefs()});
+$("themeChoices")?.addEventListener("click",e=>{
+ const button=e.target.closest("[data-theme-choice]");
+ if(!button)return;
+ prefs.theme=button.dataset.themeChoice;
+ savePrefs();
+ toast("Thème « "+button.querySelector("strong").textContent+" » activé.");
+});
 $("resetSettings").addEventListener("click",()=>{prefs={...DEFAULT_PREFS};savePrefs();refreshPushState();toast("Préférences d’affichage réinitialisées.")});
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(refreshPushState).catch(err=>console.warn("Service worker:",err)))}
 applyPrefs();loadData();refreshPushState();setInterval(loadData,20000);
