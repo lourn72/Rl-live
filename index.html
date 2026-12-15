@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111116">
+<meta name="theme-color" content="#0E141B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -279,6 +279,138 @@ body{background:var(--bg);font-family:Inter,"Segoe UI",Arial,sans-serif}
 .nav-btn.active .nav-icon{filter:none}
 .category-shortcuts button{border-radius:8px;background:#1b1d22;border-color:#393c45;color:#d8bd83}
 @media(min-width:700px){#app{border-left:1px solid #202229;border-right:1px solid #202229}.topbar{padding:0 26px}}
+
+/* RL LIVE — direction artistique « La régie de terrain » */
+:root{
+ --bg:#0E141B;--panel:#151E27;--panel2:#1D2935;--panel3:#263543;--line:#2D3D4D;
+ --text:#F1F5F9;--muted:#A9B8C8;--gold:#58D5F4;--gold2:#58D5F4;--green:#5CE1A5;
+ --red:#FF858F;--blue:#FFC071;--radius:6px;color-scheme:dark;
+}
+html{scroll-behavior:auto}
+body{background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:24px}
+#app{max-width:1280px}
+.topbar{height:64px;padding:0 28px;background:#151E27;border-bottom:1px solid var(--line);backdrop-filter:none;box-shadow:none}
+.topbar:after{display:none}
+.brand{gap:10px}
+.brand-mark{width:36px;height:36px;flex-basis:36px;border-radius:4px;background:#58D5F4;color:#0E141B;border:0;box-shadow:none}
+.brand-name{font-size:20px;letter-spacing:-.5px}
+.brand-sub{color:#A9B8C8;letter-spacing:1.4px}
+.brand-name span{color:#58D5F4}
+.live-pill{border:1px solid #31584e;background:#172b29;color:#5CE1A5;border-radius:3px;box-shadow:none;padding:6px 9px}
+.live-dot{box-shadow:none}
+.icon-btn{border:1px solid var(--line);border-radius:4px;background:#1D2935;color:#F1F5F9;box-shadow:none}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #58D5F4;outline-offset:3px}
+main{padding:52px 28px 30px}
+.page{animation:none}
+.page-head{padding:24px 0 16px}
+.eyebrow,.section-link,.player-section-label,.day-label,.tournament-round-label{color:#58D5F4}
+h1{font-size:30px;letter-spacing:-.7px;font-weight:700}
+.subtitle{font-size:13px;color:#A9B8C8}
+.section{margin:22px 0 28px}
+.section-head h2{font-size:17px;font-weight:650}
+.hero{padding:16px 18px;border:1px solid var(--line);border-left:3px solid #58D5F4;border-radius:4px;background:#151E27;box-shadow:none}
+.hero:after{display:none}
+.hero-label{color:#A9B8C8}
+.hero-copy{font-size:20px;font-weight:700;letter-spacing:-.3px;margin:9px 0 5px}
+.hero-copy span{color:#58D5F4}
+.hero-desc{color:#A9B8C8;margin-bottom:12px}
+.btn-primary,.btn-secondary{border-radius:4px;padding:10px 14px;font-size:12px;font-weight:650;box-shadow:none}
+.btn-primary{background:#58D5F4;color:#0E141B;border-color:#58D5F4}
+.btn-secondary{background:#1D2935;border-color:#2D3D4D;color:#F1F5F9}
+.grid-stats{gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.statbox{background:#151E27;border:0;border-radius:0;padding:13px 15px}
+.stat-num{font-size:22px;font-weight:700;letter-spacing:0}
+.stat-label{font-size:10px;letter-spacing:.5px;color:#A9B8C8}
+.tabs,.news-filters{gap:0;border-bottom:1px solid var(--line);padding-bottom:0}
+.tab,.news-filter{border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#A9B8C8;padding:11px 15px;font-size:12px}
+.tab.active,.news-filter.active{background:transparent;color:#58D5F4;border-bottom-color:#58D5F4}
+.match-group,.settings-card{background:#151E27;border:1px solid var(--line);border-radius:4px;box-shadow:none}
+.group-head{background:#1D2935;border-bottom:1px solid var(--line);padding:11px 14px}
+.group-name{font-size:12px}
+.match-card{padding:12px 14px;border-bottom:1px solid #2D3D4D;background:#151E27}
+.match-card:hover{background:#1D2935}
+.team-badge{border-radius:3px;background:#1D2935;border-color:var(--line);color:#58D5F4}
+.team-line{font-size:13px;font-weight:600}
+.team-score{font-size:17px;font-weight:700}
+.match-side{gap:5px}
+.match-star.on,.category-shortcuts button{color:#58D5F4}
+.empty,.player-result-message{border:1px dashed #66798B;border-radius:4px;background:#151E27}
+.search,.select,.player-form input,.player-form select,.team-form input{border:1px solid #66798B;border-radius:4px;background:#151E27;color:#F1F5F9;font-size:13px}
+.player-search-card,.calendar-empty,.news-intro{background:#151E27;border:1px solid var(--line);border-left:3px solid #58D5F4;border-radius:4px;box-shadow:none}
+.calendar-empty:before,.calendar-empty:after,.calendar-empty-icon{display:none}
+.calendar-empty h2,.news-intro h2{font-size:19px;font-weight:650}
+.player-placeholder,.player-feature,.player-result-head,.player-stat,.player-match,.player-profile-choice,.team-chip,.detail-card,.detail-meta div,.news-card,.news-source-card{background:#151E27;border:1px solid var(--line);border-radius:4px;box-shadow:none}
+.player-placeholder{border-style:dashed}
+.player-placeholder-icon{border-radius:4px;background:#1D2935;border-color:var(--line);color:#58D5F4}
+.player-coming{border-radius:3px;border-color:#2D3D4D;color:#58D5F4}
+.player-stat strong,.player-result-name{font-weight:700}
+.player-match-score,.player-match a{color:#58D5F4}
+.settings-title{color:#58D5F4}
+.setting-row{border-bottom-color:#2D3D4D}
+.switch[aria-checked="true"]{background:#58D5F4}
+.switch[aria-checked="true"]:after{background:#0E141B}
+.back-btn{border-radius:4px;color:#58D5F4}
+.detail-card{background:#151E27}
+.detail-heading{border-color:var(--line)}
+.detail-logo{border-radius:4px;background:#1D2935;border-color:var(--line);color:#58D5F4}
+.detail-score{color:#F1F5F9;font-variant-numeric:tabular-nums}
+.detail-meta{background:var(--line)}
+.detail-tabs button.active{color:#58D5F4;border-bottom-color:#58D5F4}
+.detail-panel{color:#D8E2EC}
+.news-card{grid-template-columns:112px minmax(0,1fr);padding:12px;transition:border-color .15s}
+.news-card:active{transform:none;border-color:#58D5F4}
+.news-thumb{border-radius:3px;background:#1D2935}
+.news-filters{overflow-x:auto}
+.category-shortcuts button{border:1px solid var(--line);border-radius:4px;background:#151E27;color:#58D5F4}
+.bottom-nav{position:fixed;top:64px;bottom:auto;left:0;right:0;padding:0 28px;z-index:19;pointer-events:none}
+.nav-inner{width:min(1280px,100%);display:flex;justify-content:flex-start;gap:24px;padding:0 0;background:#151E27;border:0;border-bottom:1px solid var(--line);border-radius:0;backdrop-filter:none;box-shadow:none}
+.nav-btn{flex:0 0 auto;flex-direction:row;gap:8px;padding:15px 3px 13px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:#A9B8C8;font-size:13px;font-weight:600}
+.nav-icon{width:18px;height:18px}
+.nav-btn.active{color:#58D5F4;background:transparent;border-color:transparent;border-bottom:2px solid #58D5F4;box-shadow:none}
+.nav-btn.active .nav-icon{filter:none}
+.nav-btn:active{transform:none}
+.category-shortcuts{margin-top:4px}
+.toast{border:1px solid var(--line);border-radius:4px;background:#1D2935;box-shadow:none}
+.footer-note{color:#A9B8C8}
+@media(min-width:701px){
+ .bottom-nav{display:flex}
+ main{padding-top:58px}
+ .page-head{padding-top:26px}
+ .top-actions{gap:8px}
+}
+@media(max-width:700px){
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ #app{max-width:100%}
+ .topbar{height:60px;padding:0 15px}
+ .brand-mark{width:32px;height:32px;flex-basis:32px}
+ .brand-name{font-size:18px}
+ .brand-sub{font-size:7px;letter-spacing:1px}
+ .live-pill{font-size:9px;padding:6px 8px}
+ .icon-btn{width:36px;height:36px}
+ main{padding:0 15px 22px}
+ .bottom-nav{top:auto;bottom:0;left:0;right:0;padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:#0E141B}
+ .nav-inner{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:5px;background:#151E27;border:1px solid var(--line);border-radius:4px;box-shadow:none}
+ .nav-btn{min-width:0;flex:1;flex-direction:column;gap:3px;padding:7px 2px 6px;border:0;border-bottom:2px solid transparent;font-size:10px}
+ .nav-icon{width:19px;height:19px}
+ .nav-btn.active{background:#1D2935;color:#58D5F4;border-bottom-color:#58D5F4}
+ .page-head{padding:22px 0 14px}
+ .hero{padding:14px}
+ .grid-stats{gap:1px}
+ .statbox{padding:10px}
+ .stat-num{font-size:19px}
+ .news-card{grid-template-columns:88px minmax(0,1fr);gap:10px;padding:9px}
+ .news-thumb{width:88px;height:82px}
+}
+@media(max-width:360px){
+ .brand-sub{display:none}
+ .top-actions{gap:5px}
+ .nav-btn{font-size:9px}
+ .nav-icon{width:17px;height:17px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+
 </style>
 <style>
 .nav-inner{display:flex;overflow-x:auto;scrollbar-width:none;gap:3px}.nav-inner::-webkit-scrollbar{display:none}.nav-btn{flex:1 0 70px}
