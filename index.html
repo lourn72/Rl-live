@@ -528,7 +528,6 @@ document.addEventListener("click",e=>{
  const tab=e.target.closest("[data-detail-tab]");if(tab&&selectedMatch){document.querySelectorAll("[data-detail-tab]").forEach(x=>x.classList.toggle("active",x===tab));const [a,b]=getTeams(selectedMatch);$("detailPanel").innerHTML=detailPanel(tab.dataset.detailTab,selectedMatch,a||{},b||{},selectedMatch.games||[],selectedMatch.streams_list||selectedMatch.streams||[])}
 });
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-match-id]")){e.preventDefault();e.target.click()}});
-$("backFromMatch").addEventListener("click",()=>openPage(previousPage==="match"?"scores":previousPage));
 $("enablePush").addEventListener("click",enablePush);
 $("pushToggle").addEventListener("click",async()=>{const on=$("pushToggle").getAttribute("aria-checked")==="true";if(on)disablePush();else enablePush()});
 $("spoilerToggle").addEventListener("click",()=>{prefs.spoiler=!prefs.spoiler;savePrefs()});
