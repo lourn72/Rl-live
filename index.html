@@ -292,6 +292,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
     <select id="playerPlatform" aria-label="Plateforme du joueur"><option value="epic">Epic Games</option><option value="psn">PlayStation</option><option value="steam">Steam</option><option value="xbox">Xbox</option></select>
    </form>
    <div class="player-hint">Les statistiques de match apparaissent uniquement si le joueur est présent dans des replays publics indexés.</div>
+   <div id="playerQuickLinks" style="display:none;margin-top:14px"><div class="player-section-label" style="margin:0 0 8px">RECHERCHE EXTERNE</div><div class="player-hint" style="margin:0 0 8px">Même sans replay public, ouvre directement les outils de recherche :</div><div id="playerQuickLinksContent"></div></div>
   </div>
   <div id="playerResults" class="player-results"><div class="player-placeholder"><strong>Aucun joueur recherché</strong><p>Saisis un pseudo pour lancer la recherche.</p></div></div>
   <div class="player-section-label">À PROPOS DES DONNÉES</div>
@@ -575,15 +576,24 @@ function playerExternalLinks(name,platform){
  const tracker="https://rocketleague.tracker.network/rocket-league/profile/"+encodeURIComponent(slug)+"/"+encodeURIComponent(name)+"/overview";
  return '<div class="player-feature-grid"><a class="player-feature" href="'+esc(tracker)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>Rocket League Tracker ↗</b><span>Ouvrir le profil ou la recherche du joueur.</span></a><a class="player-feature" href="https://omnistats.org/rank-lookup" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>OmniStats ↗</b><span>Rechercher le rang et le MMR.</span></a></div>';
 }
+function updatePlayerQuickLinks(){
+ const name=$("playerSearchInput").value.trim(),platform=$("playerPlatform").value;
+ const box=$("playerQuickLinks");
+ if(!name){box.style.display="none";return;}
+ $("playerQuickLinksContent").innerHTML=playerExternalLinks(name,platform);
+ box.style.display="block";
+}
+$("playerSearchInput").addEventListener("input",updatePlayerQuickLinks);
+$("playerPlatform").addEventListener("change",updatePlayerQuickLinks);
 function playerStat(value,label){return `<div class="player-stat"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`}
 function renderPlayerResults(data){
  const root=$("playerResults");
  if(data.ambiguous&&Array.isArray(data.profiles)){
-  root.innerHTML=playerExternalLinks(data.name,data.platform)+`<div class="player-result-head"><div><div class="player-result-name">${esc(data.name)}</div><div class="player-result-sub">Plusieurs comptes trouvés · choisis le bon profil</div></div><span class="player-coming">HOMONYMES</span></div>${data.profiles.map(p=>`<div class="player-profile-choice"><div><strong>${esc(p.name)} · ${esc(p.platform)}</strong><small>ID : ${esc(p.id)} · ${esc(p.replay_count)} replay(s) trouvé(s)</small></div><button class="btn-primary" type="button" data-player-profile="${esc(p.id)}">Voir le profil</button></div>`).join("")}`;
+  root.innerHTML=`<div class="player-result-head"><div><div class="player-result-name">${esc(data.name)}</div><div class="player-result-sub">Plusieurs comptes trouvés · choisis le bon profil</div></div><span class="player-coming">HOMONYMES</span></div>${data.profiles.map(p=>`<div class="player-profile-choice"><div><strong>${esc(p.name)} · ${esc(p.platform)}</strong><small>ID : ${esc(p.id)} · ${esc(p.replay_count)} replay(s) trouvé(s)</small></div><button class="btn-primary" type="button" data-player-profile="${esc(p.id)}">Voir le profil</button></div>`).join("")}`;
   return;
  }
  if(!data.success||!data.match_count){
-  root.innerHTML=`<div class="player-result-message"><strong>${esc(data.message||data.error||"Aucune statistique disponible.")}</strong><p>Cette recherche ne trouve que les joueurs présents dans les replays publics Ballchasing.</p></div>`+playerExternalLinks(data.name||playerSearchName,data.platform||playerSearchPlatform);
+  root.innerHTML=`<div class="player-result-message"><strong>${esc(data.message||data.error||"Aucune statistique disponible.")}</strong><p>Cette recherche ne trouve que les joueurs présents dans les replays publics Ballchasing. Les recherches externes restent accessibles juste au-dessus.</p></div>`;
   return;
  }
  const t=data.totals||{},a=data.averages||{},profile=data.profile||{};
