@@ -218,6 +218,26 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 [hidden]{display:none!important}
 @media(min-width:700px){main{padding-left:25px;padding-right:25px}.hero{padding:28px}.hero-copy{font-size:30px}.grid-stats{max-width:550px}.match-card{padding:16px 18px}}
 @media(max-width:430px){.topbar{height:76px;padding:0 14px}.brand{gap:10px}.brand-mark{width:41px;height:41px;flex-basis:41px;border-radius:13px;font-size:15px}.brand-name{font-size:20px}.brand-sub{font-size:7px;letter-spacing:1.6px}.top-actions{gap:7px}.live-pill{font-size:9px;padding:7px 9px}.icon-btn{width:37px;height:37px}.page-head{padding-top:21px}h1{font-size:26px}.hero{padding:18px}.hero-copy{font-size:22px}.grid-stats{gap:7px}.statbox{padding:10px}.stat-num{font-size:18px}}
+
+/* PERSONAL RANK DASHBOARD */
+.rank-profile{border:1px solid #edbd5840;border-radius:17px;background:linear-gradient(145deg,#22212a,#17181f);overflow:hidden}
+.rank-profile-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px;border-bottom:1px solid var(--line)}
+.rank-profile-name{font-size:14px;font-weight:950}
+.rank-profile-handle{font-size:10px;color:var(--muted);margin-top:3px}
+.rank-profile-link{color:var(--gold);font-size:10px;font-weight:900;text-decoration:none;white-space:nowrap}
+.rank-profile-body{padding:13px}
+.rank-mode{display:grid;grid-template-columns:58px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;margin-bottom:9px}
+.rank-mode:last-child{margin-bottom:0}
+.rank-mode-name{font-size:11px;font-weight:900;color:var(--gold2)}
+.rank-mode input{width:100%;min-width:0;background:#111218;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--text);font-size:11px}
+.rank-mode input::placeholder{color:#777987}
+.rank-mode-label{font-size:8px;color:var(--muted);display:block;margin:0 0 3px 3px}
+.rank-profile-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px}
+.rank-updated{font-size:9px;color:var(--muted)}
+.rank-save{padding:9px 13px;border-radius:10px;border:0;background:linear-gradient(135deg,#ffdc91,#d7a544);color:#1b160d;font-size:10px;font-weight:950}
+.rank-general-note{font-size:10px;color:var(--muted);line-height:1.55;margin-top:9px}
+@media(max-width:390px){.rank-mode{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:6px}.rank-mode input{padding:9px 7px}}
+
 </style>
 </head>
 <body>
@@ -260,26 +280,25 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 </section>
 
 <section class="page" id="page-players">
- <div class="page-head"><div><div class="eyebrow">Rocket League · Player tracker</div><h1>Joueurs</h1><p class="subtitle">Recherche un joueur et consulte son profil compétitif.</p></div></div>
- <div class="player-search-card">
-  <div class="player-search-title">Trouver un joueur</div>
-  <p class="player-search-desc">Entre son identifiant en jeu pour préparer l’accès à son profil et à ses statistiques.</p>
-  <form class="player-form" id="playerSearchForm">
-   <input id="playerSearchInput" placeholder="Pseudo Epic / nom du joueur" autocomplete="off" maxlength="60" aria-label="Pseudo du joueur" required>
-   <button class="btn-primary" type="submit">⌕ Rechercher</button>
-   <select id="playerPlatform" aria-label="Plateforme du joueur"><option value="epic">Epic Games</option><option value="steam">Steam</option><option value="psn">PlayStation</option><option value="xbox">Xbox</option></select>
-  </form>
-  <div class="player-hint">Astuce : utilise le pseudo exact du joueur.</div>
- </div>
- <div class="player-section-label">PROFIL & PERFORMANCES</div>
- <div id="playerResults" class="player-results"><div class="player-placeholder"><div class="player-placeholder-icon">♙</div><strong>Recherche un joueur Rocket League</strong><p>Les statistiques proviennent des replays publics disponibles sur Ballchasing. Certains joueurs peuvent ne pas avoir de replays indexés.</p></div></div>
- <div class="player-section-label">STATISTIQUES DISPONIBLES</div>
- <div class="player-feature-grid">
-  <div class="player-feature"><b>⚽ Bilan individuel</b><span>Buts, passes décisives et arrêts.</span></div>
-  <div class="player-feature"><b>🎯 Précision</b><span>Tirs et pourcentage de tirs cadrés.</span></div>
-  <div class="player-feature"><b>🏁 Résultats</b><span>Victoires, défaites et scores des matchs.</span></div>
-  <div class="player-feature"><b>📼 Replays</b><span>Accès aux replays publics analysés.</span></div>
- </div>
+ <div class="page-head"><div><div class="eyebrow">Rocket League · Player tracker</div><h1>Mes statistiques</h1><p class="subtitle">Tes deux comptes, tes rangs et ton MMR au même endroit.</p></div></div>
+ <div class="news-intro" style="margin-top:0"><div class="eyebrow">RL LIVE · MES COMPTES</div><h2>Un tableau de bord pour tes deux profils.</h2><p>Ouvre chaque profil dans OmniStats pour consulter les valeurs actuelles, puis reporte rang et MMR ici. Les valeurs sont enregistrées sur cet appareil.</p></div>
+ <div id="rankProfiles" class="player-results"></div>
+ <div class="player-result-message" style="margin-top:12px">⚠️ OmniStats ne fournit pas d'API publique documentée pour une synchronisation automatique tierce. RL LIVE ne récupère donc pas tes identifiants ni tes données privées : tu peux actualiser les valeurs manuellement depuis les profils officiels.</div>
+ <div class="player-section-label">SUIVI DES MATCHS</div>
+ <div class="player-placeholder"><div class="player-placeholder-icon">⌁</div><strong>Historique et statistiques de match</strong><p>Le suivi automatique en direct n'est pas disponible avec GeForce NOW : le jeu tourne sur les serveurs NVIDIA. On pourra ajouter un historique dès qu'une source compatible avec tes deux plateformes sera disponible.</p><span class="player-coming">INTÉGRATION À PRÉPARER</span></div>
+ <details style="margin-top:18px">
+  <summary class="player-section-label" style="cursor:pointer">OUTIL DE RECHERCHE DE REPLAYS (BALLCHASING)</summary>
+  <div class="player-search-card" style="margin-top:10px">
+   <div class="player-search-title">Trouver un joueur dans les replays publics</div>
+   <p class="player-search-desc">Cette recherche ne trouve que les matchs déjà envoyés publiquement sur Ballchasing.</p>
+   <form class="player-form" id="playerSearchForm">
+    <input id="playerSearchInput" placeholder="Pseudo Epic / nom du joueur" autocomplete="off" maxlength="60" aria-label="Pseudo du joueur" required>
+    <button class="btn-primary" type="submit">⌕ Rechercher</button>
+    <select id="playerPlatform" aria-label="Plateforme du joueur"><option value="epic">Epic Games</option><option value="steam">Steam</option><option value="psn">PlayStation</option><option value="xbox">Xbox</option></select>
+   </form>
+  </div>
+  <div id="playerResults" class="player-results"><div class="player-placeholder"><strong>Aucun replay recherché</strong><p>Les statistiques Ballchasing ne sont disponibles que si des replays publics existent.</p></div></div>
+ </details>
 </section>
 
 <section class="page" id="page-news">
@@ -552,6 +571,39 @@ async function loadNews(){
 }
 
 
+
+const RANK_STORAGE_KEY="rl-live-personal-ranks-v1";
+const RANK_PROFILES=[
+ {key:"epic",label:"PC · Epic Games",handle:"lourn7249",url:"https://rocketleague.tracker.network/rocket-league/profile/epic/lourn7249/overview",lookup:"https://omnistats.org/rank-lookup"},
+ {key:"psn",label:"PlayStation",handle:"Lourn72000",url:"https://rocketleague.tracker.network/rocket-league/profile/psn/Lourn72000/overview",lookup:"https://omnistats.org/rank-lookup"}
+];
+const RANK_MODES=[["1s","1v1"],["2s","2v2"],["3s","3v3"]];
+function getSavedRanks(){try{return JSON.parse(localStorage.getItem(RANK_STORAGE_KEY)||"{}")}catch{return {}}}
+function renderRankProfiles(){
+ const root=$("rankProfiles");if(!root)return;
+ const saved=getSavedRanks();
+ root.innerHTML=RANK_PROFILES.map(p=>{
+  const data=saved[p.key]||{};
+  const rows=RANK_MODES.map(([key,label])=>{const v=data[key]||{};return `<div class="rank-mode"><strong class="rank-mode-name">${label}</strong><label><span class="rank-mode-label">Rang / division</span><input name="${key}-rank" maxlength="35" placeholder="Ex. Champion II" value="${esc(v.rank||"")}"></label><label><span class="rank-mode-label">MMR</span><input name="${key}-mmr" type="number" min="0" max="10000" inputmode="numeric" placeholder="—" value="${esc(v.mmr??"")}"></label></div>`}).join("");
+  const updated=data.updated?new Date(data.updated).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Pas encore renseigné";
+  return `<form class="rank-profile" data-rank-profile="${p.key}"><div class="rank-profile-head"><div><div class="rank-profile-name">${p.label}</div><div class="rank-profile-handle">${p.handle}</div></div><a class="rank-profile-link" href="${p.url}" target="_blank" rel="noopener">Profil Tracker ↗</a></div><div class="rank-profile-body">${rows}<div class="rank-profile-foot"><span class="rank-updated">Mis à jour : ${updated}</span><button class="rank-save" type="submit">Enregistrer</button></div><div class="rank-general-note">Pour actualiser : ouvre <a class="rank-profile-link" href="${p.lookup}" target="_blank" rel="noopener">OmniStats Rank Lookup ↗</a>, recherche ce pseudo, puis reporte les rangs et MMR ci-dessus.</div></div></form>`;
+ }).join("");
+}
+function saveRankProfile(form){
+ const key=form.dataset.rankProfile;
+ if(!RANK_PROFILES.some(p=>p.key===key))return;
+ const data={updated:new Date().toISOString()};
+ for(const [mode] of RANK_MODES){
+  data[mode]={
+   rank:form.elements[`${mode}-rank`].value.trim(),
+   mmr:form.elements[`${mode}-mmr`].value.trim()
+  };
+ }
+ const saved=getSavedRanks();saved[key]=data;
+ try{localStorage.setItem(RANK_STORAGE_KEY,JSON.stringify(saved));renderRankProfiles();toast("Rangs et MMR enregistrés sur cet appareil.");}
+ catch(e){toast("Impossible d'enregistrer les valeurs sur cet appareil.");}
+}
+
 let playerSearchName="",playerSearchPlatform="epic",playerSearchBusy=false;
 function playerStat(value,label){return `<div class="player-stat"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`}
 function renderPlayerResults(data){
@@ -600,7 +652,7 @@ function openPage(name){
  if(name==="match")return;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- if(name==="calendar")renderCalendar();if(name==="news")loadNews();if(name==="favorites")renderFavorites();if(name==="settings")refreshPushState();
+ if(name==="calendar")renderCalendar();if(name==="players")renderRankProfiles();if(name==="news")loadNews();if(name==="favorites")renderFavorites();if(name==="settings")refreshPushState();
 }
 function showMatch(m){
  selectedMatch=m;previousPage=document.querySelector(".page.active")?.id?.replace("page-","")||"scores";
@@ -721,7 +773,8 @@ $("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({b
 $("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
 $("scoreTabs").addEventListener("click",e=>{const b=e.target.closest("[data-score-tab]");if(!b)return;scoreTab=b.dataset.scoreTab;document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));["live","upcoming","past"].forEach(k=>$(`score-${k}`).hidden=k!==scoreTab)});
 $("calendarSearch").addEventListener("input",renderCalendar);$("calendarRegion").addEventListener("change",renderCalendar);
- $("playerSearchForm").addEventListener("submit",e=>{e.preventDefault();runPlayerSearch();});
+ document.addEventListener("submit",e=>{const form=e.target.closest("[data-rank-profile]");if(form){e.preventDefault();saveRankProfile(form);}});
+$("playerSearchForm").addEventListener("submit",e=>{e.preventDefault();runPlayerSearch();});
 $("playerResults").addEventListener("click",e=>{const b=e.target.closest("[data-player-profile]");if(!b)return;runPlayerSearch(b.dataset.playerProfile);});
 
 $("favoriteForm").addEventListener("submit",e=>{e.preventDefault();const n=$("favoriteInput").value.trim();if(!n)return;let list=getFavorites();if(list.some(x=>x.toLowerCase()===n.toLowerCase())){toast("Cette équipe est déjà suivie.");return}saveFavorites([...list,n]);$("favoriteInput").value="";renderFavorites();toast("Équipe ajoutée aux favoris.")});
