@@ -9,9 +9,20 @@ Ce dossier contient le premier socle natif iOS. Il est indépendant du site GitH
 - `Widget/RLLiveActivityWidget.swift` : interface écran verrouillé + Dynamic Island.
 - `Widget/RLLiveWidgetBundle.swift` : extension WidgetKit.
 
+## Génération du projet Xcode
+
+Le fichier `project.yml` décrit les deux cibles (application iOS + extension WidgetKit). Sur un Mac avec Xcode et XcodeGen installés, depuis `ios/RLLive/` :
+
+```sh
+xcodegen generate
+open RLLive.xcodeproj
+```
+
+L'identifiant `fr.example.rllive` est un espace réservé : le remplacer par un identifiant unique avant toute signature ou activation APNs. Le fichier `Info.plist` documente les clés ActivityKit ; les réglages de génération du projet déclarent aussi les capacités Live Activities.
+
 ## Pré-requis Xcode
 
-Créer une app iOS et une extension Widget Extension, puis ajouter ces fichiers aux cibles correspondantes :
+Le projet génère une app iOS et une extension WidgetKit. Vérifier les fichiers et les réglages des deux cibles dans Xcode :
 
 - Cible iOS : `App/RLLiveApp.swift` et `Shared/RLMatchAttributes.swift`
 - Cible Widget Extension : les deux fichiers de `Widget/` et `Shared/RLMatchAttributes.swift`
