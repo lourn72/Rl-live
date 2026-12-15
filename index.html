@@ -22,16 +22,16 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #app{max-width:920px;margin:auto;min-height:100vh}
-.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid #ffffff12;background:#111116d9;backdrop-filter:blur(16px);position:sticky;top:0;z-index:20}
-.brand{border:0;background:none;color:var(--text);display:flex;align-items:center;gap:11px;padding:0;text-align:left}
-.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#ffe1a0,#c18b32);display:grid;place-items:center;color:#17130b;font-weight:1000;font-size:15px;box-shadow:0 5px 22px #edbd5833}
-.brand-name{font-weight:950;letter-spacing:-.7px;font-size:20px;line-height:1}
+.topbar{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #edbd5830;background:linear-gradient(110deg,#1b1920f5 0%,#111116f2 58%,#191710f2 100%);backdrop-filter:blur(18px);position:sticky;top:0;z-index:20;box-shadow:0 8px 28px #0003;isolation:isolate}.topbar:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,#edbd5870 48%,transparent);pointer-events:none}
+.brand{border:0;background:none;color:var(--text);display:flex;align-items:center;gap:13px;padding:0;text-align:left;min-width:0}
+.brand-mark{width:46px;height:46px;flex:0 0 46px;border-radius:15px;background:linear-gradient(145deg,#ffe7b5 0%,#e0b45d 48%,#a87324 100%);display:grid;place-items:center;color:#17130b;font-weight:1000;font-size:17px;letter-spacing:-1px;box-shadow:0 6px 24px #edbd5840,inset 0 1px 0 #fff8;border:1px solid #ffe6aa80}
+.brand-name{display:block;font-weight:1000;letter-spacing:-.9px;font-size:22px;line-height:1.05}
 .brand-name span{color:var(--gold)}
-.brand-sub{font-size:9px;letter-spacing:1.9px;color:var(--muted);margin-top:5px;font-weight:800}
-.top-actions{display:flex;align-items:center;gap:9px}
-.live-pill{display:flex;align-items:center;gap:7px;border:1px solid #4bd6a044;background:#4bd6a012;color:var(--green);border-radius:30px;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:.7px}
+.brand-sub{display:block;font-size:8px;letter-spacing:2.1px;color:#c5a66c;margin:0 0 5px;font-weight:900}
+.top-actions{display:flex;align-items:center;gap:10px}
+.live-pill{display:flex;align-items:center;gap:7px;border:1px solid #4bd6a044;background:linear-gradient(135deg,#4bd6a018,#4bd6a008);color:var(--green);border-radius:30px;padding:8px 12px;font-size:10px;font-weight:950;letter-spacing:.8px;box-shadow:inset 0 1px 0 #ffffff08}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
-.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--gold);font-size:17px}
+.icon-btn{width:40px;height:40px;border:1px solid #edbd5838;border-radius:13px;background:linear-gradient(145deg,#28252b,#19191f);color:var(--gold2);font-size:19px;box-shadow:0 4px 14px #0003}
 main{padding:0 18px 22px}
 .page{display:none;animation:fade .18s ease}
 .page.active{display:block}
@@ -141,7 +141,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 .switch:after{content:"";display:block;width:19px;height:19px;background:#fff;border-radius:50%;transition:transform .15s}
 .switch[aria-checked="true"]{background:var(--gold)}
 .switch[aria-checked="true"]:after{transform:translateX(18px);background:#241b0b}
-.match-detail-top{display:flex;align-items:center;gap:10px;padding:18px 0 12px}
+.match-detail-top{display:flex;align-items:center;justify-content:flex-start;padding:22px 2px 15px;border-bottom:1px solid var(--line);margin-bottom:15px}.match-detail-top .eyebrow{font-size:9px;letter-spacing:2px}.match-detail-title{font-size:20px;font-weight:950;letter-spacing:-.5px;margin-top:3px}
 .back-btn{border:1px solid var(--line);background:var(--panel);color:var(--gold);width:38px;height:38px;border-radius:12px;font-size:19px}
 .detail-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#20212a,#17181e);overflow:hidden}
 .detail-heading{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -170,14 +170,14 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
 @media(min-width:700px){main{padding-left:25px;padding-right:25px}.hero{padding:28px}.hero-copy{font-size:30px}.grid-stats{max-width:550px}.match-card{padding:16px 18px}}
-@media(max-width:430px){.topbar{padding:0 14px}.live-pill{font-size:9px;padding:6px 8px}.page-head{padding-top:21px}h1{font-size:26px}.hero{padding:18px}.hero-copy{font-size:22px}.grid-stats{gap:7px}.statbox{padding:10px}.stat-num{font-size:18px}}
+@media(max-width:430px){.topbar{height:76px;padding:0 14px}.brand{gap:10px}.brand-mark{width:41px;height:41px;flex-basis:41px;border-radius:13px;font-size:15px}.brand-name{font-size:20px}.brand-sub{font-size:7px;letter-spacing:1.6px}.top-actions{gap:7px}.live-pill{font-size:9px;padding:7px 9px}.icon-btn{width:37px;height:37px}.page-head{padding-top:21px}h1{font-size:26px}.hero{padding:18px}.hero-copy{font-size:22px}.grid-stats{gap:7px}.statbox{padding:10px}.stat-num{font-size:18px}}
 </style>
 </head>
 <body>
 <div id="app">
 <header class="topbar">
  <button class="brand" id="brandHome" aria-label="Accueil RL LIVE">
-  <span class="brand-mark">RL</span><span><span class="brand-name">RL <span>LIVE</span></span><span class="brand-sub">ROCKET LEAGUE ESPORT</span></span>
+  <span class="brand-mark">RL</span><span class="brand-copy"><span class="brand-sub">ROCKET LEAGUE · ESPORT</span><span class="brand-name">RL <span>LIVE</span></span></span>
  </button>
  <div class="top-actions"><div class="live-pill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="refreshBtn" title="Actualiser" aria-label="Actualiser">↻</button></div>
 </header>
@@ -260,7 +260,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 </section>
 
 <section class="page" id="page-match">
- <div class="match-detail-top"><button class="back-btn" id="backFromMatch" aria-label="Retour">‹</button><div><div class="eyebrow">Match center</div><div style="font-size:14px;font-weight:900">Détail de la rencontre</div></div></div>
+ <div class="match-detail-top"><div><div class="eyebrow">MATCH CENTER</div><div class="match-detail-title">Détail de la rencontre</div></div></div>
  <div id="matchDetail"><div class="empty"><strong>Aucun match sélectionné</strong><small>Retourne aux scores et sélectionne une rencontre.</small></div></div>
 </section>
 <div class="footer-note">RL LIVE · Les données affichées dépendent des informations disponibles via PandaScore.</div>
