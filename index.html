@@ -422,8 +422,21 @@ async function searchNewsImage(item){
  const key=String(item.link||item.title||"");
  const cached=getCachedNewsImage(item);
  if(cached)return cached;
- const query="Rocket League "+String(item.title||"esports").replace(/<[^>]*>/g," ").slice(0,110);
  try{
+  const endpoint="https://api.microlink.io/?url="+encodeURIComponent(key)+"&filter=image.url";
+  const response=await fetch(endpoint,{cache:"no-store",signal:AbortSignal.timeout(10000)});
+  if(response.ok){
+   const data=await response.json();
+   const imageUrl=data&&data.status==="success"&&data.data&&data.data.image&&data.data.image.url;
+   if(typeof imageUrl==="string"&&imageUrl.startsWith("https://")){
+    const entry={url:imageUrl,creator:"Image de l’article",license:"Source : Team-aAa",source:key,savedAt:Date.now()};
+    const store=JSON.parse(localStorage.getItem("rl-news-images-v1")||"{}");store[key]=entry;localStorage.setItem("rl-news-images-v1",JSON.stringify(store));
+    return entry;
+   }
+  }
+ }catch(error){console.warn("Extraction de l’image de l’article:",error);}
+ try{
+  const query="Rocket League "+String(item.title||"esports").replace(/<[^>]*>/g," ").replace(/[^\\p{L}\\p{N} ]/gu," ").split(/\\s+/).slice(0,7).join(" ");
   const endpoint="https://api.openverse.org/v1/images/?q="+encodeURIComponent(query)+"&page_size=5&aspect_ratio=wide&mature=false";
   const response=await fetch(endpoint,{cache:"no-store",signal:AbortSignal.timeout(10000)});
   if(!response.ok)throw Error("Openverse indisponible");
@@ -431,19 +444,19 @@ async function searchNewsImage(item){
   const result=(data.results||[]).find(x=>x.thumbnail||x.url);
   if(!result)return null;
   const entry={url:result.thumbnail||result.url,creator:result.creator||"Auteur non indiqué",license:result.license||"Licence ouverte",source:result.foreign_landing_url||"",savedAt:Date.now()};
-  const store=JSON.parse(localStorage.getItem("rl-news-images-v1")||"{}");
-  store[key]=entry;localStorage.setItem("rl-news-images-v1",JSON.stringify(store));
+  const store=JSON.parse(localStorage.getItem("rl-news-images-v1")||"{}");store[key]=entry;localStorage.setItem("rl-news-images-v1",JSON.stringify(store));
   return entry;
  }catch(error){console.warn("RL LIVE image actualité:",error);return null}
 }
 async function hydrateNewsImages(items){
+ let checked=0;
  for(const item of items){
   if(getNewsImage(item))continue;
   const index=newsItems.indexOf(item),thumb=document.querySelector('[data-news-image-index="'+index+'"]');
   if(!thumb||thumb.dataset.imageLoaded==="true")continue;
   thumb.dataset.imageLoaded="true";
   let result=getCachedNewsImage(item);
-  if(!result)result=await searchNewsImage(item);
+  if(!result&&checked<10){checked++;result=await searchNewsImage(item);}
   if(!result||!result.url||!/^https:\/\//i.test(result.url))continue;
   const img=document.createElement("img");img.src=result.url;img.alt="Image illustrative : "+(item.title||"Rocket League");img.loading="lazy";
   img.onerror=()=>{thumb.textContent="RL"};
