@@ -532,7 +532,7 @@ html[data-theme="premium"] .nav-inner{background:var(--panel)}
  <button class="brand" id="brandHome" aria-label="Accueil RL LIVE">
   <span class="brand-mark">RL</span><span class="brand-copy"><span class="brand-sub">ROCKET LEAGUE · ESPORT</span><span class="brand-name">RL <span>LIVE</span></span></span>
  </button>
- <div class="top-actions"><div class="live-pill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="settingsBtn" title="Paramètres" aria-label="Paramètres">⚙</button><button class="icon-btn" id="refreshBtn" title="Actualiser" aria-label="Actualiser">↻</button></div>
+ <div class="top-actions"><div class="live-pill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="settingsBtn" title="Paramètres" aria-label="Paramètres">⚙</button></div>
 </header>
 
 <main>
@@ -1054,7 +1054,7 @@ function toggleFavorite(name){
  list=found?list.filter(x=>x.toLowerCase()!==name.toLowerCase()):[...list,name];saveFavorites(list);renderFavorites();toast(found?"Équipe retirée des favoris":"Équipe ajoutée aux favoris");
 }
 async function loadData(){
- if(loading)return;loading=true;$("refreshBtn").disabled=true;
+ if(loading)return;loading=true;
  const endpoints=["live","upcoming","past"];
  const results=await Promise.allSettled(endpoints.map(async key=>{const res=await fetch(`${API}/${key}`,{cache:"no-store",signal:AbortSignal.timeout(12000)});if(!res.ok)throw Error(`${key}: HTTP ${res.status}`);return arr(await res.json())}));
  let failures=0;
@@ -1062,7 +1062,7 @@ async function loadData(){
  renderScores();renderCalendar();renderFavorites();renderTeams();renderTournaments();
  $("lastUpdated").textContent=failures===3?"Serveur indisponible":failures>0?`Données partielles · ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`:`Mis à jour ${new Date().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`;
  if(failures===3){$("score-live").innerHTML='<div class="empty"><strong>Connexion au serveur impossible</strong><small>Vérifie ta connexion puis actualise.</small></div>'}
- loading=false;$("refreshBtn").disabled=false;
+ loading=false;
 }
 function applyTheme(){
  const allowed=["broadcast","arena","premium","dashboard"];
@@ -1140,7 +1140,6 @@ document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",(
 $("brandHome").addEventListener("click",()=>openPage("scores"));
 $("settingsBtn").addEventListener("click",()=>openPage("settings"));
 $("exportShortcut")?.addEventListener("click",exportCalendar);$("exportShortcutTournament")?.addEventListener("click",exportCalendar);
-$("refreshBtn").addEventListener("click",loadData);
 $("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({behavior:"smooth"});});
 $("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
 $("scoreTabs").addEventListener("click",e=>{const b=e.target.closest("[data-score-tab]");if(!b)return;scoreTab=b.dataset.scoreTab;document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));["live","upcoming","past"].forEach(k=>$(`score-${k}`).hidden=k!==scoreTab)});
