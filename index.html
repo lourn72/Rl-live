@@ -207,12 +207,18 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 @media(max-width:390px){.news-card{grid-template-columns:82px minmax(0,1fr);gap:10px}.news-thumb{width:82px;height:82px}.news-content p{display:none}}
 
 .footer-note{text-align:center;color:#777;font-size:9px;padding:20px 5px}
-.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#15151beF;border-top:1px solid #ffffff17;backdrop-filter:blur(18px);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-.nav-inner{width:min(920px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
-.nav-btn{border:0;background:none;color:#858693;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 2px;font-size:9px;font-weight:850}
-.nav-icon{font-size:19px;line-height:21px}
-.nav-btn.active{color:var(--gold)}
-.nav-btn.active .nav-icon{filter:drop-shadow(0 0 7px #edbd5866)}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:center;padding:9px 14px calc(9px + env(safe-area-inset-bottom));pointer-events:none}
+.nav-inner{width:min(560px,100%);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:7px;background:linear-gradient(145deg,#24232cf2,#14151cf5);border:1px solid #edbd5840;border-radius:23px;backdrop-filter:blur(22px);box-shadow:0 12px 38px #0009,inset 0 1px 0 #ffffff13;pointer-events:auto}
+.nav-btn{position:relative;min-width:0;border:1px solid transparent;border-radius:16px;background:transparent;color:#9293a0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 3px 7px;font-size:9px;font-weight:850;transition:background .18s,color .18s,border-color .18s}
+.nav-icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nav-btn.active{color:#17130b;background:linear-gradient(145deg,#ffe4a3,#dcae4e);border-color:#ffe8b6;box-shadow:0 4px 14px #edbd5833}
+.nav-btn.active .nav-icon{filter:drop-shadow(0 1px 1px #fff5)}
+.nav-btn:active{transform:scale(.97)}
+.category-shortcuts{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 0 12px;margin-top:-3px}
+.category-shortcuts::-webkit-scrollbar{display:none}
+.category-shortcuts button{flex:0 0 auto;border:1px solid #edbd5840;border-radius:30px;background:#edbd580c;color:var(--gold2);padding:8px 12px;font-size:10px;font-weight:850}
+.category-shortcuts button:active{background:#edbd5825}
+
 .toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:#2a2b34;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:11px;z-index:50;transition:.2s;box-shadow:0 8px 30px #0008}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 [hidden]{display:none!important}
@@ -273,7 +279,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
  <button class="brand" id="brandHome" aria-label="Accueil RL LIVE">
   <span class="brand-mark">RL</span><span class="brand-copy"><span class="brand-sub">ROCKET LEAGUE · ESPORT</span><span class="brand-name">RL <span>LIVE</span></span></span>
  </button>
- <div class="top-actions"><div class="live-pill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="refreshBtn" title="Actualiser" aria-label="Actualiser">↻</button></div>
+ <div class="top-actions"><div class="live-pill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="settingsBtn" title="Paramètres" aria-label="Paramètres">⚙</button><button class="icon-btn" id="refreshBtn" title="Actualiser" aria-label="Actualiser">↻</button></div>
 </header>
 
 <main>
@@ -301,6 +307,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 </section>
 
 <section class="page" id="page-calendar">
+ <div class="category-shortcuts"><button type="button" data-page="tournaments">🏆 Tournois</button><button type="button" id="exportShortcut">↓ Exporter le calendrier</button></div>
  <div class="page-head"><div><div class="eyebrow">Programme des tournois</div><h1>Calendrier</h1><p class="subtitle">Les prochaines rencontres annoncées.</p></div></div>
  <div class="toolbar"><input class="search" id="calendarSearch" placeholder="Rechercher une équipe ou un tournoi…" aria-label="Rechercher"><select class="select" id="calendarRegion"><option value="all">Toutes les régions</option><option value="EU">Europe</option><option value="NA">Amérique du Nord</option><option value="SAM">SAM</option><option value="MENA">MENA</option></select><button class="btn-secondary" id="exportCalendar" type="button">Exporter .ics ↓</button></div>
  <div id="calendarList"><div class="empty"><strong>Chargement du calendrier…</strong></div></div>
@@ -308,6 +315,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 
 
 <section class="page" id="page-teams">
+ <div class="category-shortcuts"><button type="button" data-page="players">⌁ Tracker joueurs</button><button type="button" data-page="favorites">☆ Favoris</button></div>
  <div class="page-head"><div><div class="eyebrow">Team intelligence</div><h1>Équipes</h1><p class="subtitle">Fiches et comparaisons calculées à partir des matchs connus par RL LIVE.</p></div></div>
  <div class="toolbar"><input class="search" id="teamSearch" placeholder="Rechercher une équipe…" aria-label="Rechercher une équipe"></div>
  <div id="teamDirectory" class="team-list-grid"><div class="empty"><strong>Chargement des équipes…</strong></div></div>
@@ -315,12 +323,14 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
  <div class="section"><div class="section-head"><h2>Comparateur</h2><span class="subtitle">Face-à-face</span></div><div class="team-compare-card"><div class="team-compare-grid"><select class="select" id="teamCompareA" aria-label="Première équipe"><option value="">Équipe A</option></select><select class="select" id="teamCompareB" aria-label="Deuxième équipe"><option value="">Équipe B</option></select></div><div id="teamComparison"><div class="empty" style="margin-top:12px"><strong>Choisis deux équipes</strong><small>Comparaison basée sur les matchs chargés.</small></div></div></div></div>
 </section>
 <section class="page" id="page-tournaments">
+ <div class="category-shortcuts"><button type="button" data-page="calendar">▦ Calendrier</button><button type="button" id="exportShortcutTournament">↓ Exporter le calendrier</button></div>
  <div class="page-head"><div><div class="eyebrow">Tournament center</div><h1>Tournois</h1><p class="subtitle">Compétitions et progression des rencontres disponibles.</p></div></div>
  <div class="toolbar"><input class="search" id="tournamentSearch" placeholder="Rechercher un tournoi…" aria-label="Rechercher un tournoi"></div>
  <div id="tournamentList" class="tournament-list"><div class="empty"><strong>Chargement des tournois…</strong></div></div>
  <div class="section"><div class="section-head"><h2>Rencontres du tournoi</h2></div><div id="tournamentDetail"><div class="empty"><strong>Sélectionne un tournoi</strong></div></div></div>
 </section>
 <section class="page" id="page-players">
+ <div class="category-shortcuts"><button type="button" data-page="teams">◉ Équipes</button><button type="button" data-page="favorites">☆ Favoris</button></div>
   <div class="page-head"><div><div class="eyebrow">Rocket League · Player tracker</div><h1>Recherche de joueurs</h1><p class="subtitle">Recherche un pseudo et consulte les statistiques disponibles.</p></div></div>
   <div class="news-intro" style="margin-top:0"><div class="eyebrow">RL LIVE · PLAYER TRACKER</div><h2>Retrouve un joueur Rocket League.</h2><p>La recherche analyse les replays publics disponibles sur Ballchasing. Si aucun replay n'est trouvé, tu peux ouvrir les recherches externes.</p></div>
   <div class="player-search-card">
@@ -349,6 +359,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 </section>
 
 <section class="page" id="page-favorites">
+ <div class="category-shortcuts"><button type="button" data-page="players">♙ Retour aux joueurs</button><button type="button" data-page="teams">◉ Équipes</button></div>
  <div class="page-head"><div><div class="eyebrow">Tes équipes</div><h1>Favoris</h1><p class="subtitle">Retrouve leurs matchs plus rapidement.</p></div></div>
  <div class="settings-card"><div class="settings-title">AJOUTER UNE ÉQUIPE</div><div style="padding:14px"><form class="team-form" id="favoriteForm"><input id="favoriteInput" placeholder="Ex. Karmine Corp" autocomplete="off" aria-label="Nom de l'équipe"><button class="btn-primary" type="submit">Ajouter +</button></form></div></div>
  <div class="section"><div class="section-head"><h2>Équipes suivies</h2><span class="subtitle" id="favoriteCount">0 équipe</span></div><div class="team-list" id="favoriteTeams"></div></div>
@@ -382,15 +393,11 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 </main>
 </div>
 
-<nav class="bottom-nav"><div class="nav-inner">
- <button class="nav-btn active" data-page="scores"><span class="nav-icon">▤</span>Scores</button>
- <button class="nav-btn" data-page="calendar"><span class="nav-icon">▦</span>Calendrier</button>
- <button class="nav-btn" data-page="players"><span class="nav-icon">♙</span>Joueurs</button>
- <button class="nav-btn" data-page="teams"><span class="nav-icon">♟</span>Équipes</button>
- <button class="nav-btn" data-page="tournaments"><span class="nav-icon">🏆</span>Tournois</button>
-  <button class="nav-btn" data-page="news"><span class="nav-icon">▧</span>Actus</button>
- <button class="nav-btn" data-page="favorites"><span class="nav-icon">☆</span>Favoris</button>
- <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Réglages</button>
+<nav class="bottom-nav" aria-label="Navigation principale"><div class="nav-inner">
+ <button class="nav-btn active" data-page="scores" aria-label="Matchs"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8 15 8l5.8 1.2-4 4.3.7 6-5.5-2.5-5.5 2.5.7-6-4-4.3L9 8z"/><path d="m9 8 3 3 3-3M12 11v6"/></svg><span>Matchs</span></button>
+ <button class="nav-btn" data-page="calendar" aria-label="Compétitions"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3a5 5 0 0 1-10 0zM7 5H4v2a4 4 0 0 0 4 4m9-6h3v2a4 4 0 0 1-4 4m-4 0v5m-4 4h8m-6-4h4l2 4H8z"/></svg><span>Compétitions</span></button>
+ <button class="nav-btn" data-page="players" aria-label="Joueurs"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="8" r="3.3"/><path d="M3.8 20a6.2 6.2 0 0 1 12.4 0M17 8h4m-2-2v4m-2 7 1.5 1.5L22 15"/></svg><span>Joueurs</span></button>
+ <button class="nav-btn" data-page="news" aria-label="Actualités"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h11.5A2.5 2.5 0 0 1 19 6v14H5a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2z"/><path d="M7 8h8M7 12h8M7 16h5m8-10h1a2 2 0 0 1 2 2v10"/></svg><span>Actualités</span></button>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
 
@@ -735,14 +742,15 @@ async function runPlayerSearch(profileId=null){
 function openPage(name){
  if(name==="match")return;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ const group=name==="scores"?"scores":(["calendar","tournaments"].includes(name)?"calendar":(["players","teams","favorites"].includes(name)?"players":name));
+ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===group));
  if(name==="calendar")renderCalendar();if(name==="news")loadNews();if(name==="favorites")renderFavorites();if(name==="teams")renderTeams();if(name==="tournaments")renderTournaments();if(name==="settings")refreshPushState();
 }
 function showMatch(m){
  selectedMatch=m;previousPage=document.querySelector(".page.active")?.id?.replace("page-","")||"scores";
  sessionStorage.setItem("rl-live-selected-match",JSON.stringify(m));
  renderMatchDetail(m);document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id==="page-match"));
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("active"));
+ document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.remove("active"));
  window.scrollTo({top:0,behavior:"smooth"});
 }
 function renderMatchDetail(m){
@@ -858,6 +866,8 @@ function disablePush(){
 
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
 $("brandHome").addEventListener("click",()=>openPage("scores"));
+$("settingsBtn").addEventListener("click",()=>openPage("settings"));
+$("exportShortcut")?.addEventListener("click",exportCalendar);$("exportShortcutTournament")?.addEventListener("click",exportCalendar);
 $("refreshBtn").addEventListener("click",loadData);
 $("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({behavior:"smooth"});});
 $("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
