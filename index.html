@@ -116,6 +116,28 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 .player-feature span{font-size:10px;color:var(--muted)}
 .player-coming{display:inline-flex;margin-top:13px;padding:6px 9px;border-radius:20px;border:1px solid #edbd5840;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.7px}
 @media(max-width:430px){.player-form{grid-template-columns:1fr}.player-form button{width:100%}}
+.player-results{display:grid;gap:12px}
+.player-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px;border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.player-result-name{font-size:17px;font-weight:950;letter-spacing:-.4px}
+.player-result-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.player-stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.player-stat{padding:12px 9px;border:1px solid var(--line);border-radius:13px;background:var(--panel);min-width:0}
+.player-stat strong{display:block;font-size:19px;font-weight:950;font-variant-numeric:tabular-nums}
+.player-stat span{display:block;margin-top:3px;color:var(--muted);font-size:9px}
+.player-match{padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.player-match-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.player-match-title{font-size:11px;font-weight:900}
+.player-match-date{font-size:9px;color:var(--muted)}
+.player-match-score{font-size:19px;font-weight:950;color:var(--gold);margin:7px 0 3px}
+.player-match-meta{font-size:10px;color:var(--muted)}
+.player-match-stats{display:flex;flex-wrap:wrap;gap:7px 13px;margin-top:9px;font-size:10px;color:#d4d4dc}
+.player-match a{display:inline-block;margin-top:10px;color:var(--gold);font-size:10px;font-weight:850;text-decoration:none}
+.player-profile-choice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.player-profile-choice strong{display:block;font-size:12px}
+.player-profile-choice small{display:block;color:var(--muted);font-size:9px;margin-top:3px;overflow-wrap:anywhere}
+.player-result-message{padding:17px;border:1px dashed #edbd5840;border-radius:14px;color:var(--muted);font-size:11px;background:#edbd5806}
+@media(max-width:520px){.player-stats-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
 .calendar-empty{position:relative;overflow:hidden;margin:22px 0 12px;padding:34px 22px 30px;text-align:center;border:1px solid #edbd5833;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#edbd581c,transparent 58%),linear-gradient(145deg,#22212a,#17181f 72%);box-shadow:0 16px 38px #0003}
 .calendar-empty:before,.calendar-empty:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #edbd5815;border-radius:50%;pointer-events:none}
 .calendar-empty:before{top:-115px;left:-85px;box-shadow:0 0 0 22px #edbd5806,0 0 0 45px #edbd5804}
@@ -249,14 +271,14 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
   </form>
   <div class="player-hint">Astuce : utilise le pseudo exact du joueur.</div>
  </div>
- <div class="player-section-label">APERÇU DU TRACKER</div>
- <div class="player-placeholder" id="playerResults"><div class="player-placeholder-icon">♙</div><strong>Les profils joueurs arrivent</strong><p>La recherche est prête côté interface. La connexion à une source de statistiques Rocket League sera ajoutée pour afficher des données réelles et à jour.</p><span class="player-coming">STATISTIQUES EN PRÉPARATION</span></div>
- <div class="player-section-label">STATISTIQUES PRÉVUES</div>
+ <div class="player-section-label">PROFIL & PERFORMANCES</div>
+ <div id="playerResults" class="player-results"><div class="player-placeholder"><div class="player-placeholder-icon">♙</div><strong>Recherche un joueur Rocket League</strong><p>Les statistiques proviennent des replays publics disponibles sur Ballchasing. Certains joueurs peuvent ne pas avoir de replays indexés.</p></div></div>
+ <div class="player-section-label">STATISTIQUES DISPONIBLES</div>
  <div class="player-feature-grid">
-  <div class="player-feature"><b>🏆 Rang & MMR</b><span>Rang compétitif et cote par playlist.</span></div>
-  <div class="player-feature"><b>📊 Performances</b><span>Victoires, défaites et taux de victoire.</span></div>
-  <div class="player-feature"><b>⚽ Statistiques</b><span>Buts, passes décisives, arrêts et tirs.</span></div>
-  <div class="player-feature"><b>📈 Progression</b><span>Évolution du MMR et historique récent.</span></div>
+  <div class="player-feature"><b>⚽ Bilan individuel</b><span>Buts, passes décisives et arrêts.</span></div>
+  <div class="player-feature"><b>🎯 Précision</b><span>Tirs et pourcentage de tirs cadrés.</span></div>
+  <div class="player-feature"><b>🏁 Résultats</b><span>Victoires, défaites et scores des matchs.</span></div>
+  <div class="player-feature"><b>📼 Replays</b><span>Accès aux replays publics analysés.</span></div>
  </div>
 </section>
 
@@ -529,6 +551,51 @@ async function loadNews(){
  }finally{newsLoading=false}
 }
 
+
+let playerSearchName="",playerSearchPlatform="epic",playerSearchBusy=false;
+function playerStat(value,label){return `<div class="player-stat"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`}
+function renderPlayerResults(data){
+ const root=$("playerResults");
+ if(data.ambiguous&&Array.isArray(data.profiles)){
+  root.innerHTML=`<div class="player-result-head"><div><div class="player-result-name">${esc(data.name)}</div><div class="player-result-sub">Plusieurs comptes trouvés · choisis le bon profil</div></div><span class="player-coming">HOMONYMES</span></div>${data.profiles.map(p=>`<div class="player-profile-choice"><div><strong>${esc(p.name)} · ${esc(p.platform)}</strong><small>ID : ${esc(p.id)} · ${esc(p.replay_count)} replay(s) trouvé(s)</small></div><button class="btn-primary" type="button" data-player-profile="${esc(p.id)}">Voir le profil</button></div>`).join("")}`;
+  return;
+ }
+ if(!data.success||!data.match_count){
+  root.innerHTML=`<div class="player-result-message"><strong>${esc(data.message||data.error||"Aucune statistique disponible.")}</strong></div>`;
+  return;
+ }
+ const t=data.totals||{},a=data.averages||{},profile=data.profile||{};
+ const wins=data.matches.filter(m=>m.result==="Victoire").length;
+ const losses=data.matches.filter(m=>m.result==="Défaite").length;
+ root.innerHTML=`<div class="player-result-head"><div><div class="player-result-name">${esc(data.name)}</div><div class="player-result-sub">${esc(profile.platform||data.platform)} · ${esc(profile.id||"")} · ${data.match_count} match(s) analysé(s)</div></div><span class="player-coming">BALLCHASING</span></div>
+ <div class="player-stats-grid">${playerStat(t.goals??0,"Buts")}${playerStat(t.assists??0,"Passes")}${playerStat(t.saves??0,"Arrêts")}${playerStat(t.shots??0,"Tirs")}${playerStat(t.score??0,"Points")}</div>
+ <div class="player-result-head"><div><strong>Bilan des matchs</strong><div class="player-result-sub">${wins} victoire(s) · ${losses} défaite(s) · ${data.match_count-wins-losses} égalité(s)/inconnu(s)</div></div><div style="text-align:right"><strong>${esc(a.goals??0)}</strong><div class="player-result-sub">buts / match</div></div></div>
+ <div class="player-section-label" style="margin:5px 2px 0">REPLAYS RÉCENTS</div>
+ ${data.matches.map(m=>{const d=m.date?new Date(m.date):null;const date=d&&!Number.isNaN(d.getTime())?d.toLocaleString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}):"Date inconnue";return `<article class="player-match"><div class="player-match-top"><span class="player-match-title">${esc(m.playlist||m.title||"Match Rocket League")}</span><span class="player-match-date">${esc(date)}</span></div><div class="player-match-score">${m.team_score??"—"} – ${m.opponent_score??"—"} <span style="font-size:10px;color:${m.result==="Victoire"?"var(--green)":m.result==="Défaite"?"var(--red)":"var(--muted)"}">${esc(m.result)}</span></div><div class="player-match-meta">${esc(m.team||"Équipe")} contre ${esc(m.opponent||"adversaire")}</div><div class="player-match-stats"><span>⚽ ${esc(m.goals)} buts</span><span>↗ ${esc(m.assists)} passes</span><span>🧤 ${esc(m.saves)} arrêts</span><span>🎯 ${esc(m.shots)} tirs</span><span>${esc(m.shooting_percentage??0)} % précision</span></div><a href="${esc(m.replay_url)}" target="_blank" rel="noopener">Ouvrir le replay ↗</a></article>`}).join("")}`;
+}
+async function runPlayerSearch(profileId=null){
+ if(playerSearchBusy)return;
+ const name=$("playerSearchInput").value.trim(),platform=$("playerPlatform").value;
+ if(!name)return;
+ playerSearchName=name;playerSearchPlatform=platform;playerSearchBusy=true;
+ const button=$("playerSearchForm").querySelector('button[type="submit"]');
+ button.disabled=true;button.textContent="Recherche…";
+ $("playerResults").innerHTML='<div class="player-result-message">Recherche des replays publics et analyse des statistiques…</div>';
+ try{
+  const params=new URLSearchParams({name,platform});
+  if(profileId)params.set("profile_id",profileId);
+  const response=await fetch(`${API}/player-search?${params.toString()}`,{cache:"no-store",signal:AbortSignal.timeout(45000)});
+  const data=await response.json();
+  if(!response.ok)throw Error(data.error||"La recherche a échoué.");
+  renderPlayerResults(data);
+ }catch(error){
+  console.warn("Player Tracker:",error);
+  $("playerResults").innerHTML=`<div class="player-result-message">${esc(error.message||"Impossible de contacter le serveur. Réessaie.")}</div>`;
+ }finally{
+  playerSearchBusy=false;button.disabled=false;button.textContent="⌕ Rechercher";
+ }
+}
+
 function openPage(name){
  if(name==="match")return;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
@@ -654,7 +721,9 @@ $("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({b
 $("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
 $("scoreTabs").addEventListener("click",e=>{const b=e.target.closest("[data-score-tab]");if(!b)return;scoreTab=b.dataset.scoreTab;document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));["live","upcoming","past"].forEach(k=>$(`score-${k}`).hidden=k!==scoreTab)});
 $("calendarSearch").addEventListener("input",renderCalendar);$("calendarRegion").addEventListener("change",renderCalendar);
- $("playerSearchForm").addEventListener("submit",e=>{e.preventDefault();const name=$("playerSearchInput").value.trim();if(!name)return;toast("La recherche sera activée dès que la source de statistiques sera connectée.");});
+ $("playerSearchForm").addEventListener("submit",e=>{e.preventDefault();runPlayerSearch();});
+$("playerResults").addEventListener("click",e=>{const b=e.target.closest("[data-player-profile]");if(!b)return;runPlayerSearch(b.dataset.playerProfile);});
+
 $("favoriteForm").addEventListener("submit",e=>{e.preventDefault();const n=$("favoriteInput").value.trim();if(!n)return;let list=getFavorites();if(list.some(x=>x.toLowerCase()===n.toLowerCase())){toast("Cette équipe est déjà suivie.");return}saveFavorites([...list,n]);$("favoriteInput").value="";renderFavorites();toast("Équipe ajoutée aux favoris.")});
 document.addEventListener("click",e=>{
  const remove=e.target.closest("[data-remove-favorite]");if(remove){saveFavorites(getFavorites().filter(x=>x!==remove.dataset.removeFavorite));renderFavorites();return}
