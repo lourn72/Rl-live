@@ -282,39 +282,21 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 </section>
 
 <section class="page" id="page-players">
- <div class="page-head"><div><div class="eyebrow">Rocket League · Player tracker</div><h1>Mes statistiques</h1><p class="subtitle">Tes deux comptes, tes rangs et ton MMR au même endroit.</p></div></div>
- <div class="news-intro" style="margin-top:0"><div class="eyebrow">RL LIVE · PLAYER LOOKUP</div><h2>Recherche un joueur Rocket League.</h2><p>Saisis un pseudo et choisis sa plateforme pour ouvrir directement les recherches disponibles.</p></div>
- <div class="player-search-card">
-  <div class="player-search-title">Recherche de joueur</div>
-  <form class="player-form" id="publicPlayerLookup">
-   <input id="publicPlayerName" placeholder="Pseudo du joueur" autocomplete="off" maxlength="60" aria-label="Pseudo du joueur" required>
-   <button class="btn-primary" type="submit">Rechercher ↗</button>
-   <select id="publicPlayerPlatform" aria-label="Plateforme"><option value="epic">Epic Games</option><option value="psn">PlayStation</option><option value="steam">Steam</option><option value="xbox">Xbox</option></select>
-  </form>
-  <div class="player-hint">Choisis ensuite le service à consulter. Les résultats s'ouvrent sur leur site d'origine.</div>
-  <div id="publicPlayerLinks" class="player-feature-grid" hidden>
-   <a class="player-feature" id="publicTrackerLink" href="#" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>Rocket League Tracker ↗</b><span>Profil, rangs et MMR disponibles publiquement.</span></a>
-   <a class="player-feature" id="publicOmniLink" href="https://omnistats.org/rank-lookup" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>OmniStats Rank Lookup ↗</b><span>Recherche du rang et du MMR par pseudo.</span></a>
-  </div>
- </div>
- <div id="rankProfiles" class="player-results"></div>
- <div class="player-result-message" style="margin-top:12px">⚠️ OmniStats ne fournit pas d'API publique documentée pour une synchronisation automatique tierce. RL LIVE ne récupère donc pas tes identifiants ni tes données privées : tu peux actualiser les valeurs manuellement depuis les profils officiels.</div>
- <div class="player-section-label">SUIVI DES MATCHS</div>
- <div class="player-placeholder"><div class="player-placeholder-icon">⌁</div><strong>Historique et statistiques de match</strong><p>Le suivi automatique en direct n'est pas disponible avec GeForce NOW : le jeu tourne sur les serveurs NVIDIA. On pourra ajouter un historique dès qu'une source compatible avec tes deux plateformes sera disponible.</p><span class="player-coming">INTÉGRATION À PRÉPARER</span></div>
- <details style="margin-top:18px">
-  <summary class="player-section-label" style="cursor:pointer">OUTIL DE RECHERCHE DE REPLAYS (BALLCHASING)</summary>
-  <div class="player-search-card" style="margin-top:10px">
-   <div class="player-search-title">Trouver un joueur dans les replays publics</div>
-   <p class="player-search-desc">Cette recherche ne trouve que les matchs déjà envoyés publiquement sur Ballchasing.</p>
+  <div class="page-head"><div><div class="eyebrow">Rocket League · Player tracker</div><h1>Recherche de joueurs</h1><p class="subtitle">Recherche un pseudo et consulte les statistiques disponibles.</p></div></div>
+  <div class="news-intro" style="margin-top:0"><div class="eyebrow">RL LIVE · PLAYER TRACKER</div><h2>Retrouve un joueur Rocket League.</h2><p>La recherche analyse les replays publics disponibles sur Ballchasing. Si aucun replay n'est trouvé, tu peux ouvrir les recherches externes.</p></div>
+  <div class="player-search-card">
+   <div class="player-search-title">Recherche par pseudo</div>
    <form class="player-form" id="playerSearchForm">
-    <input id="playerSearchInput" placeholder="Pseudo Epic / nom du joueur" autocomplete="off" maxlength="60" aria-label="Pseudo du joueur" required>
+    <input id="playerSearchInput" placeholder="Pseudo du joueur" autocomplete="off" maxlength="60" aria-label="Pseudo du joueur" required>
     <button class="btn-primary" type="submit">⌕ Rechercher</button>
-    <select id="playerPlatform" aria-label="Plateforme du joueur"><option value="epic">Epic Games</option><option value="steam">Steam</option><option value="psn">PlayStation</option><option value="xbox">Xbox</option></select>
+    <select id="playerPlatform" aria-label="Plateforme du joueur"><option value="epic">Epic Games</option><option value="psn">PlayStation</option><option value="steam">Steam</option><option value="xbox">Xbox</option></select>
    </form>
+   <div class="player-hint">Les statistiques de match apparaissent uniquement si le joueur est présent dans des replays publics indexés.</div>
   </div>
-  <div id="playerResults" class="player-results"><div class="player-placeholder"><strong>Aucun replay recherché</strong><p>Les statistiques Ballchasing ne sont disponibles que si des replays publics existent.</p></div></div>
- </details>
-</section>
+  <div id="playerResults" class="player-results"><div class="player-placeholder"><strong>Aucun joueur recherché</strong><p>Saisis un pseudo pour lancer la recherche.</p></div></div>
+  <div class="player-section-label">À PROPOS DES DONNÉES</div>
+  <div class="player-result-message">Les rangs et MMR ne sont pas accessibles via une API publique officielle permettant de rechercher n'importe quel joueur. RL LIVE n'affiche donc pas de valeurs inventées ou saisies manuellement.</div>
+ </section>
 
 <section class="page" id="page-news">
  <div class="page-head"><div><div class="eyebrow">Le fil de l'esport</div><h1>Actualités</h1><p class="subtitle">Les dernières nouvelles de la scène Rocket League.</p></div></div>
@@ -587,72 +569,27 @@ async function loadNews(){
 
 
 
-const RANK_STORAGE_KEY="rl-live-personal-ranks-v1";
-const RANK_HISTORY_KEY="rl-live-mmr-history-v1";
-const RANK_PROFILES=[
- {key:"epic",label:"PC · Epic Games",handle:"lourn7249",url:"https://rocketleague.tracker.network/rocket-league/profile/epic/lourn7249/overview",lookup:"https://omnistats.org/rank-lookup"},
- {key:"psn",label:"PlayStation",handle:"Lourn72000",url:"https://rocketleague.tracker.network/rocket-league/profile/psn/Lourn72000/overview",lookup:"https://omnistats.org/rank-lookup"}
-];
-const RANK_MODES=[["1s","1v1"],["2s","2v2"],["3s","3v3"]];
-function getSavedRanks(){try{return JSON.parse(localStorage.getItem(RANK_STORAGE_KEY)||"{}")}catch{return {}}}
-function getRankHistory(){try{return JSON.parse(localStorage.getItem(RANK_HISTORY_KEY)||"{}")}catch{return {}}}
-function renderRankHistory(profileKey,mode,label,current){
- const list=getRankHistory()[profileKey]?.[mode]||[];
- const mmr=Number(current.mmr),valid=Number.isFinite(mmr)&&current.mmr!=="";
- const last=valid?mmr:(list.length?Number(list[list.length-1].mmr):null);
- const delta=list.length>1?Number(list[list.length-1].mmr)-Number(list[0].mmr):0;
- let graph='<div class="rank-history-empty">Enregistre plusieurs MMR pour afficher la courbe.</div>';
- if(list.length>=2){
-  const values=list.map(x=>Number(x.mmr)).filter(Number.isFinite),min=Math.min(...values),max=Math.max(...values),span=Math.max(1,max-min);
-  const pts=values.map((v,i)=>{const x=8+i*(284/Math.max(1,values.length-1)),y=38-((v-min)/span)*29;return x.toFixed(1)+","+y.toFixed(1)});
-  const end=pts[pts.length-1].split(",");
-  graph='<svg viewBox="0 0 300 48" role="img" aria-label="Évolution du MMR en '+label+'"><polyline points="'+pts.join(" ")+'" fill="none" stroke="#edbd58" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+end[0]+'" cy="'+end[1]+'" r="3.5" fill="#ffda8b"/></svg>';
- }
- return '<div class="rank-history-card"><b>'+label+'</b><div class="rank-history-value">'+(last===null?"—":Math.round(last)+" MMR")+'</div><div class="rank-history-delta">'+(list.length?list.length+' relevé(s) · '+(list.length>1?(delta>0?"+":"")+delta+" depuis le début":"premier relevé"):"Aucune donnée")+'</div>'+graph+'</div>';
-}
-function renderRankProfiles(){
- const root=$("rankProfiles");if(!root)return;
- const saved=getSavedRanks();
- root.innerHTML=RANK_PROFILES.map(p=>{
-  const data=saved[p.key]||{};
-  const rows=RANK_MODES.map(([key,label])=>{const v=data[key]||{};return `<div class="rank-mode"><strong class="rank-mode-name">${label}</strong><label><span class="rank-mode-label">Rang / division</span><input name="${key}-rank" maxlength="35" placeholder="Ex. Champion II" value="${esc(v.rank||"")}"></label><label><span class="rank-mode-label">MMR</span><input name="${key}-mmr" type="number" min="0" max="10000" inputmode="numeric" placeholder="—" value="${esc(v.mmr??"")}"></label></div>`}).join("");
-  const updated=data.updated?new Date(data.updated).toLocaleString("fr-FR",{dateStyle:"short",timeStyle:"short"}):"Pas encore renseigné";
-  return `<form class="rank-profile" data-rank-profile="${p.key}"><div class="rank-profile-head"><div><div class="rank-profile-name">${p.label}</div><div class="rank-profile-handle">${p.handle}</div></div><a class="rank-profile-link" href="${p.url}" target="_blank" rel="noopener">Profil Tracker ↗</a></div><div class="rank-profile-body">${rows}<div class="rank-profile-foot"><span class="rank-updated">Mis à jour : ${updated}</span><button class="rank-save" type="submit">Enregistrer</button></div><div class="rank-general-note">Pour actualiser : ouvre <a class="rank-profile-link" href="${p.lookup}" target="_blank" rel="noopener">OmniStats Rank Lookup ↗</a>, recherche ce pseudo, puis reporte les rangs et MMR ci-dessus.</div><div class="rank-history"><div class="rank-history-title">ÉVOLUTION DU MMR <span>Historique sur cet appareil</span></div><div class="rank-history-grid">${RANK_MODES.map(([mode,label])=>renderRankHistory(p.key,mode,label,data[mode]||{})).join("")}</div></div></div></form>`;
- }).join("");
-}
-function saveRankProfile(form){
- const key=form.dataset.rankProfile;
- if(!RANK_PROFILES.some(p=>p.key===key))return;
- const data={updated:new Date().toISOString()};
- for(const [mode] of RANK_MODES){
-  data[mode]={
-   rank:form.elements[`${mode}-rank`].value.trim(),
-   mmr:form.elements[`${mode}-mmr`].value.trim()
-  };
- }
- const saved=getSavedRanks();saved[key]=data;
- const history=getRankHistory();history[key]=history[key]||{};
- for(const [mode] of RANK_MODES){const mmr=data[mode].mmr;if(mmr==="")continue;const list=history[key][mode]||[],last=list[list.length-1];if(!last||String(last.mmr)!==String(mmr)||String(last.rank||"")!==String(data[mode].rank||""))list.push({mmr:Number(mmr),rank:data[mode].rank,at:data.updated});history[key][mode]=list.slice(-60);}
- try{localStorage.setItem(RANK_STORAGE_KEY,JSON.stringify(saved));localStorage.setItem(RANK_HISTORY_KEY,JSON.stringify(history));renderRankProfiles();toast("Rangs enregistrés · historique MMR mis à jour.");}
- catch(e){toast("Impossible d'enregistrer les valeurs sur cet appareil.");}
-}
-
 let playerSearchName="",playerSearchPlatform="epic",playerSearchBusy=false;
+function playerExternalLinks(name,platform){
+ const slug=platform==="psn"?"psn":platform;
+ const tracker="https://rocketleague.tracker.network/rocket-league/profile/"+encodeURIComponent(slug)+"/"+encodeURIComponent(name)+"/overview";
+ return '<div class="player-feature-grid"><a class="player-feature" href="'+esc(tracker)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>Rocket League Tracker ↗</b><span>Ouvrir le profil ou la recherche du joueur.</span></a><a class="player-feature" href="https://omnistats.org/rank-lookup" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><b>OmniStats ↗</b><span>Rechercher le rang et le MMR.</span></a></div>';
+}
 function playerStat(value,label){return `<div class="player-stat"><strong>${esc(value)}</strong><span>${esc(label)}</span></div>`}
 function renderPlayerResults(data){
  const root=$("playerResults");
  if(data.ambiguous&&Array.isArray(data.profiles)){
-  root.innerHTML=`<div class="player-result-head"><div><div class="player-result-name">${esc(data.name)}</div><div class="player-result-sub">Plusieurs comptes trouvés · choisis le bon profil</div></div><span class="player-coming">HOMONYMES</span></div>${data.profiles.map(p=>`<div class="player-profile-choice"><div><strong>${esc(p.name)} · ${esc(p.platform)}</strong><small>ID : ${esc(p.id)} · ${esc(p.replay_count)} replay(s) trouvé(s)</small></div><button class="btn-primary" type="button" data-player-profile="${esc(p.id)}">Voir le profil</button></div>`).join("")}`;
+  root.innerHTML=playerExternalLinks(data.name,data.platform)+`<div class="player-result-head"><div><div class="player-result-name">${esc(data.name)}</div><div class="player-result-sub">Plusieurs comptes trouvés · choisis le bon profil</div></div><span class="player-coming">HOMONYMES</span></div>${data.profiles.map(p=>`<div class="player-profile-choice"><div><strong>${esc(p.name)} · ${esc(p.platform)}</strong><small>ID : ${esc(p.id)} · ${esc(p.replay_count)} replay(s) trouvé(s)</small></div><button class="btn-primary" type="button" data-player-profile="${esc(p.id)}">Voir le profil</button></div>`).join("")}`;
   return;
  }
  if(!data.success||!data.match_count){
-  root.innerHTML=`<div class="player-result-message"><strong>${esc(data.message||data.error||"Aucune statistique disponible.")}</strong></div>`;
+  root.innerHTML=`<div class="player-result-message"><strong>${esc(data.message||data.error||"Aucune statistique disponible.")}</strong><p>Cette recherche ne trouve que les joueurs présents dans les replays publics Ballchasing.</p></div>`+playerExternalLinks(data.name||playerSearchName,data.platform||playerSearchPlatform);
   return;
  }
  const t=data.totals||{},a=data.averages||{},profile=data.profile||{};
  const wins=data.matches.filter(m=>m.result==="Victoire").length;
  const losses=data.matches.filter(m=>m.result==="Défaite").length;
- root.innerHTML=`<div class="player-result-head"><div><div class="player-result-name">${esc(data.name)}</div><div class="player-result-sub">${esc(profile.platform||data.platform)} · ${esc(profile.id||"")} · ${data.match_count} match(s) analysé(s)</div></div><span class="player-coming">BALLCHASING</span></div>
+ root.innerHTML=playerExternalLinks(data.name,data.platform)+`<div class="player-result-head"><div><div class="player-result-name">${esc(data.name)}</div><div class="player-result-sub">${esc(profile.platform||data.platform)} · ${esc(profile.id||"")} · ${data.match_count} match(s) analysé(s)</div></div><span class="player-coming">BALLCHASING</span></div>
  <div class="player-stats-grid">${playerStat(t.goals??0,"Buts")}${playerStat(t.assists??0,"Passes")}${playerStat(t.saves??0,"Arrêts")}${playerStat(t.shots??0,"Tirs")}${playerStat(t.score??0,"Points")}</div>
  <div class="player-result-head"><div><strong>Bilan des matchs</strong><div class="player-result-sub">${wins} victoire(s) · ${losses} défaite(s) · ${data.match_count-wins-losses} égalité(s)/inconnu(s)</div></div><div style="text-align:right"><strong>${esc(a.goals??0)}</strong><div class="player-result-sub">buts / match</div></div></div>
  <div class="player-section-label" style="margin:5px 2px 0">REPLAYS RÉCENTS</div>
@@ -685,7 +622,7 @@ function openPage(name){
  if(name==="match")return;
  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===`page-${name}`));
  document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
- if(name==="calendar")renderCalendar();if(name==="players")renderRankProfiles();if(name==="news")loadNews();if(name==="favorites")renderFavorites();if(name==="settings")refreshPushState();
+ if(name==="calendar")renderCalendar();if(name==="news")loadNews();if(name==="favorites")renderFavorites();if(name==="settings")refreshPushState();
 }
 function showMatch(m){
  selectedMatch=m;previousPage=document.querySelector(".page.active")?.id?.replace("page-","")||"scores";
@@ -806,18 +743,7 @@ $("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({b
 $("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
 $("scoreTabs").addEventListener("click",e=>{const b=e.target.closest("[data-score-tab]");if(!b)return;scoreTab=b.dataset.scoreTab;document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));["live","upcoming","past"].forEach(k=>$(`score-${k}`).hidden=k!==scoreTab)});
 $("calendarSearch").addEventListener("input",renderCalendar);$("calendarRegion").addEventListener("change",renderCalendar);
- document.addEventListener("submit",e=>{const form=e.target.closest("[data-rank-profile]");if(form){e.preventDefault();saveRankProfile(form);}});
 $("playerSearchForm").addEventListener("submit",e=>{e.preventDefault();runPlayerSearch();});
-$("publicPlayerLookup").addEventListener("submit",e=>{
- e.preventDefault();
- const name=$("publicPlayerName").value.trim();
- const platform=$("publicPlayerPlatform").value;
- if(!name)return;
- const slug=platform==="psn"?"psn":platform;
- $("publicTrackerLink").href="https://rocketleague.tracker.network/rocket-league/profile/"+encodeURIComponent(slug)+"/"+encodeURIComponent(name)+"/overview";
- $("publicOmniLink").href="https://omnistats.org/rank-lookup";
- $("publicPlayerLinks").hidden=false;
-});
 $("playerResults").addEventListener("click",e=>{const b=e.target.closest("[data-player-profile]");if(!b)return;runPlayerSearch(b.dataset.playerProfile);});
 
 $("favoriteForm").addEventListener("submit",e=>{e.preventDefault();const n=$("favoriteInput").value.trim();if(!n)return;let list=getFavorites();if(list.some(x=>x.toLowerCase()===n.toLowerCase())){toast("Cette équipe est déjà suivie.");return}saveFavorites([...list,n]);$("favoriteInput").value="";renderFavorites();toast("Équipe ajoutée aux favoris.")});
