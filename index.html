@@ -398,6 +398,18 @@ function newsCategory(item){
  if(/rlcs|major|championnat|coupe|tournoi|finale|worlds|esports world cup|open [0-9]/.test(v))return "rlcs";
  return "game";
 }
+function getNewsImage(item){
+ const candidates=[item?.thumbnail,item?.enclosure?.link,item?.enclosure?.url,item?.image,item?.image_url];
+ const html=[item?.["content:encoded"],item?.content,item?.description].filter(Boolean).join(" ");
+ const match=html.match(/<img\\b[^>]*(?:src|data-src|data-original)=["']([^"']+)["']/i);
+ if(match)candidates.push(match[1]);
+ for(let value of candidates){
+  if(typeof value!=="string"||!value.trim())continue;
+  value=value.trim().replace(/&amp;/g,"&").replace(/&#038;/g,"&").replace(/&quot;/g,'"');
+  try{const url=new URL(value,item?.link||"https://www.team-aaa.com/");if(url.protocol==="https:"||url.protocol==="http:")return url.href}catch{}
+ }
+ return "";
+}
 function renderNews(){
  const list=$("newsList");if(!list)return;
  const items=newsFilter==="all"?newsItems:newsItems.filter(x=>newsCategory(x)===newsFilter);
@@ -405,7 +417,7 @@ function renderNews(){
  if(!items.length){list.innerHTML='<div class="empty"><strong>Aucun article dans cette catégorie</strong><small>Essaie un autre filtre ou actualise le fil.</small></div>';return}
  list.innerHTML=items.map(item=>{
   const url=/^https?:\/\//i.test(item.link||"")?item.link:"#";
-  const image=item.thumbnail||item.enclosure?.link||"";
+  const image=getNewsImage(item);
   const date=item.pubDate?new Date(item.pubDate):null;
   const dateLabel=date&&!Number.isNaN(date.getTime())?date.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}):"Actualité";
   const category=newsCategory(item),categoryLabel=category==="mercato"?"MERCATO":category==="rlcs"?"RLCS · COMPÉTITION":"ROCKET LEAGUE";
