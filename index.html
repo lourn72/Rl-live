@@ -94,6 +94,26 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 .search{min-width:160px;flex:1;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:11px 12px;color:var(--text);font-size:12px}
 .select{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:10px 12px;color:var(--text);font-size:11px}
 .calendar-day{margin:15px 0}
+/* PLAYER TRACKER */
+.player-search-card{position:relative;overflow:hidden;padding:18px;border:1px solid #edbd5833;border-radius:19px;background:radial-gradient(ellipse at 100% 0%,#edbd5817,transparent 55%),linear-gradient(145deg,#22212a,#17181f);margin:3px 0 16px}
+.player-search-title{font-size:14px;font-weight:900;margin-bottom:5px}
+.player-search-desc{font-size:11px;color:var(--muted);margin:0 0 15px}
+.player-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.player-form input,.player-form select{min-width:0;width:100%;background:#111218;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);font-size:12px}
+.player-form select{grid-column:1/-1;font-size:11px}
+.player-form button{white-space:nowrap}
+.player-hint{font-size:10px;color:#858693;margin-top:10px}
+.player-section-label{font-size:10px;color:var(--gold);font-weight:950;letter-spacing:1.3px;margin:20px 2px 9px}
+.player-placeholder{border:1px dashed #edbd5840;border-radius:17px;padding:23px 17px;text-align:center;background:#edbd5806}
+.player-placeholder-icon{width:53px;height:53px;margin:0 auto 12px;border:1px solid #edbd5844;border-radius:17px;display:grid;place-items:center;color:var(--gold2);font-size:23px;background:#edbd580d}
+.player-placeholder strong{display:block;font-size:13px;margin-bottom:5px}
+.player-placeholder p{font-size:11px;color:var(--muted);max-width:330px;margin:0 auto;line-height:1.6}
+.player-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.player-feature{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+.player-feature b{display:block;font-size:11px;margin-bottom:3px}
+.player-feature span{font-size:10px;color:var(--muted)}
+.player-coming{display:inline-flex;margin-top:13px;padding:6px 9px;border-radius:20px;border:1px solid #edbd5840;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.7px}
+@media(max-width:430px){.player-form{grid-template-columns:1fr}.player-form button{width:100%}}
 .calendar-empty{position:relative;overflow:hidden;margin:22px 0 12px;padding:34px 22px 30px;text-align:center;border:1px solid #edbd5833;border-radius:22px;background:radial-gradient(ellipse at 50% 0%,#edbd581c,transparent 58%),linear-gradient(145deg,#22212a,#17181f 72%);box-shadow:0 16px 38px #0003}
 .calendar-empty:before,.calendar-empty:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #edbd5815;border-radius:50%;pointer-events:none}
 .calendar-empty:before{top:-115px;left:-85px;box-shadow:0 0 0 22px #edbd5806,0 0 0 45px #edbd5804}
@@ -192,6 +212,28 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
  <div id="calendarList"><div class="empty"><strong>Chargement du calendrier…</strong></div></div>
 </section>
 
+<section class="page" id="page-players">
+ <div class="page-head"><div><div class="eyebrow">Rocket League · Player tracker</div><h1>Joueurs</h1><p class="subtitle">Recherche un joueur et consulte son profil compétitif.</p></div></div>
+ <div class="player-search-card">
+  <div class="player-search-title">Trouver un joueur</div>
+  <p class="player-search-desc">Entre son identifiant en jeu pour préparer l’accès à son profil et à ses statistiques.</p>
+  <form class="player-form" id="playerSearchForm">
+   <input id="playerSearchInput" placeholder="Pseudo Epic / nom du joueur" autocomplete="off" maxlength="60" aria-label="Pseudo du joueur" required>
+   <button class="btn-primary" type="submit">⌕ Rechercher</button>
+   <select id="playerPlatform" aria-label="Plateforme du joueur"><option value="epic">Epic Games</option><option value="steam">Steam</option><option value="psn">PlayStation</option><option value="xbox">Xbox</option></select>
+  </form>
+  <div class="player-hint">Astuce : utilise le pseudo exact du joueur.</div>
+ </div>
+ <div class="player-section-label">APERÇU DU TRACKER</div>
+ <div class="player-placeholder" id="playerResults"><div class="player-placeholder-icon">♙</div><strong>Les profils joueurs arrivent</strong><p>La recherche est prête côté interface. La connexion à une source de statistiques Rocket League sera ajoutée pour afficher des données réelles et à jour.</p><span class="player-coming">STATISTIQUES EN PRÉPARATION</span></div>
+ <div class="player-section-label">STATISTIQUES PRÉVUES</div>
+ <div class="player-feature-grid">
+  <div class="player-feature"><b>🏆 Rang & MMR</b><span>Rang compétitif et cote par playlist.</span></div>
+  <div class="player-feature"><b>📊 Performances</b><span>Victoires, défaites et taux de victoire.</span></div>
+  <div class="player-feature"><b>⚽ Statistiques</b><span>Buts, passes décisives, arrêts et tirs.</span></div>
+  <div class="player-feature"><b>📈 Progression</b><span>Évolution du MMR et historique récent.</span></div>
+ </div>
+</section>
 <section class="page" id="page-favorites">
  <div class="page-head"><div><div class="eyebrow">Tes équipes</div><h1>Favoris</h1><p class="subtitle">Retrouve leurs matchs plus rapidement.</p></div></div>
  <div class="settings-card"><div class="settings-title">AJOUTER UNE ÉQUIPE</div><div style="padding:14px"><form class="team-form" id="favoriteForm"><input id="favoriteInput" placeholder="Ex. Karmine Corp" autocomplete="off" aria-label="Nom de l'équipe"><button class="btn-primary" type="submit">Ajouter +</button></form></div></div>
@@ -225,10 +267,11 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 </main>
 </div>
 
-<nav class="bottom-nav"><div class="nav-inner">
+<nav class="bottom-nav"><div class="nav-inner" style="grid-template-columns:repeat(5,1fr)">
  <button class="nav-btn active" data-page="scores"><span class="nav-icon">▤</span>Scores</button>
  <button class="nav-btn" data-page="calendar"><span class="nav-icon">▦</span>Calendrier</button>
- <button class="nav-btn" data-page="favorites"><span class="nav-icon">☆</span>Favoris</button>
+ <button class="nav-btn" data-page="players"><span class="nav-icon">♙</span>Joueurs</button>
+  <button class="nav-btn" data-page="favorites"><span class="nav-icon">☆</span>Favoris</button>
  <button class="nav-btn" data-page="settings"><span class="nav-icon">⚙</span>Réglages</button>
 </div></nav>
 <div class="toast" id="toast" role="status"></div>
@@ -409,6 +452,7 @@ $("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({b
 $("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
 $("scoreTabs").addEventListener("click",e=>{const b=e.target.closest("[data-score-tab]");if(!b)return;scoreTab=b.dataset.scoreTab;document.querySelectorAll("[data-score-tab]").forEach(x=>x.classList.toggle("active",x===b));["live","upcoming","past"].forEach(k=>$(`score-${k}`).hidden=k!==scoreTab)});
 $("calendarSearch").addEventListener("input",renderCalendar);$("calendarRegion").addEventListener("change",renderCalendar);
+ $("playerSearchForm").addEventListener("submit",e=>{e.preventDefault();const name=$("playerSearchInput").value.trim();if(!name)return;toast("La recherche sera activée dès que la source de statistiques sera connectée.");});
 $("favoriteForm").addEventListener("submit",e=>{e.preventDefault();const n=$("favoriteInput").value.trim();if(!n)return;let list=getFavorites();if(list.some(x=>x.toLowerCase()===n.toLowerCase())){toast("Cette équipe est déjà suivie.");return}saveFavorites([...list,n]);$("favoriteInput").value="";renderFavorites();toast("Équipe ajoutée aux favoris.")});
 document.addEventListener("click",e=>{
  const remove=e.target.closest("[data-remove-favorite]");if(remove){saveFavorites(getFavorites().filter(x=>x!==remove.dataset.removeFavorite));renderFavorites();return}
