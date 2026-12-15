@@ -261,7 +261,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 <section class="page" id="page-news">
  <div class="page-head"><div><div class="eyebrow">Le fil de l'esport</div><h1>Actualités</h1><p class="subtitle">Les dernières nouvelles de la scène Rocket League.</p></div></div>
  <div class="news-intro"><div class="eyebrow">RL LIVE · NEWSROOM</div><h2>Tout ce qui bouge sur la scène Rocket League.</h2><p>Mercato, RLCS, résultats, annonces et mises à jour du jeu. Les articles s'ouvrent chez leur média d'origine.</p></div>
- <div class="news-filters" id="newsFilters"><button class="news-filter active" data-news-filter="all">Toutes</button><button class="news-filter" data-news-filter="mercato">Mercato</button><button class="news-filter" data-news-filter="rlcs">RLCS & tournois</button><button class="news-filter" data-news-filter="game">Jeu & mises à jour</button></div>
+ <div class="news-filters" id="newsFilters"><button class="news-filter active" data-news-filter="all">Toutes</button><button class="news-filter" data-news-filter="mercato">Mercato</button><button class="news-filter" data-news-filter="rlcs">RLCS & tournois</button><button class="news-filter" data-news-filter="game">Jeu & mises à jour</button><button class="news-filter" data-news-filter="ue6">UE6</button></div>
  <div class="section-head"><h2>À la une</h2><button class="section-link" id="refreshNews">Actualiser ↻</button></div>
  <div id="newsList" class="news-list"><div class="empty"><strong>Chargement des actualités…</strong><small>Récupération des derniers articles Rocket League.</small></div></div>
  <div class="news-links"><a class="news-source-card" href="https://www.team-aaa.com/fr/portal/rocket-league" target="_blank" rel="noopener"><b>Team-aAa</b><span>Actualités Rocket League en français, mercato et compétitions.</span></a><a class="news-source-card" href="https://www.rocketleague.com/competitive" target="_blank" rel="noopener"><b>Rocket League officiel</b><span>Annonces et actualités officielles de la scène compétitive.</span></a></div>
@@ -394,12 +394,13 @@ function renderFavorites(){
 
 function newsCategory(item){
  const t=(item.title||"").toLowerCase(),d=(item.description||"").toLowerCase(),v=t+" "+d;
+ if(/unreal engine 6|\\bue6\\b|nouvelle génération|nouvelle generation/.test(v))return "ue6";
  if(/mercato|roster|transfert|recrute|recrut|joueur|coach|libère|liberé|options|effectif/.test(v))return "mercato";
  if(/rlcs|major|championnat|coupe|tournoi|finale|worlds|esports world cup|open [0-9]/.test(v))return "rlcs";
  return "game";
 }
 function getNewsImage(item){
- const candidates=[item?.thumbnail,item?.enclosure?.link,item?.enclosure?.url,item?.image,item?.image_url];
+ const candidates=[item?.thumbnail,item?.mediaThumbnail,item?.mediaContent,item?.enclosure?.link,item?.enclosure?.url,item?.image,item?.image_url];
  const html=[item?.["content:encoded"],item?.content,item?.description].filter(Boolean).join(" ");
  const match=html.match(/<img\b[^>]*(?:src|data-src|data-original)=["']([^"']+)["']/i);
  if(match)candidates.push(match[1]);
@@ -448,22 +449,8 @@ async function searchNewsImage(item){
   return entry;
  }catch(error){console.warn("RL LIVE image actualité:",error);return null}
 }
-async function hydrateNewsImages(items){
- let checked=0;
- for(const item of items){
-  if(getNewsImage(item))continue;
-  const index=newsItems.indexOf(item),thumb=document.querySelector('[data-news-image-index="'+index+'"]');
-  if(!thumb||thumb.dataset.imageLoaded==="true")continue;
-  thumb.dataset.imageLoaded="true";
-  let result=getCachedNewsImage(item);
-  if(!result&&checked<10){checked++;result=await searchNewsImage(item);}
-  if(!result||!result.url||!/^https:\/\//i.test(result.url))continue;
-  const img=document.createElement("img");img.src=result.url;img.alt="Image illustrative : "+(item.title||"Rocket League");img.loading="lazy";
-  img.onerror=()=>{thumb.textContent="RL"};
-  thumb.textContent="";thumb.appendChild(img);
-  const credit=document.createElement("span");credit.className="news-image-credit";credit.textContent=(result.creator||"Image libre")+" · "+(result.license||"");thumb.appendChild(credit);
- }
-}
+async function hydrateNewsImages(items){ /* Images RSS chargées directement, sans recherche externe séquentielle. */ }
+
 function renderNews(){
  const list=$("newsList");if(!list)return;
  const items=newsFilter==="all"?newsItems:newsItems.filter(x=>newsCategory(x)===newsFilter);
@@ -473,7 +460,7 @@ function renderNews(){
   const index=newsItems.indexOf(item),url=/^https?:\/\//i.test(item.link||"")?item.link:"#",image=getNewsImage(item);
   const date=item.pubDate?new Date(item.pubDate):null;
   const dateLabel=date&&!Number.isNaN(date.getTime())?date.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}):"Actualité";
-  const category=newsCategory(item),categoryLabel=category==="mercato"?"MERCATO":category==="rlcs"?"RLCS · COMPÉTITION":"ROCKET LEAGUE";
+  const category=newsCategory(item),categoryLabel=category==="ue6"?"UNREAL ENGINE 6":category==="mercato"?"MERCATO":category==="rlcs"?"RLCS · COMPÉTITION":"ROCKET LEAGUE";
   const cached=!image?getCachedNewsImage(item):null,src=image||(cached?.url||"");
   return `<a class="news-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><div class="news-thumb" data-news-image-index="${index}">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:"RL"}</div><div class="news-content"><div class="news-meta"><span>${categoryLabel}</span><span>·</span><span>${dateLabel}</span></div><strong>${esc(item.title||"Actualité Rocket League")}</strong><p>${esc((item.description||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").trim())}</p><span class="news-source">Team-aAa · Lire l'article ↗</span></div></a>`;
  }).join("");
@@ -491,33 +478,39 @@ function parseNewsXml(xml,feedUrl){
  const parsed=items.map(item=>{
   const title=xmlChildText(item,["title"]),description=xmlChildText(item,["description","summary"]),content=xmlChildText(item,["encoded","content"]),link=xmlChildText(item,["link"]);
   const enclosure=[...item.children].find(x=>(x.localName||"").toLowerCase()==="enclosure");
+  const media=[...item.children].filter(x=>["thumbnail","content"].includes((x.localName||"").toLowerCase())&&((x.namespaceURI||"").includes("media")||(x.prefix||"")==="media"));
+  const mediaThumbnail=media.find(x=>(x.localName||"").toLowerCase()==="thumbnail")?.getAttribute("url")||"";
+  const mediaContent=media.find(x=>(x.localName||"").toLowerCase()==="content")?.getAttribute("url")||"";
   const categories=[...item.children].filter(x=>(x.localName||"").toLowerCase()==="category").map(x=>(x.getAttribute("term")||x.textContent||"").trim());
   const imageMatch=(content+" "+description).match(/<img[^>]+src=["']([^"']+)["']/i);
-  return {title,description,content,link,pubDate:xmlChildText(item,["pubDate","date"]),categories,enclosure:enclosure?{link:enclosure.getAttribute("url")||""}:null,thumbnail:imageMatch?imageMatch[1]:""};
+  return {title,description,content,link,pubDate:xmlChildText(item,["pubDate","date"]),categories,enclosure:enclosure?{link:enclosure.getAttribute("url")||""}:null,mediaThumbnail,mediaContent,thumbnail:imageMatch?imageMatch[1]:""};
  }).filter(x=>x.title&&x.link);
  return {status:"ok",items:parsed,feed:{title:xmlChildText(root,["title"]),url:feedUrl}};
 }
 async function loadNews(){
  if(newsLoading)return;newsLoading=true;
- const list=$("newsList");if(list&&!newsItems.length)list.innerHTML='<div class="empty"><strong>Chargement des actualités…</strong><small>Récupération du fil Rocket League.</small></div>';
+ const list=$("newsList");if(list&&!newsItems.length)list.innerHTML='<div class="empty"><strong>Chargement des actualités…</strong><small>Récupération des nouvelles Rocket League et UE6.</small></div>';
  try{
-  const feeds=[{url:"https://www.team-aaa.com/rss/portal_rocket-league.xml",rocketOnly:true},{url:"https://www.team-aaa.com/rss/full.xml",rocketOnly:false}];
-  let loaded=[];
-  for(const feed of feeds){
-   try{
-    const response=await fetch("https://proxy.cors.dev/"+feed.url,{cache:"no-store",signal:AbortSignal.timeout(15000)});
-    if(!response.ok)throw Error("Proxy RSS HTTP "+response.status);
-    const parsed=parseNewsXml(await response.text(),feed.url);
-    const found=feed.rocketOnly?parsed.items:parsed.items.filter(item=>/rocket\s*league|rlcs|psyonix|octane|supersonic\s*legend/i.test([item.title,item.description,item.content,...item.categories].join(" ")));
-    if(found.length){loaded=found;break;}
-   }catch(error){console.warn("Flux actualités indisponible:",feed.url,error);}
-  }
-  if(!loaded.length)throw Error("Aucun article Rocket League reçu depuis les flux.");
-  newsItems=loaded;
-  renderNews();
+  const feeds=[
+   {url:"https://www.team-aaa.com/rss/portal_rocket-league.xml",name:"Team-aAa",mode:"all"},
+   {url:"https://news.google.com/rss/search?q=Rocket+League+Unreal+Engine+6+OR+UE6&hl=fr&gl=FR&ceid=FR:fr",name:"Actualités UE6",mode:"ue6"},
+   {url:"https://www.team-aaa.com/rss/full.xml",name:"Team-aAa",mode:"all"}
+  ];
+  const results=await Promise.allSettled(feeds.map(async feed=>{
+   const response=await fetch("https://proxy.cors.dev/"+feed.url,{cache:"no-store",signal:AbortSignal.timeout(9000)});
+   if(!response.ok)throw Error("RSS HTTP "+response.status);
+   const parsed=parseNewsXml(await response.text(),feed.url);
+   const textOf=item=>[item.title,item.description,item.content,...item.categories].join(" ");
+   const found=feed.mode==="ue6"?parsed.items.filter(item=>/unreal engine 6|\\bue6\\b/i.test(textOf(item))):feed.url.includes("portal_rocket-league")?parsed.items:parsed.items.filter(item=>/rocket\\s*league|rlcs|psyonix|octane|supersonic\\s*legend/i.test(textOf(item)));
+   return found.map(item=>({...item,sourceName:feed.name}));
+  }));
+  const unique=new Map();results.forEach(result=>{if(result.status==="fulfilled")result.value.forEach(item=>{const key=(item.link||item.title).toLowerCase();if(key&&!unique.has(key))unique.set(key,item)})});
+  const loaded=[...unique.values()].sort((a,b)=>new Date(b.pubDate||0)-new Date(a.pubDate||0));
+  if(!loaded.length)throw Error("Aucun article reçu depuis les flux.");
+  newsItems=loaded;renderNews();
  }catch(error){
   console.warn("RL LIVE actualités:",error);
-  if(list)list.innerHTML='<div class="empty"><strong>Impossible de récupérer les actualités</strong><small>La source d’actualités ne répond pas correctement. Réessaie dans un instant.</small><button class="btn-secondary news-load" id="retryNews">Réessayer</button></div>';
+  if(list)list.innerHTML='<div class="empty"><strong>Impossible de récupérer les actualités</strong><small>Les flux ne répondent pas correctement. Réessaie dans un instant.</small><button class="btn-secondary news-load" id="retryNews">Réessayer</button></div>';
   $("retryNews")?.addEventListener("click",loadNews);
  }finally{newsLoading=false}
 }
