@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111116">
+<meta name="theme-color" content="#111116" id="themeColorMeta">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -29,6 +29,44 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 .brand-name span{color:var(--gold)}
 .brand-sub{font-size:9px;letter-spacing:1.9px;color:var(--muted);margin-top:5px;font-weight:800}
 .top-actions{display:flex;align-items:center;gap:9px}
+.game-switcher{max-width:155px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:9px 10px;color:var(--text);font-size:11px;font-weight:850}
+.fortnite-hero{position:relative;overflow:hidden;padding:24px;border-radius:22px;border:1px solid #438fe755;background:radial-gradient(ellipse at 90% 0%,#3289ed35,transparent 55%),linear-gradient(125deg,#172e50,#101b30 62%,#111827);box-shadow:0 14px 40px #0005}
+.fortnite-hero .hero-label{color:#9bcaff}
+.fortnite-hero .hero-copy span{color:#70b5ff}
+.fortnite-hero .hero-desc{color:#b8c9df}
+.fortnite-kicker{font-size:10px;font-weight:950;letter-spacing:1.6px;color:#83bdff}
+.fortnite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.fortnite-tile{background:linear-gradient(145deg,#172943,#121d30);border:1px solid #4d83bb44;border-radius:15px;padding:15px;min-height:110px}
+.fortnite-tile-icon{font-size:21px;margin-bottom:9px}
+.fortnite-tile strong{display:block;font-size:12px}
+.fortnite-tile span{display:block;color:#9eafc5;font-size:10px;margin-top:4px;line-height:1.5}
+.fortnite-status{display:inline-flex;margin-top:15px;padding:7px 10px;border:1px solid #5ba9ff55;border-radius:30px;color:#9bcaff;background:#5ba9ff12;font-size:9px;font-weight:950;letter-spacing:.8px}
+body[data-game="fortnite"]{--bg:#0b1423;--panel:#121f32;--panel2:#192a42;--panel3:#213650;--line:#2c405b;--text:#f0f6ff;--muted:#9aabc1;--gold:#64adff;--gold2:#a5d0ff;--blue:#8bc4ff;color-scheme:dark;background:radial-gradient(ellipse at 50% -180px,#18375c 0,transparent 60%),var(--bg)}
+body[data-game="fortnite"] .topbar{background:#0d1929e8;border-color:#34506e}
+body[data-game="fortnite"] .brand-mark{background:linear-gradient(145deg,#a8d5ff,#388de0);color:#071629;box-shadow:0 5px 22px #388de055}
+body[data-game="fortnite"] .brand-name span,body[data-game="fortnite"] .eyebrow,body[data-game="fortnite"] .section-link,body[data-game="fortnite"] .calendar-empty-kicker{color:#80bdff}
+body[data-game="fortnite"] .hero{background:linear-gradient(120deg,#1b3d64,#172b47 55%,#15243a);border-color:#5ba9ff55}
+body[data-game="fortnite"] .hero:after{border-color:#5ba9ff44;box-shadow:0 0 0 25px #5ba9ff10,0 0 0 55px #5ba9ff08}
+body[data-game="fortnite"] .hero-label{color:#a5d0ff}
+body[data-game="fortnite"] .hero-copy span{color:#80bdff}
+body[data-game="fortnite"] .hero-desc{color:#c1d2e8}
+body[data-game="fortnite"] .btn-primary{background:linear-gradient(135deg,#a8d5ff,#4b9ce9);color:#071629}
+body[data-game="fortnite"] .btn-secondary,body[data-game="fortnite"] .icon-btn{border-color:#426487;color:#9bcaff}
+body[data-game="fortnite"] .tab.active{background:#64adff;border-color:#64adff;color:#071629}
+body[data-game="fortnite"] .status.upcoming,body[data-game="fortnite"] .day-label{color:#80bdff}
+body[data-game="fortnite"] .calendar-empty{border-color:#5ba9ff55;background:radial-gradient(ellipse at 50% 0%,#5ba9ff25,transparent 58%),linear-gradient(145deg,#1a304b,#111d30 72%)}
+body[data-game="fortnite"] .calendar-empty-icon{border-color:#5ba9ff66;background:linear-gradient(145deg,#234b73,#172b43);color:#a5d0ff}
+body[data-game="fortnite"] .bottom-nav{background:#101d2eee;border-color:#34506e}
+body[data-game="fortnite"] .nav-btn.active{color:#80bdff}
+body[data-game="fortnite"] .nav-btn.active .nav-icon{filter:drop-shadow(0 0 7px #64adff77)}
+body[data-game="fortnite"] .player-search-card{border-color:#5ba9ff55;background:radial-gradient(ellipse at 100% 0%,#5ba9ff22,transparent 55%),linear-gradient(145deg,#1a304b,#111d30)}
+body[data-game="fortnite"] .player-section-label{color:#80bdff}
+body[data-game="fortnite"] .player-placeholder{border-color:#5ba9ff55;background:#5ba9ff0a}
+body[data-game="fortnite"] .player-placeholder-icon{border-color:#5ba9ff66;color:#a5d0ff;background:#5ba9ff12}
+body[data-game="fortnite"] .player-coming{border-color:#5ba9ff55;color:#80bdff}
+body[data-game="fortnite"] .settings-title{color:#80bdff}
+body[data-game="fortnite"] .switch[aria-checked="true"]{background:#64adff}
+@media(max-width:430px){.game-switcher{max-width:125px;padding:8px 7px;font-size:10px}}
 .live-pill{display:flex;align-items:center;gap:7px;border:1px solid #4bd6a044;background:#4bd6a012;color:var(--green);border-radius:30px;padding:7px 10px;font-size:10px;font-weight:900;letter-spacing:.7px}
 .live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
 .icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--gold);font-size:17px}
@@ -177,12 +215,30 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 <div id="app">
 <header class="topbar">
  <button class="brand" id="brandHome" aria-label="Accueil RL LIVE">
-  <span class="brand-mark">RL</span><span><span class="brand-name">RL <span>LIVE</span></span><span class="brand-sub">ROCKET LEAGUE ESPORT</span></span>
+  <span class="brand-mark" id="brandMark">RL</span><span><span class="brand-name" id="brandTitle">RL <span>LIVE</span></span><span class="brand-sub" id="brandSub">ROCKET LEAGUE ESPORT</span></span>
  </button>
- <div class="top-actions"><div class="live-pill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="refreshBtn" title="Actualiser" aria-label="Actualiser">↻</button></div>
+ <div class="top-actions"><select class="game-switcher" id="gameSwitcher" aria-label="Choisir un jeu"><option value="rocket">🚗 Rocket League</option><option value="fortnite">🪂 Fortnite</option></select><div class="live-pill" id="livePill"><i class="live-dot"></i><span id="liveCount">0 LIVE</span></div><button class="icon-btn" id="refreshBtn" title="Actualiser" aria-label="Actualiser">↻</button></div>
 </header>
 
 <main>
+<section class="page" id="page-fortnite">
+ <div class="page-head"><div><div class="eyebrow">Le hub Fortnite</div><h1>Fortnite</h1><p class="subtitle">L’actualité et la compétition Fortnite, au même endroit.</p></div></div>
+ <div class="fortnite-hero">
+  <div class="hero-top"><span class="hero-label">FORTNITE LIVE · GAME CENTER</span><span class="fortnite-kicker">BATTLE ROYALE</span></div>
+  <div class="hero-copy">Toute la compétition <span>Fortnite.</span></div>
+  <p class="hero-desc">Un espace dédié aux tournois, résultats, joueurs et actualités Fortnite, avec une interface bleu nuit.</p>
+  <div class="fortnite-status">ESPACE FORTNITE CRÉÉ</div>
+ </div>
+ <div class="section"><div class="section-head"><h2>Ton espace Fortnite</h2><span class="subtitle">Nouveautés à venir</span></div>
+  <div class="fortnite-grid">
+   <div class="fortnite-tile"><div class="fortnite-tile-icon">🏆</div><strong>Tournois & résultats</strong><span>Compétitions et résultats Fortnite.</span></div>
+   <div class="fortnite-tile"><div class="fortnite-tile-icon">📅</div><strong>Calendrier</strong><span>Dates des événements et tournois.</span></div>
+   <div class="fortnite-tile"><div class="fortnite-tile-icon">👤</div><strong>Joueurs</strong><span>Profils et statistiques des joueurs.</span></div>
+   <div class="fortnite-tile"><div class="fortnite-tile-icon">📰</div><strong>Actualités</strong><span>Les dernières informations du jeu.</span></div>
+  </div>
+ </div>
+ <div class="empty"><strong>La base Fortnite est en place !</strong><small>Les rubriques sont prêtes visuellement. Les données Fortnite seront connectées séparément, sans modifier les données Rocket League.</small></div>
+</section>
 <section class="page active" id="page-scores">
  <div class="page-head"><div><div class="eyebrow">Le hub Rocket League</div><h1>Scores & Direct</h1><p class="subtitle">Toutes les compétitions, au même endroit.</p></div></div>
  <div class="hero">
@@ -283,10 +339,33 @@ const VAPID_PUBLIC_KEY="BCVP3mSntrWPbhqHn2EvNb_P9xCdAmT22gbFRWHzb8pndMrg8v5AgNQu
 const $=id=>document.getElementById(id);
 const FAVORITES_KEY="rl-live-favorites";
 const PREFS_KEY="rl-live-preferences";
+const GAME_KEY="rl-live-game";
 const DEFAULT_PREFS={spoiler:false,region:"all",clock:"24",push:false};
 let cache={live:[],upcoming:[],past:[]}, selectedMatch=null, scoreTab="live", previousPage="scores";
 let prefs=loadPrefs(), loading=false;
 
+function setGame(game){
+ const fortnite=game==="fortnite";
+ document.body.dataset.game=fortnite?"fortnite":"rocket";
+ $("gameSwitcher").value=fortnite?"fortnite":"rocket";
+ $("page-fortnite").classList.toggle("active",fortnite);
+ if(fortnite){
+  document.querySelectorAll(".page").forEach(p=>{if(p.id!=="page-fortnite")p.classList.remove("active")});
+  document.querySelectorAll("[data-page]").forEach(b=>b.classList.remove("active"));
+  $("livePill").hidden=true;$("refreshBtn").hidden=true;
+  $("brandMark").textContent="FN";$("brandTitle").innerHTML='FORTNITE <span>LIVE</span>';$("brandSub").textContent="FORTNITE ESPORT";
+  $("themeColorMeta").content="#0b1423";document.title="FORTNITE LIVE — Fortnite Esport";
+  document.querySelector(".bottom-nav").hidden=true;
+ }else{
+  $("page-fortnite").classList.remove("active");
+  $("livePill").hidden=false;$("refreshBtn").hidden=false;
+  $("brandMark").textContent="RL";$("brandTitle").innerHTML='RL <span>LIVE</span>';$("brandSub").textContent="ROCKET LEAGUE ESPORT";
+  $("themeColorMeta").content="#111116";document.title="RL LIVE — Rocket League Esport";
+  document.querySelector(".bottom-nav").hidden=false;
+  openPage("scores");
+ }
+ try{localStorage.setItem(GAME_KEY,fortnite?"fortnite":"rocket")}catch{}
+}
 function loadPrefs(){try{return {...DEFAULT_PREFS,...JSON.parse(localStorage.getItem(PREFS_KEY)||"{}")}}catch{return {...DEFAULT_PREFS}}}
 function savePrefs(){localStorage.setItem(PREFS_KEY,JSON.stringify(prefs));applyPrefs()}
 function getFavorites(){try{return JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]")}catch{return []}}
@@ -446,7 +525,8 @@ function disablePush(){
 }
 
 document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>openPage(b.dataset.page)));
-$("brandHome").addEventListener("click",()=>openPage("scores"));
+$("brandHome").addEventListener("click",()=>{if(document.body.dataset.game==="fortnite")return;openPage("scores")});
+$("gameSwitcher").addEventListener("change",e=>setGame(e.target.value));
 $("refreshBtn").addEventListener("click",loadData);
 $("jumpLive").addEventListener("click",()=>{$("scoresSection").scrollIntoView({behavior:"smooth"});});
 $("jumpCalendar").addEventListener("click",()=>openPage("calendar"));
@@ -469,7 +549,7 @@ $("defaultRegion").addEventListener("change",e=>{prefs.region=e.target.value;sav
 $("clockFormat").addEventListener("change",e=>{prefs.clock=e.target.value;savePrefs()});
 $("resetSettings").addEventListener("click",()=>{prefs={...DEFAULT_PREFS};savePrefs();refreshPushState();toast("Préférences d’affichage réinitialisées.")});
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(refreshPushState).catch(err=>console.warn("Service worker:",err)))}
-applyPrefs();loadData();refreshPushState();setInterval(loadData,20000);
+applyPrefs();loadData();refreshPushState();setGame((()=>{try{return localStorage.getItem(GAME_KEY)||"rocket"}catch{return "rocket"}})());setInterval(loadData,20000);
 </script>
 </body>
 </html>
