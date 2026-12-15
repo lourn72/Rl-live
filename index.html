@@ -247,7 +247,8 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
   <div class="settings-title">NOTIFICATIONS PUSH</div>
   <div class="setting-row"><div><div class="setting-name">État des notifications</div><div class="setting-desc" id="pushState">Vérification de cet appareil…</div></div><button class="btn-primary" id="enablePush" style="white-space:nowrap">Activer</button></div>
   <div class="setting-row"><div><div class="setting-name">Notifications activées sur cet appareil</div><div class="setting-desc">Autorise RL LIVE à envoyer les alertes push configurées sur le serveur.</div></div><button class="switch" id="pushToggle" role="switch" aria-checked="false" aria-label="Notifications activées"></button></div>
-  <div class="setting-row"><div><div class="setting-name">À propos des alertes</div><div class="setting-desc">L’abonnement push est géré par le serveur RL LIVE. Les filtres par type d’événement ne sont pas encore configurables depuis cette page.</div></div></div>
+  <div class="setting-row"><div><div class="setting-name">Tester les notifications</div><div class="setting-desc">Reçois un exemple d’alerte de match avec les logos des deux équipes, comme lors d’un but.</div></div><button class="btn-secondary" id="testNotification" style="white-space:nowrap">Tester</button></div>
+  <div class="setting-row"><div><div class="setting-name">À propos des alertes</div><div class="setting-desc">L’abonnement push est géré par le serveur RL LIVE. Ce test affiche une notification directement sur cet appareil, sans envoyer d’alerte aux autres abonnés.</div></div></div>
  </div>
  <div class="settings-card">
   <div class="settings-title">PRÉFÉRENCES D’AFFICHAGE</div>
@@ -424,6 +425,33 @@ async function refreshPushState(){
  catch{state.textContent="État des notifications indisponible."}
 }
 function base64ToBytes(value){const pad="=".repeat((4-value.length%4)%4);const raw=atob((value+pad).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)))}
+async function testNotification(){
+ const button=$("testNotification");
+ try{
+  if(!("Notification"in window)||!("serviceWorker"in navigator))throw Error("Les notifications ne sont pas prises en charge sur ce navigateur.");
+  const standalone=window.matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!standalone)throw Error("Sur iPhone, ajoute RL LIVE à l’écran d’accueil puis ouvre l’application.");
+  button.disabled=true;button.textContent="Envoi…";
+  let permission=Notification.permission;
+  if(permission!=="granted")permission=await Notification.requestPermission();
+  if(permission!=="granted")throw Error("Autorisation de notification refusée.");
+  let matches=[...cache.live,...cache.upcoming,...cache.past];
+  if(!matches.length){await loadData();matches=[...cache.live,...cache.upcoming,...cache.past]}
+  const match=matches[0];
+  if(!match)throw Error("Aucun match disponible pour créer un exemple. Actualise les scores puis réessaie.");
+  const [a,b]=getTeams(match),A=a||{name:"Équipe A"},B=b||{name:"Équipe B"};
+  const logoA=A.image_url||A.dark_mode_image_url||"./icon-192.png";
+  const logoB=B.image_url||B.dark_mode_image_url||logoA;
+  const reg=await navigator.serviceWorker.ready;
+  await reg.showNotification("TEST · BUT !",{
+   body:`${A.name||"Équipe A"} 2 – 1 ${B.name||"Équipe B"} · Exemple de notification RL LIVE`,
+   icon:logoA,image:logoB,badge:"./icon-192.png",tag:"rl-live-test",renotify:true,
+   data:{url:"./"}
+  });
+  toast("Notification de test envoyée.");
+ }catch(e){console.error(e);toast(e.message||"Impossible d’envoyer la notification.");}
+ finally{button.disabled=false;button.textContent="Tester"}
+}
 async function enablePush(){
  const button=$("enablePush");
  try{
@@ -462,6 +490,7 @@ document.addEventListener("click",e=>{
 });
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-match-id]")){e.preventDefault();e.target.click()}});
 $("enablePush").addEventListener("click",enablePush);
+$("testNotification").addEventListener("click",testNotification);
 $("pushToggle").addEventListener("click",async()=>{const on=$("pushToggle").getAttribute("aria-checked")==="true";if(on)disablePush();else enablePush()});
 $("spoilerToggle").addEventListener("click",()=>{prefs.spoiler=!prefs.spoiler;savePrefs()});
 $("defaultRegion").addEventListener("change",e=>{prefs.region=e.target.value;savePrefs()});
