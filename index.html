@@ -492,9 +492,12 @@ async function loadNews(){
     if(!response.ok)continue;
     const data=await response.json();
     if(data.status!=="ok"||!Array.isArray(data.items)||!data.items.length)continue;
-    const rocketItems=data.items.filter(item=>{
+    // Le premier flux est déjà dédié à Rocket League : ne pas le filtrer.
+    // Le flux général, lui, doit être filtré par ses titres et catégories.
+    const isDedicated=feed.includes("portal_rocket-league");
+    const rocketItems=isDedicated?data.items:data.items.filter(item=>{
      const text=[item.title,item.description,item.content,item["content:encoded"],...(Array.isArray(item.categories)?item.categories:[])].filter(Boolean).join(" ").toLowerCase();
-     return /rocket\\s*league|rlcs|psyonix|octane|supersonic\\s*legend/.test(text);
+     return /rocket\s*league|rlcs|psyonix|octane|supersonic\s*legend/.test(text);
     });
     if(rocketItems.length){loaded=rocketItems;break;}
    }catch(error){console.warn("Flux actualités indisponible:",feed,error);}
