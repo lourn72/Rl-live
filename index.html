@@ -483,17 +483,28 @@ async function loadNews(){
  if(newsLoading)return;newsLoading=true;
  const list=$("newsList");if(list&&!newsItems.length)list.innerHTML='<div class="empty"><strong>Chargement des actualités…</strong><small>Récupération du fil Rocket League.</small></div>';
  try{
-  const feed="https://www.team-aaa.com/rss/portal_rocket-league.xml";
-  const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed);
-  const response=await fetch(endpoint,{cache:"no-store",signal:AbortSignal.timeout(12000)});
-  if(!response.ok)throw Error("Flux indisponible");
-  const data=await response.json();
-  if(data.status!=="ok"||!Array.isArray(data.items))throw Error("Réponse du flux invalide");
-  newsItems=data.items;
+  const feeds=["https://www.team-aaa.com/rss/portal_rocket-league.xml","https://www.team-aaa.com/rss/full.xml"];
+  let loaded=[];
+  for(const feed of feeds){
+   try{
+    const endpoint="https://api.rss2json.com/v1/api.json?rss_url="+encodeURIComponent(feed)+"&count=100";
+    const response=await fetch(endpoint,{cache:"no-store",signal:AbortSignal.timeout(12000)});
+    if(!response.ok)continue;
+    const data=await response.json();
+    if(data.status!=="ok"||!Array.isArray(data.items)||!data.items.length)continue;
+    const rocketItems=data.items.filter(item=>{
+     const text=[item.title,item.description,item.content,item["content:encoded"],...(Array.isArray(item.categories)?item.categories:[])].filter(Boolean).join(" ").toLowerCase();
+     return /rocket\\s*league|rlcs|psyonix|octane|supersonic\\s*legend/.test(text);
+    });
+    if(rocketItems.length){loaded=rocketItems;break;}
+   }catch(error){console.warn("Flux actualités indisponible:",feed,error);}
+  }
+  if(!loaded.length)throw Error("Aucun article Rocket League reçu depuis les flux.");
+  newsItems=loaded;
   renderNews();
  }catch(error){
   console.warn("RL LIVE actualités:",error);
-  if(list)list.innerHTML='<div class="empty"><strong>Le fil d’actualités est momentanément indisponible</strong><small>Tu peux consulter les sources directement ci-dessous ou réessayer dans un instant.</small><button class="btn-secondary news-load" id="retryNews">Réessayer</button></div>';
+  if(list)list.innerHTML='<div class="empty"><strong>Impossible de récupérer les actualités</strong><small>Le flux Team-aAa ne répond pas correctement. Réessaie dans un instant.</small><button class="btn-secondary news-load" id="retryNews">Réessayer</button></div>';
   $("retryNews")?.addEventListener("click",loadNews);
  }finally{newsLoading=false}
 }
