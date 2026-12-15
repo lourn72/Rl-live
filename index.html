@@ -80,7 +80,7 @@ h1{font-size:29px;letter-spacing:-1.1px;line-height:1.1;margin:6px 0 5px}
 .status.live:before{content:"";display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin:0 6px 1px 0}
 .teams-line{display:grid;grid-template-columns:minmax(0,1fr) 29px;align-items:center;gap:6px 12px}
 .team-line{display:flex;align-items:center;gap:9px;min-width:0;font-size:12px;font-weight:800}
-.team-badge{width:26px;height:26px;flex:0 0 26px;border-radius:9px;background:linear-gradient(145deg,#38333c,#292a34);display:grid;place-items:center;color:var(--gold2);font-size:8px;font-weight:950;border:1px solid #ffffff12}
+.team-badge{width:26px;height:26px;flex:0 0 26px;border-radius:9px;background:linear-gradient(145deg,#38333c,#292a34);display:grid;place-items:center;color:var(--gold2);font-size:8px;font-weight:950;border:1px solid #ffffff12;overflow:hidden}\n.team-badge img,.detail-logo img{width:100%;height:100%;object-fit:contain;padding:3px;border-radius:inherit}\n.team-logo-fallback{font-size:inherit;font-weight:950}
 .team-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .team-score{text-align:right;font-size:16px;font-weight:950;font-variant-numeric:tabular-nums}
 .match-side{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;gap:7px}
@@ -242,6 +242,12 @@ function arr(v){if(Array.isArray(v))return v;if(Array.isArray(v?.data))return v.
 function getTeams(m){return (m?.opponents||[]).slice(0,2).map(x=>x?.opponent||{})}
 function getScore(m,t){return (m?.results||[]).find(x=>x?.team_id===t?.id)?.score??"—"}
 function initials(t){return String(t?.acronym||t?.name||"?").trim().slice(0,3).toUpperCase()}
+function teamLogo(t,size="small"){
+ const url=t?.image_url||t?.dark_mode_image_url;
+ const cls=size==="detail"?"detail-logo":"team-badge";
+ const fallback=`<span class="team-logo-fallback" ${url?"hidden":""}>${esc(initials(t))}</span>`;
+ return `<span class="${cls}">${url?`<img src="${esc(url)}" alt="Logo ${esc(t?.name||"équipe")}" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false">`:""}${fallback}</span>`;
+}
 function regionOf(m){return String(m?.region||m?.tournament?.region||m?.league?.region||m?.serie?.region||"").toUpperCase()}
 function matchDate(m){return m?.begin_at||m?.scheduled_at||m?.end_at||m?.original_scheduled_at||null}
 function dateText(value,withDay=true){if(!value)return "Date non communiquée";const d=new Date(value);if(Number.isNaN(d.getTime()))return "Date non communiquée";return d.toLocaleString("fr-FR",{...(withDay?{weekday:"short",day:"2-digit",month:"short"}:{}),hour:"2-digit",minute:"2-digit",hour12:prefs.clock==="12"})}
@@ -259,8 +265,8 @@ function matchCard(m,type){
  const scoreA=hiddenScore?"• •":getScore(m,A), scoreB=hiddenScore?"• •":getScore(m,B);
  return `<article class="match-card" data-match-id="${id}" tabindex="0" role="button" aria-label="Voir ${esc(A.name)} contre ${esc(B.name)}">
  <div class="match-info"><div class="match-meta"><span class="status ${type}">${matchStatus(type)}</span><span>${esc(date)}</span>${regionOf(m)?`<span>· ${esc(regionOf(m))}</span>`:""}</div>
- <div class="teams-line"><div class="team-line"><span class="team-badge">${esc(initials(A))}</span><span class="team-name">${esc(A.name||"Équipe inconnue")}</span></div><div class="team-score">${esc(scoreA)}</div>
- <div class="team-line"><span class="team-badge">${esc(initials(B))}</span><span class="team-name">${esc(B.name||"Équipe inconnue")}</span></div><div class="team-score">${esc(scoreB)}</div></div></div>
+ <div class="teams-line"><div class="team-line">${teamLogo(A)}<span class="team-name">${esc(A.name||"Équipe inconnue")}</span></div><div class="team-score">${esc(scoreA)}</div>
+ <div class="team-line">${teamLogo(B)}<span class="team-name">${esc(B.name||"Équipe inconnue")}</span></div><div class="team-score">${esc(scoreB)}</div></div></div>
  <div class="match-side"><span class="match-time">${type==="live"?"LIVE":type==="past"?"FINI":"MATCH"}</span><button class="match-star ${fav?"on":""}" data-favorite-match="${esc(A.name||"")}" title="Suivre cette équipe" aria-label="Suivre ${esc(A.name||"l'équipe")}">${fav?"★":"☆"}</button></div></article>`;
 }
 function renderGroups(target,list,type,emptyTitle,emptyDesc){
@@ -313,9 +319,9 @@ function renderMatchDetail(m){
  const games=Array.isArray(m?.games)?m.games:[];
  const stream=m?.streams_list||m?.streams||[];
  $("matchDetail").innerHTML=`<div class="detail-card"><div class="detail-heading"><div><span class="status ${type}">${status}</span><div class="subtitle" style="margin-top:4px">${esc(tournament)}</div></div><button class="match-star ${isFavoriteMatch(m)?"on":""}" id="detailFollow" aria-label="Suivre l'équipe">★</button></div>
- <div class="detail-teams"><div class="detail-team"><div class="detail-logo">${esc(initials(A))}</div>${esc(A.name||"Équipe inconnue")}<div class="subtitle">${esc(A.acronym||"")}</div></div>
+ <div class="detail-teams"><div class="detail-team">${teamLogo(A,"detail")}${esc(A.name||"Équipe inconnue")}<div class="subtitle">${esc(A.acronym||"")}</div></div>
  <div><div class="detail-score">${esc(prefs.spoiler&&type==="past"?"• •":sA)} <span style="color:var(--muted)">:</span> ${esc(prefs.spoiler&&type==="past"?"• •":sB)}</div><div class="subtitle" style="margin-top:5px">${type==="live"?"Série en cours":type==="past"?"Résultat final":"À venir"}</div></div>
- <div class="detail-team"><div class="detail-logo">${esc(initials(B))}</div>${esc(B.name||"Équipe inconnue")}<div class="subtitle">${esc(B.acronym||"")}</div></div></div>
+ <div class="detail-team">${teamLogo(B,"detail")}${esc(B.name||"Équipe inconnue")}<div class="subtitle">${esc(B.acronym||"")}</div></div></div>
  <div class="detail-meta"><div><small>Date</small><strong>${esc(date)}</strong></div><div><small>Statut source</small><strong>${esc(rawStatus||status)}</strong></div><div><small>Tournoi</small><strong>${esc(tournament)}</strong></div><div><small>Ligue</small><strong>${esc(league)}</strong></div><div><small>Série</small><strong>${esc(serie)}</strong></div><div><small>Format</small><strong>${esc(format)}</strong></div></div></div>
  <div class="settings-card" style="margin-top:13px"><div class="detail-tabs"><button class="active" data-detail-tab="overview">Aperçu</button><button data-detail-tab="games">Games</button><button data-detail-tab="stats">Stats</button><button data-detail-tab="lineups">Lineups</button></div><div class="detail-panel" id="detailPanel">${detailPanel("overview",m,A,B,games,stream)}</div></div>`;
  $("detailFollow").addEventListener("click",()=>{const name=A.name||"";toggleFavorite(name);$("detailFollow").classList.toggle("on",getFavorites().some(x=>x.toLowerCase()===name.toLowerCase()));});
