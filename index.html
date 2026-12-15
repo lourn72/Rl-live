@@ -394,7 +394,7 @@ function renderFavorites(){
 
 function newsCategory(item){
  const t=(item.title||"").toLowerCase(),d=(item.description||"").toLowerCase(),v=t+" "+d;
- if(/unreal engine 6|\\bue6\\b|nouvelle génération|nouvelle generation/.test(v))return "ue6";
+ if(/unreal engine 6|\bue6\b|nouvelle génération|nouvelle generation/.test(v))return "ue6";
  if(/mercato|roster|transfert|recrute|recrut|joueur|coach|libère|liberé|options|effectif/.test(v))return "mercato";
  if(/rlcs|major|championnat|coupe|tournoi|finale|worlds|esports world cup|open [0-9]/.test(v))return "rlcs";
  return "game";
@@ -462,7 +462,7 @@ function renderNews(){
   const dateLabel=date&&!Number.isNaN(date.getTime())?date.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}):"Actualité";
   const category=newsCategory(item),categoryLabel=category==="ue6"?"UNREAL ENGINE 6":category==="mercato"?"MERCATO":category==="rlcs"?"RLCS · COMPÉTITION":"ROCKET LEAGUE";
   const cached=!image?getCachedNewsImage(item):null,src=image||(cached?.url||"");
-  return `<a class="news-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><div class="news-thumb" data-news-image-index="${index}">${src?`<img src="${esc(src)}" alt="" loading="lazy">`:"RL"}</div><div class="news-content"><div class="news-meta"><span>${categoryLabel}</span><span>·</span><span>${dateLabel}</span></div><strong>${esc(item.title||"Actualité Rocket League")}</strong><p>${esc((item.description||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").trim())}</p><span class="news-source">Team-aAa · Lire l'article ↗</span></div></a>`;
+  return `<a class="news-card" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><div class="news-thumb" data-news-image-index="${index}">${src?`<img src="${esc(src)}" alt="" loading="${index<2?"eager":"lazy"}" decoding="async">`:"RL"}</div><div class="news-content"><div class="news-meta"><span>${categoryLabel}</span><span>·</span><span>${dateLabel}</span></div><strong>${esc(item.title||"Actualité Rocket League")}</strong><p>${esc((item.description||"").replace(/<[^>]*>/g," ").replace(/&nbsp;/g," ").trim())}</p><span class="news-source">Team-aAa · Lire l'article ↗</span></div></a>`;
  }).join("");
  hydrateNewsImages(items);
 }
@@ -501,7 +501,7 @@ async function loadNews(){
    if(!response.ok)throw Error("RSS HTTP "+response.status);
    const parsed=parseNewsXml(await response.text(),feed.url);
    const textOf=item=>[item.title,item.description,item.content,...item.categories].join(" ");
-   const found=feed.mode==="ue6"?parsed.items.filter(item=>/unreal engine 6|\\bue6\\b/i.test(textOf(item))):feed.url.includes("portal_rocket-league")?parsed.items:parsed.items.filter(item=>/rocket\\s*league|rlcs|psyonix|octane|supersonic\\s*legend/i.test(textOf(item)));
+   const found=feed.mode==="ue6"?parsed.items.filter(item=>/unreal engine 6|\bue6\b/i.test(textOf(item))):feed.url.includes("portal_rocket-league")?parsed.items:parsed.items.filter(item=>/rocket\s*league|rlcs|psyonix|octane|supersonic\s*legend/i.test(textOf(item)));
    return found.map(item=>({...item,sourceName:feed.name}));
   }));
   const unique=new Map();results.forEach(result=>{if(result.status==="fulfilled")result.value.forEach(item=>{const key=(item.link||item.title).toLowerCase();if(key&&!unique.has(key))unique.set(key,item)})});
