@@ -771,7 +771,7 @@ function detailPanel(tab,m,A,B,games,streams){
  }
  if(tab==="games"){
   if(!games.length)return "Les scores détaillés par game ne sont pas fournis par la source pour cette rencontre.";
-  return `<ul>${games.map((g,i)=>`<li>Game ${i+1} · ${esc(g?.status||"Statut non communiqué")} · ${esc(g?.map?.name||g?.map||"Carte non renseignée")}</li>`).join("")}</ul>`;
+  return `<div>${games.map((g,i)=>{const winnerId=g?.winner?.id,teams=getTeams(m),winner=teams.find(t=>String(t.id)===String(winnerId));const seconds=Number(g?.length);const duration=Number.isFinite(seconds)&&seconds>0?Math.floor(seconds/60)+" min "+(seconds%60)+" s":"Durée inconnue";return `<div class="tournament-match-row"><div><strong>Game ${i+1} · ${esc(g?.map?.name||g?.map||"Carte inconnue")}</strong><small>${esc(g?.status||"Statut non communiqué")} · ${duration}</small></div><strong>${esc(winner?.name||"Vainqueur inconnu")}</strong></div>`}).join("")}</div>`;
  }
  
  if(tab==="lineups")return '<p>La source actuelle ne transmet pas les compositions individuelles. RL LIVE affiche les équipes confirmées plutôt que d’inventer des joueurs.</p><div class="team-versus">'+esc(A?.name||"Équipe A")+' <span>VS</span> '+esc(B?.name||"Équipe B")+'</div>';
