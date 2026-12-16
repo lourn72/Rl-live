@@ -1,7 +1,8 @@
-const CACHE_VERSION = 'rl-live-pwa-v8';
+const CACHE_VERSION = 'rl-live-pwa-v9';
 const APP_SHELL = [
   './',
   './index.html',
+  './extra.js',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png'
