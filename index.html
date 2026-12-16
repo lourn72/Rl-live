@@ -432,7 +432,8 @@ h1{font-size:30px;letter-spacing:-.7px;font-weight:700}
 @media(max-width:390px){.competition-actions{gap:7px}.competition-action{padding:10px 8px;gap:7px}.competition-action-icon{width:29px;height:29px;flex-basis:29px}.competition-action strong{font-size:10px}.competition-action small{font-size:7px}.nav-btn{font-size:8px}.nav-icon{width:19px;height:19px}}
 
 
-</style>
+</style><style>.personal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.personal-tile,.feature-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.personal-tile strong{display:block;font-size:19px}.personal-tile small,.feature-note{display:block;color:var(--muted);font-size:10px;line-height:1.5;margin-top:4px}.prediction-row{padding:10px 0;border-bottom:1px solid var(--line)}.prediction-row select,.prediction-row input{min-width:0;max-width:100%;padding:8px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px}.prediction-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.prediction-form button{grid-column:1/-1}.feature-table{width:100%;border-collapse:collapse;font-size:11px}.feature-table td,.feature-table th{padding:8px 5px;text-align:left;border-bottom:1px solid var(--line)}.feature-table th{color:var(--muted);font-size:9px}.feature-table .num{text-align:right}.news-item-wrap{position:relative}.news-save{position:absolute;right:14px;top:14px;z-index:2;border:1px solid var(--line);border-radius:8px;background:#111d;color:var(--gold);padding:6px 9px}.news-item-wrap .news-card{padding-right:48px}@media(max-width:390px){.prediction-form{grid-template-columns:1fr}}</style>
+
 <style>
 .nav-inner{display:flex;overflow-x:auto;scrollbar-width:none;gap:3px}.nav-inner::-webkit-scrollbar{display:none}.nav-btn{flex:1 0 70px}
 .team-profile-card,.team-compare-card,.tournament-card,.tournament-detail-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
@@ -550,6 +551,8 @@ html[data-theme="premium"] .nav-inner{background:var(--panel)}
   <div class="hero-actions"><button class="btn-primary" id="jumpLive">Voir les matchs</button><button class="btn-secondary" id="jumpCalendar">Calendrier →</button></div>
  </div>
  <div class="grid-stats">
+ <div class="section"><div class="section-head"><h2>Mon tableau de bord</h2><span class="subtitle">Tes suivis RL LIVE</span></div><div id="personalDashboardContent"></div></div>
+
   <div class="statbox"><div class="stat-num" id="statLive">—</div><div class="stat-label">En direct</div></div>
   <div class="statbox"><div class="stat-num" id="statUpcoming">—</div><div class="stat-label">À venir</div></div>
   <div class="statbox"><div class="stat-num" id="statPast">—</div><div class="stat-label">Résultats</div></div>
@@ -578,6 +581,7 @@ html[data-theme="premium"] .nav-inner{background:var(--panel)}
  <div class="toolbar"><input class="search" id="teamSearch" placeholder="Rechercher une équipe…" aria-label="Rechercher une équipe"></div>
  <div id="teamDirectory" class="team-list-grid"><div class="empty"><strong>Chargement des équipes…</strong></div></div>
  <div class="section"><div class="section-head"><h2>Fiche équipe</h2><span class="subtitle">Historique disponible</span></div><div id="teamProfile"><div class="empty"><strong>Sélectionne une équipe</strong><small>Choisis une équipe dans la liste ci-dessus.</small></div></div></div>
+ <div class="section"><div class="section-head"><h2>Comparateur</h2><div class="section"><div class="section-head"><h2>Historique des confrontations</h2></div><div class="team-compare-card"><div class="team-compare-grid"><select class="select" id="historyTeamA"><option value="">Équipe A</option></select><select class="select" id="historyTeamB"><option value="">Équipe B</option></select></div><div id="headToHeadHistory"></div></div></div>
  <div class="section"><div class="section-head"><h2>Comparateur</h2><span class="subtitle">Face-à-face</span></div><div class="team-compare-card"><div class="team-compare-grid"><select class="select" id="teamCompareA" aria-label="Première équipe"><option value="">Équipe A</option></select><select class="select" id="teamCompareB" aria-label="Deuxième équipe"><option value="">Équipe B</option></select></div><div id="teamComparison"><div class="empty" style="margin-top:12px"><strong>Choisis deux équipes</strong><small>Comparaison basée sur les matchs chargés.</small></div></div></div></div>
 </section>
 <section class="page" id="page-tournaments">
@@ -587,6 +591,8 @@ html[data-theme="premium"] .nav-inner{background:var(--panel)}
  <div id="tournamentList" class="tournament-list"><div class="empty"><strong>Chargement des tournois…</strong></div></div>
  <div class="section"><div class="section-head"><h2>Rencontres du tournoi</h2></div><div id="tournamentDetail"><div class="empty"><strong>Sélectionne un tournoi</strong></div></div></div>
 </section>
+ <div class="section"><div class="section-head"><h2>Playoffs & phases finales</h2></div><div id="playoffOverview"></div></div><div class="section"><div class="section-head"><h2>Classements indicatifs</h2></div><div id="competitionStandings"></div></div><div class="section"><div class="section-head"><h2>Mes pronostics</h2><span class="subtitle">Privés sur cet appareil</span></div><div id="predictionPanel"></div></div>
+
 <section class="page" id="page-players">
  <div class="category-shortcuts"><button type="button" data-page="teams">◉ Équipes</button><button type="button" data-page="favorites">☆ Favoris</button></div>
   <div class="page-head"><div><div class="eyebrow">Rocket League · Player tracker</div><h1>Recherche de joueurs</h1><p class="subtitle">Recherche un pseudo et consulte les statistiques disponibles.</p></div></div>
@@ -606,12 +612,15 @@ html[data-theme="premium"] .nav-inner{background:var(--panel)}
   <div class="player-result-message">Les rangs et MMR ne sont pas accessibles via une API publique officielle permettant de rechercher n'importe quel joueur. RL LIVE n'affiche donc pas de valeurs inventées ou saisies manuellement.</div>
  </section>
 
+<section class="page" id="page-news"><div class="section"><div class="section-head"><h2>Progression du tracker</h2></div><div id="playerProgress"></div></div>
+</section>
+
 <section class="page" id="page-news">
  <div class="page-head"><div><div class="eyebrow">Le fil de l'esport</div><h1>Actualités</h1><p class="subtitle">Les dernières nouvelles de la scène Rocket League.</p></div></div>
  <div class="news-intro"><div class="eyebrow">RL LIVE · NEWSROOM</div><h2>Tout ce qui bouge sur la scène Rocket League.</h2><p>Mercato, RLCS, résultats, annonces et mises à jour du jeu. Les articles s'ouvrent chez leur média d'origine.</p></div>
  <div class="news-search-wrap"><input class="search" id="newsSearch" placeholder="Rechercher un article, une équipe ou un joueur…" aria-label="Rechercher dans les actualités"></div><div class="news-filters" id="newsFilters"><button class="news-filter active" data-news-filter="all">Toutes</button><button class="news-filter" data-news-filter="mercato">Mercato</button><button class="news-filter" data-news-filter="rlcs">RLCS & tournois</button><button class="news-filter" data-news-filter="game">Jeu & mises à jour</button><button class="news-filter" data-news-filter="ue6">UE6</button></div>
  <div class="section-head"><h2>À la une</h2><button class="section-link" id="refreshNews">Actualiser ↻</button></div>
- <div id="newsList" class="news-list"><div class="empty"><strong>Chargement des actualités…</strong><small>Récupération des derniers articles Rocket League.</small></div></div>
+ <div id="newsList" class="news-list"><div class="empty"><strong>Chargement des actualités…</strong><small>Récupération des derniers articles Rocket League.</small></div></div><div class="section"><div class="section-head"><h2>Articles enregistrés</h2><span id="savedNewsCount" class="subtitle">0 article</span></div><div id="savedNewsList" class="news-list"></div></div>
  <div class="news-links"><a class="news-source-card" href="https://www.team-aaa.com/fr/portal/rocket-league" target="_blank" rel="noopener"><b>Team-aAa</b><span>Actualités Rocket League en français, mercato et compétitions.</span></a><a class="news-source-card" href="https://www.rocketleague.com/competitive" target="_blank" rel="noopener"><b>Rocket League officiel</b><span>Annonces et actualités officielles de la scène compétitive.</span></a></div>
  <p class="footer-note">Articles fournis par Team-aAa. RL LIVE n'héberge pas les articles et renvoie vers leur source.</p>
 </section>
@@ -621,7 +630,7 @@ html[data-theme="premium"] .nav-inner{background:var(--panel)}
  <div class="page-head"><div><div class="eyebrow">Tes équipes</div><h1>Favoris</h1><p class="subtitle">Retrouve leurs matchs plus rapidement.</p></div></div>
  <div class="settings-card"><div class="settings-title">AJOUTER UNE ÉQUIPE</div><div style="padding:14px"><form class="team-form" id="favoriteForm"><input id="favoriteInput" placeholder="Ex. Karmine Corp" autocomplete="off" aria-label="Nom de l'équipe"><button class="btn-primary" type="submit">Ajouter +</button></form></div></div>
  <div class="section"><div class="section-head"><h2>Équipes suivies</h2><span class="subtitle" id="favoriteCount">0 équipe</span></div><div class="team-list" id="favoriteTeams"></div></div>
- <div class="section"><div class="section-head"><h2>Matchs des favoris</h2></div><div id="favoriteMatches"><div class="empty"><strong>Aucune équipe suivie</strong><small>Ajoute une équipe pour retrouver ses rencontres ici.</small></div></div></div>
+ <div class="section"><div class="section-head"><h2>Matchs des favoris</h2></div><div id="favoriteMatches"><div class="empty"><strong>Aucune équipe suivie</strong><small>Ajoute une équipe pour retrouver ses rencontres ici.</small></div></div></div><div class="section"><div class="section-head"><h2>Alertes personnalisées</h2></div><div class="settings-card"><div class="setting-row"><div><div class="setting-name">Début des matchs favoris</div><div class="setting-desc">Notification lorsque RL LIVE est ouvert.</div></div><button class="switch" id="alertStartToggle" role="switch" aria-checked="false"></button></div><div class="setting-row"><div><div class="setting-name">Résultats finaux</div><div class="setting-desc">Notification lorsque RL LIVE est ouvert.</div></div><button class="switch" id="alertEndToggle" role="switch" aria-checked="false"></button></div><div class="setting-row"><div class="setting-desc" id="alertStatus">Alertes locales : l’application doit rester ouverte.</div></div></div></div>
 </section>
 
 <section class="page" id="page-settings">
@@ -1182,5 +1191,6 @@ $("resetSettings").addEventListener("click",()=>{prefs={...DEFAULT_PREFS};savePr
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(refreshPushState).catch(err=>console.warn("Service worker:",err)))}
 applyPrefs();loadData();refreshPushState();setInterval(loadData,20000);
 </script>
-</body>
+</body><script src="./extra.js"></script>
+
 </html>
