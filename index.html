@@ -1191,6 +1191,7 @@ $("resetSettings").addEventListener("click",()=>{prefs={...DEFAULT_PREFS};savePr
 if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").then(refreshPushState).catch(err=>console.warn("Service worker:",err)))}
 applyPrefs();loadData();refreshPushState();setInterval(loadData,20000);
 </script>
-</body><script src="./extra.js"></script>
+<script src="./extra.js"></script>
+</body>
 
 </html>
